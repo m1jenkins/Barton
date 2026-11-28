@@ -39,6 +39,8 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [seo/2026-11-15-seo-overhaul.md](seo/2026-11-15-seo-overhaul.md): the November 15, 2026 audit, the car broker page, homepage links and short-address redirects, and the owner actions that remain.
 - [seo/2026-11-15-market-and-service-pages.md](seo/2026-11-15-market-and-service-pages.md): the seventeen generated city pages, their hub and four more service-intent pages; how the city pages are generated, their rules and open items.
 - [seo/2026-11-15-vehicle-price-pages.md](seo/2026-11-15-vehicle-price-pages.md): the per-model price pages and car-versus-car pages; how they are generated, sourcing rules, the monthly incentive refresh and open items.
+- [seo/2026-11-27-search-console-traffic-review.md](seo/2026-11-27-search-console-traffic-review.md): the first Search Console pull for steermeright.com (Nov 5–25) with Vercel referrers: what is automated noise, which pages earn clicks, where to work next and how to re-measure on December 27.
+- [seo/2026-11-28-roundup-outreach.md](seo/2026-11-28-roundup-outreach.md): "best car buying service" roundups where Steer Me Right could be added, ranked, with two pitch templates Mason sends himself.
 - [seo/2026-11-21-deal-pages.md](seo/2026-11-21-deal-pages.md), [seo/2026-11-21-roundup-pages.md](seo/2026-11-21-roundup-pages.md), [seo/2026-11-21-hybrid-pages.md](seo/2026-11-21-hybrid-pages.md), [seo/2026-11-21-problems-pages.md](seo/2026-11-21-problems-pages.md): the four page families built from the price guides.
 
 ### Metro drafts

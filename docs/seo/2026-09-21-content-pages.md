@@ -112,7 +112,7 @@ These are **intentional noindex**, not soft-orphan pages that should be indexed.
 
 - `blog-dealer-addons-exposed.html` → `blog-dealership-addons-complete-guide.html` (target remains noindex)
 - `blog-roi-car-buying-service.html` → `how-it-works.html`
-- `blog-flat-fees-vs-commissions.html` → `how-it-works.html`
+- `blog-flat-fees-vs-commissions.html` → `car-buying-service-cost.html` (repointed from `how-it-works.html` on November 28, 2026: broker-fee searches still land here; see `2026-11-27-search-console-traffic-review.md`)
 - `blog-zero-kickbacks-promise.html` → `how-it-works.html`
 - `blog-skip-dealership-marathon.html` → `how-it-works.html`
 

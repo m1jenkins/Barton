@@ -70,7 +70,7 @@ const requiredRedirects = [
     destination: '/blog-dealership-addons-complete-guide.html',
   },
   { name: 'legacy ROI route', source: '/blog-roi-car-buying-service.html', destination: '/how-it-works.html' },
-  { name: 'legacy flat-fee route', source: '/blog-flat-fees-vs-commissions.html', destination: '/how-it-works.html' },
+  { name: 'legacy flat-fee route', source: '/blog-flat-fees-vs-commissions.html', destination: '/car-buying-service-cost.html' },
   { name: 'legacy kickbacks route', source: '/blog-zero-kickbacks-promise.html', destination: '/how-it-works.html' },
   { name: 'legacy dealership-marathon route', source: '/blog-skip-dealership-marathon.html', destination: '/how-it-works.html' },
   { name: 'junk GTM-adjacent slashless path', source: '/uuyh', destination: '/' },
@@ -263,7 +263,7 @@ cases.push(
   {
     name: 'Legacy flat-fee route',
     source: buildUrl(base, '/blog-flat-fees-vs-commissions.html', query),
-    target: buildUrl(base, '/how-it-works.html', query),
+    target: buildUrl(base, '/car-buying-service-cost.html', query),
   },
   {
     name: 'Legacy kickbacks route',

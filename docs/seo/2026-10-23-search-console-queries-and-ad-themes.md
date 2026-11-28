@@ -2,6 +2,8 @@
 
 Read this before choosing Google Ads keywords, search themes or negatives, or before reading Search Console query data for the site. It records the latest Search Console query pull, what each candidate ad term showed, and the decisions that came out of it.
 
+For steermeright.com query and page data, read [2026-11-27-search-console-traffic-review.md](2026-11-27-search-console-traffic-review.md) first. This file is still the record for the ad themes.
+
 Older Search Console snapshots (`docs/seo/2026-09-25-search-console-evidence.json`, `docs/seo-execution/SEO-02.md`, `docs/seo-execution/query-map.csv`) are dated records for their own windows. Where they differ from this file, this file is newer.
 
 ## Source
