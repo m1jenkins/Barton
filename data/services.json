@@ -6,7 +6,7 @@
   "sourceOfTruth": {
     "url": "https://www.steermeright.com/#plans",
     "file": "index.html",
-    "note": "Plan names follow the owner decision of 2026-10-23 (PLAN-NAMES-2026-10-23; docs/seo/2026-10-23-plan-rename.md). Plan scopes follow the owner decision of 2026-11-26 (PLAN-REACH-2026-11-26, STEER-ME-RIGHT-SCOPE-2026-11-26, PRO-SCOPE-2026-11-26 in data/claims.csv; docs/seo/2026-11-26-plan-reach.md). Steer Me Right Private Client follows the owner decision of 2026-11-26 (PRIVATE-CLIENT-2026-11-26; docs/seo/2026-11-26-private-client-plan.md). Other published copy is owner-approved under WEBSITE-CONTENT-2026-10-01. Technical checkout records remain separate."
+    "note": "Plan names follow the owner decision of 2026-10-23 (PLAN-NAMES-2026-10-23; docs/seo/2026-10-23-plan-rename.md). Plan scopes follow the owner decision of 2026-11-26 (PLAN-REACH-2026-11-26, STEER-ME-RIGHT-SCOPE-2026-11-26, PRO-SCOPE-2026-11-26 and USED-PRO-ONLY-2026-11-29 in data/claims.csv; docs/seo/2026-11-26-plan-reach.md). Steer Me Right Private Client follows the owner decision of 2026-11-26 (PRIVATE-CLIENT-2026-11-26; docs/seo/2026-11-26-private-client-plan.md). Other published copy is owner-approved under WEBSITE-CONTENT-2026-10-01. Technical checkout records remain separate."
   },
   "services": [
     {
@@ -18,7 +18,7 @@
       "features": [
         "One model, with any trims, colors and packages within that model",
         "Dealers within 200 miles of the buyer’s ZIP code",
-        "New, used and certified pre-owned dealer inventory",
+        "New-car dealer inventory",
         "Price negotiation and fee review",
         "One dedicated advisor, start to finish",
         "Written recommendations: what we found and what we would do",
@@ -26,7 +26,8 @@
       ],
       "excludes": [
         "Switching to a different model",
-        "Dealers more than 200 miles away"
+        "Dealers more than 200 miles away",
+        "Used and certified pre-owned cars"
       ],
       "checkoutUrl": null,
       "availability": "owner_confirmed_all_states_cities",
@@ -41,6 +42,7 @@
       "bestFor": "Buyers who want the best deal anywhere in the country",
       "features": [
         "Everything in Steer Me Right",
+        "Used and certified pre-owned dealer inventory",
         "Dealers nationwide, not just within 200 miles",
         "Shipping quotes on long-distance deals; the buyer pays the carrier",
         "Trade-in support: we compare offers on the trade-in from several areas and negotiate it with the deal",

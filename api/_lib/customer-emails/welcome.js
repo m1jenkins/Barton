@@ -17,14 +17,15 @@ function planCard(buyer) {
   }
   return card(`Your plan: ${buyer.plan}`, [
     checklist(pro
-      ? ['Dealers nationwide, with shipping quotes on long-distance deals',
+      ? ['New, used and certified pre-owned dealer inventory',
+        'Dealers nationwide, with shipping quotes on long-distance deals',
         'Trade-in support: we compare offers on your trade-in and negotiate it with the deal',
         'Offers on up to three models, priced side by side',
         'Paperwork handled remotely where we can, so you just pick up your car',
         'One advisor, start to finish']
       : ['One model, with any trims, colors and packages',
         'Dealers within 200 miles of you',
-        'New, used and certified pre-owned dealer inventory',
+        'New-car dealer inventory',
         'We negotiate the price and check the fees',
         'One advisor, start to finish'])
   ]);

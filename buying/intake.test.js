@@ -3,18 +3,18 @@ import assert from 'node:assert/strict';
 import { questions, stepsFor, normalizeAnswer, restoreState, nextQuestion, progress, isComplete, answerQuestion, skipQuestion, formValues, questionForControl, firstName } from './intake.js';
 import { validateOnboardingPayload } from '../api/_lib/validation.js';
 
-const reply = (state, ...answers) => answers.reduce((current, answer) => answerQuestion(current, answer, 'full_service'), state);
-const usedBuyer = () => reply(restoreState(), 'I’m looking for a Miata', 'Used', '2019-2023', '40k', '$30k', 'Financing', 'Not yet', 'Yes', '2018 Honda Civic, 70k miles', 'ASAP', 'Austin, TX', 'Nationwide', 'Weekend drives', 'Blue, not white', 'Jane Smith', '512.555.0100', 'Jane@Example.com', 'Text', 'Soft top only');
+const reply = (state, ...answers) => answers.reduce((current, answer) => answerQuestion(current, answer, 'concierge'), state);
+const usedBuyer = () => reply(restoreState(), 'I’m looking for a Miata', 'Used', '2019-2023', '40k', '$30k', 'Financing', 'Not yet', 'Yes', '2018 Honda Civic, 70k miles', 'ASAP', 'Austin, TX', 'Nationwide', 'Weekend drives', 'Blue, not white', '100 Congress Ave, Austin', 'Jane Smith', '512.555.0100', 'Jane@Example.com', 'Text', 'Soft top only');
 
 test('a used-car buyer answers every question in order and finishes', () => {
   const state = usedBuyer();
-  assert.equal(nextQuestion(state, 'full_service'), null);
-  assert.equal(isComplete(state, 'full_service'), true);
-  assert.deepEqual(progress(state, 'full_service'), { done: 19, total: 19 });
+  assert.equal(nextQuestion(state, 'concierge'), null);
+  assert.equal(isComplete(state, 'concierge'), true);
+  assert.deepEqual(progress(state, 'concierge'), { done: 20, total: 20 });
   assert.deepEqual(state.answers, {
     preferred_makes: 'Mazda MX-5 Miata', condition: 'Used', model_years: '2019–2023', max_mileage: 'Under 40,000 mi', budget: 'Up to $30,000 out the door',
     payment_method: 'Financing', financing_status: 'Not yet', trade_in: 'Yes, I have a trade-in', trade_vehicle: '2018 Honda Civic, 70k miles', timeline: 'As soon as possible',
-    city: 'Austin, TX', search_radius: 'Anywhere in the US', needs: 'Weekend drives', colors: 'Blue, not white', name: 'Jane Smith', phone: '(512) 555-0100',
+    city: 'Austin, TX', search_radius: 'Anywhere in the US', needs: 'Weekend drives', colors: 'Blue, not white', delivery_address: '100 Congress Ave, Austin', name: 'Jane Smith', phone: '(512) 555-0100',
     email: 'jane@example.com', contact_preference: 'Text', notes: 'Soft top only',
   });
   assert.equal(firstName(state), 'Jane');
@@ -22,14 +22,26 @@ test('a used-car buyer answers every question in order and finishes', () => {
 
 test('new cars skip model years and mileage, cash skips pre-approval, and no trade skips the trade question', () => {
   const state = reply(restoreState(), 'A Toyota RAV4 Hybrid', 'New', '45000', 'Cash', 'No');
-  assert.equal(nextQuestion(state, 'full_service').key, 'timeline');
-  const keys = stepsFor(state.answers, 'full_service').map(question => question.key);
-  for (const key of ['model_years', 'max_mileage', 'financing_status', 'trade_vehicle', 'delivery_address']) assert.ok(!keys.includes(key), key);
+  assert.equal(nextQuestion(state, 'concierge').key, 'timeline');
+  const keys = stepsFor(state.answers, 'concierge').map(question => question.key);
+  for (const key of ['model_years', 'max_mileage', 'financing_status', 'trade_vehicle']) assert.ok(!keys.includes(key), key);
 });
 
 test('only Steer Me Right Pro asks where the car should be delivered', () => {
   assert.ok(stepsFor({}, 'concierge').some(question => question.key === 'delivery_address'));
   assert.ok(!stepsFor({}, 'full_service').some(question => question.key === 'delivery_address'));
+});
+
+test('the Steer Me Right plan covers new cars only: it never asks new or used, and always sends new', () => {
+  const state = [ 'A Toyota RAV4 Hybrid', '$45k', 'Cash', 'No'].reduce((current, answer) => answerQuestion(current, answer, 'full_service'), restoreState());
+  assert.equal(state.answers.condition, undefined);
+  const keys = stepsFor(state.answers, 'full_service').map(question => question.key);
+  for (const key of ['condition', 'model_years', 'max_mileage', 'delivery_address']) assert.ok(!keys.includes(key), key);
+  assert.equal(formValues(state, 'full_service').condition, 'new');
+  const edited = answerQuestion({ ...state, editing: 'condition' }, 'Used', 'full_service');
+  assert.equal(formValues(edited, 'full_service').condition, 'new', 'an edited answer still sends new');
+  assert.equal(formValues(edited, 'full_service').max_mileage, '');
+  assert.ok(stepsFor({}, 'concierge').some(question => question.key === 'condition'));
 });
 
 test('the budget is the all-in, out-the-door amount, or a monthly payment', () => {
@@ -61,26 +73,26 @@ test('answers are checked the way the form and server check them', () => {
 
 test('required questions cannot be skipped; optional ones can', () => {
   let state = reply(restoreState(), 'Miata', 'Used');
-  assert.throws(() => answerQuestion(restoreState(), 'skip', 'full_service'), /need this one/);
-  state = skipQuestion(state, 'full_service');
+  assert.throws(() => answerQuestion(restoreState(), 'skip', 'concierge'), /need this one/);
+  state = skipQuestion(state, 'concierge');
   assert.equal(state.skipped.model_years, true);
-  assert.equal(nextQuestion(state, 'full_service').key, 'max_mileage');
-  assert.equal(skipQuestion(reply(state, 'Flexible'), 'full_service').answers.budget, undefined, 'budget is required, so skipping it does nothing');
+  assert.equal(nextQuestion(state, 'concierge').key, 'max_mileage');
+  assert.equal(skipQuestion(reply(state, 'Flexible'), 'concierge').answers.budget, undefined, 'budget is required, so skipping it does nothing');
 });
 
 test('“change my budget to …” edits an earlier answer and keeps the current question waiting', () => {
   const state = reply(restoreState(), 'Miata', 'New', '$30k', 'change my budget to $35k');
   assert.equal(state.answers.budget, 'Up to $35,000 out the door');
-  assert.equal(nextQuestion(state, 'full_service').key, 'payment_method');
+  assert.equal(nextQuestion(state, 'concierge').key, 'payment_method');
 });
 
 test('editing reopens one question and then returns to the next unanswered one', () => {
   let state = reply(restoreState(), 'Miata', 'New', '$30k');
   state = { ...state, editing: 'preferred_makes' };
-  assert.equal(nextQuestion(state, 'full_service').key, 'preferred_makes');
-  state = answerQuestion(state, 'A Mazda CX-5', 'full_service');
+  assert.equal(nextQuestion(state, 'concierge').key, 'preferred_makes');
+  state = answerQuestion(state, 'A Mazda CX-5', 'concierge');
   assert.equal(state.answers.preferred_makes, 'Mazda CX-5');
-  assert.equal(nextQuestion(state, 'full_service').key, 'payment_method');
+  assert.equal(nextQuestion(state, 'concierge').key, 'payment_method');
 });
 
 test('a saved conversation is restored, and invalid saved answers are dropped', () => {
@@ -90,7 +102,7 @@ test('a saved conversation is restored, and invalid saved answers are dropped', 
 });
 
 test('form values use the form’s own option values and fill typed fields with the same meaning', () => {
-  const values = formValues(usedBuyer(), 'full_service');
+  const values = formValues(usedBuyer(), 'concierge');
   assert.equal(values.condition, 'used');
   assert.equal(values.payment_method, 'finance');
   assert.equal(values.trade_in, 'yes');
@@ -101,12 +113,12 @@ test('form values use the form’s own option values and fill typed fields with 
   assert.equal(values.trade_mileage, '70000');
   assert.equal(values.vehicle_type, 'coupe');
   assert.equal(values.budget, 'Up to $30,000 out the door');
-  assert.equal(values.delivery_address, '', 'the Steer Me Right plan never sends a delivery answer');
+  assert.equal(values.delivery_address, '100 Congress Ave, Austin');
 });
 
 test('changing an answer clears values the new answer no longer asks for', () => {
-  const state = answerQuestion({ ...usedBuyer(), editing: 'condition' }, 'New', 'full_service');
-  const values = formValues(state, 'full_service');
+  const state = answerQuestion({ ...usedBuyer(), editing: 'condition' }, 'New', 'concierge');
+  const values = formValues(state, 'concierge');
   assert.equal(values.condition, 'new');
   assert.equal(values.model_years, '');
   assert.equal(values.year_min, '');
@@ -116,8 +128,8 @@ test('changing an answer clears values the new answer no longer asks for', () =>
 test('typed answers outside the listed choices are sent in the buyer’s words', () => {
   const state = reply(restoreState(), 'Miata', 'New or lightly used', '2021 or newer');
   assert.equal(state.answers.condition, 'New or lightly used');
-  assert.equal(formValues(state, 'full_service').condition, 'New or lightly used');
-  assert.equal(nextQuestion(state, 'full_service').key, 'max_mileage', 'anything but “New” asks about mileage');
+  assert.equal(formValues(state, 'concierge').condition, 'New or lightly used');
+  assert.equal(nextQuestion(state, 'concierge').key, 'max_mileage', 'anything but “New” asks about mileage');
 });
 
 for (const tier of ['full_service', 'concierge']) {

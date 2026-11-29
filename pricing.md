@@ -8,7 +8,7 @@ Steer Me Right offers three flat-fee car-buying service plans for buyers nationw
 
 - Service fee: $395 USD one time
 - Best for: Buyers whose car is within 200 miles
-- Includes: One model, with any trims, colors, and packages within that model; dealers within 200 miles of the buyer’s ZIP code; new, used, and certified pre-owned dealer inventory; price negotiation and fee review; one dedicated advisor from start to finish; and written recommendations (what we found and what we would do)
+- Includes: One model, with any trims, colors, and packages within that model; dealers within 200 miles of the buyer’s ZIP code; new-car dealer inventory (used and certified pre-owned cars are Steer Me Right Pro only); price negotiation and fee review; one dedicated advisor from start to finish; and written recommendations (what we found and what we would do)
 - Not included: Switching to a different model; dealers more than 200 miles away
 - Current plan: https://www.steermeright.com/#full-service
 
@@ -16,7 +16,7 @@ Steer Me Right offers three flat-fee car-buying service plans for buyers nationw
 
 - Service fee: $695 USD one time
 - Best for: Buyers who want the best deal anywhere in the country
-- Includes: Everything in Steer Me Right, plus dealers nationwide, not just within 200 miles; shipping quotes on long-distance deals (the buyer pays the carrier); trade-in support (we compare offers on the trade-in from several areas and negotiate it with the deal); offers on up to three models priced side by side (a model is a make and model; trims, colors, and packages within a model do not count extra); and our pick of the best deal, judged on out-the-door price plus resale and running costs, not just the sticker
+- Includes: Everything in Steer Me Right, plus used and certified pre-owned dealer inventory; dealers nationwide, not just within 200 miles; shipping quotes on long-distance deals (the buyer pays the carrier); trade-in support (we compare offers on the trade-in from several areas and negotiate it with the deal); offers on up to three models priced side by side (a model is a make and model; trims, colors, and packages within a model do not count extra); and our pick of the best deal, judged on out-the-door price plus resale and running costs, not just the sticker
 - Current plan: https://www.steermeright.com/#concierge
 
 ## Steer Me Right Private Client

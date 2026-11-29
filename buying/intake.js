@@ -33,13 +33,15 @@ const synonyms = {
   contact_preference: [[/^(?:text|text me|texts|sms|texting)$/i, 'Text'], [/^(?:call|call me|phone|phone call|calls)$/i, 'Call'], [/^(?:email|e-mail|email me)$/i, 'Email']],
 };
 
-const notNew = answers => answers.condition !== 'New';
+// The Steer Me Right plan covers new cars only (2026-11-29), so it never asks new or used.
+const newOnlyTiers = ['full_service'];
+const notNew = (answers, tier) => !newOnlyTiers.includes(tier) && answers.condition !== 'New';
 const tradeHint = 'Your plan includes trade-in support: we compare offers on it and negotiate it with the deal.';
 
 export const questions = [
   { key: 'preferred_makes', label: 'Car', question: 'What car are you looking for?', placeholder: 'A Mazda Miata, for example', hint: 'A make and model, or just the kind of car you need.', required: true, maxLength: 200,
     byTier: { private_client: { placeholder: 'A Porsche 911 Carrera S, for example', hint: 'A make and model, or several if you’re deciding. Add the spec or build if you have one.' } } },
-  { key: 'condition', label: 'New or used', question: 'New, used, or certified pre-owned?', placeholder: 'New, used, or either', choices: ['New', 'Used', 'Certified pre-owned', 'Open to all'], required: true, maxLength: 40 },
+  { key: 'condition', label: 'New or used', question: 'New, used, or certified pre-owned?', placeholder: 'New, used, or either', choices: ['New', 'Used', 'Certified pre-owned', 'Open to all'], required: true, maxLength: 40, tiers: ['concierge', 'private_client'] },
   { key: 'model_years', label: 'Model years', question: 'Which model years would work?', placeholder: 'For example, 2020 or newer', choices: ['2023 or newer', '2020 or newer', 'Any year'], when: notNew, maxLength: 40 },
   { key: 'max_mileage', label: 'Mileage', question: 'How many miles is too many?', placeholder: 'For example, under 60,000 miles', choices: ['Under 30,000 mi', 'Under 60,000 mi', 'Flexible'], when: notNew, maxLength: 40 },
   { key: 'budget', label: 'All-in budget', question: 'What’s the most you’d pay, out the door?', placeholder: 'For example, $42,000', choices: ['$30,000', '$45,000', '$60,000'], hint: 'Include taxes, fees and delivery. A monthly payment works too.', required: true, maxLength: 300,
@@ -68,7 +70,7 @@ const questionByKey = key => questions.find(question => question.key === key);
 
 /** Questions this plan asks, given the answers so far (new cars skip years and mileage). */
 export function stepsFor(answers = {}, tier = 'full_service') {
-  return questions.filter(question => (!question.tiers || question.tiers.includes(tier)) && (!question.when || question.when(answers)))
+  return questions.filter(question => (!question.tiers || question.tiers.includes(tier)) && (!question.when || question.when(answers, tier)))
     .map(question => question.byTier?.[tier] ? { ...question, ...question.byTier[tier] } : question);
 }
 
@@ -255,6 +257,7 @@ export function formValues(state, tier) {
     const text = answer(question.key);
     values[question.key] = Object.hasOwn(selects[question.key] || {}, text) ? selects[question.key][text] : text;
   }
+  if (newOnlyTiers.includes(tier)) values.condition = 'new';
   // Fill the form's typed fields where the answer has the same meaning.
   values.year_min = answer('model_years').match(/^(\d{4})(?:–\d{4}| or newer)?$/)?.[1] || '';
   values.max_mileage = answer('max_mileage').match(/^Under ([\d,]+) mi$/)?.[1].replaceAll(',', '') || '';

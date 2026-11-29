@@ -67,12 +67,12 @@ export const askMason = (location, vehicle = '') => `<p class="ask-mason">Not su
 export const plans = location => `<section class="plan-grid guide-plans" aria-label="Steer Me Right plans">
   <article class="plan-card" data-featured>
     <h2>Steer Me Right</h2><p class="plan-for">Best if the car is within 200 miles of you</p><p class="plan-description">We work the dealers and handle the haggling.</p><p class="plan-price">$395</p>
-    <ul><li>One model, with any trims, colors and packages</li><li>Dealers within 200 miles of you</li><li>New, used and CPO dealer inventory</li><li>We negotiate the price and check the fees</li><li>One dedicated advisor, start to finish</li><li>Written recommendations: what we found and what we’d do</li></ul>
+    <ul><li>One model, with any trims, colors and packages</li><li>Dealers within 200 miles of you</li><li>New cars from dealer inventory</li><li>We negotiate the price and check the fees</li><li>One dedicated advisor, start to finish</li><li>Written recommendations: what we found and what we’d do</li></ul>
     <a href="/#full-service" data-service-tier="full_service" data-cta-location="${location}" class="primary-button">Get Steer Me Right</a>
   </article>
   <article class="plan-card">
     <h2>Steer Me Right Pro</h2><p class="plan-for">Best if you want the best deal anywhere in the country</p><p class="plan-description">We search dealers nationwide, price the shipping and work your trade-in into the deal.</p><p class="plan-price">$695</p>
-    <ul><li>Everything in Steer Me Right</li><li>Dealers nationwide, not just within 200 miles</li><li>Shipping quotes on long-distance deals</li><li>Trade-in support: we compare offers on your trade-in from several areas and negotiate it with the deal</li><li>Offers on up to three models, priced side by side</li><li>Our pick of the best deal, judged on out-the-door price plus resale and running costs, not just the sticker</li></ul>
+    <ul><li>Everything in Steer Me Right, plus used and CPO cars</li><li>Dealers nationwide, not just within 200 miles</li><li>Shipping quotes on long-distance deals</li><li>Trade-in support: we compare offers on your trade-in from several areas and negotiate it with the deal</li><li>Offers on up to three models, priced side by side</li><li>Our pick of the best deal, judged on out-the-door price plus resale and running costs, not just the sticker</li></ul>
     <a href="/#concierge" data-service-tier="concierge" data-cta-location="${location}" class="outline-button">Get Steer Me Right Pro</a>
   </article>
 </section>
@@ -149,7 +149,7 @@ ${market.mapSvg ? `<figure class="market-map">\n${market.mapSvg}<figcaption>${ma
 <h2 id="how">How it works from ${market.name}</h2>
 <ol>
 <li><strong>Tell us the car.</strong> Model, trims and colors you’d accept, budget, and how far you’d go to pick it up. Mason replies within one business day to confirm the search and when it starts.</li>
-<li><strong>We find the cars.</strong> Your advisor searches new, used and CPO dealer inventory for the model.</li>
+<li><strong>We find the cars.</strong> Your advisor searches dealer inventory for the model: new cars on the Steer Me Right plan, and new, used and CPO cars on Steer Me Right Pro.</li>
 <li><strong>We get written offers and negotiate.</strong> Each dealer is asked for an out-the-door price in writing. Offers go against each other, and add-ons and padded fees get questioned before you see a contract.</li>
 <li><strong>You pick.</strong> We send written recommendations and our pick of the best deal. You make the final call, sign the paperwork and pick up the car from the dealer.</li>
 </ol>
@@ -166,7 +166,7 @@ ${faq([
     ['What if I change my mind?', 'Cancel before negotiations begin and you get a full refund. During negotiations, refund eligibility depends on the work already done. Read the <a href="/policy.html#refund-policy">refund policy</a>.'],
   ])}
 
-<div class="highlight-box"><p><strong>Ready to hand off the dealers?</strong> <a href="/#full-service" data-service-tier="full_service">The Steer Me Right plan is $395</a> and <a href="/#concierge" data-service-tier="concierge">Steer Me Right Pro is $695</a>, for new, used and CPO cars. Full refund if you cancel before negotiations begin. Dealers and lenders pay us nothing.</p></div>
+<div class="highlight-box"><p><strong>Ready to hand off the dealers?</strong> <a href="/#full-service" data-service-tier="full_service">The Steer Me Right plan is $395</a> for new cars, and <a href="/#concierge" data-service-tier="concierge">Steer Me Right Pro is $695</a> for new, used and CPO cars. Full refund if you cancel before negotiations begin. Dealers and lenders pay us nothing.</p></div>
 
 <section class="guide-notes" aria-labelledby="guide-sources"><h2 id="guide-sources">Sources and updates</h2><p>Written by <a href="/about.html">Mason</a>, Steer Me Right’s founder and lead advisor. Steer Me Right is based in Austin, Texas, and has no office in ${market.name}. ${market.figures ? 'The market figures come from the public sources named in the table and will be refreshed when this page is updated.' : `The listing figures were pulled on ${pulled} and will be refreshed when this page is updated.`} If something is out of date or wrong, email <a href="mailto:hello@steermeright.com">hello@steermeright.com</a> and we will correct it.</p><p>Other cities: ${others} · <a href="/${data.hub.slug}">all cities</a>. Related: <a href="/car-negotiation-service.html">car negotiation service</a> and <a href="/car-buying-service-cost.html">what a car buying service costs</a>.</p>${market.photo || market.mapSvg ? credits(market) : ''}</section>
 </div>
@@ -232,7 +232,7 @@ ${faq([
     ['What if I change my mind?', 'Cancel before negotiations begin and you get a full refund. During negotiations, refund eligibility depends on the work already done. Read the <a href="/policy.html#refund-policy">refund policy</a>.'],
   ])}
 
-<div class="highlight-box"><p><strong>Ready to hand off the dealers?</strong> <a href="/#full-service" data-service-tier="full_service">The Steer Me Right plan is $395</a> and <a href="/#concierge" data-service-tier="concierge">Steer Me Right Pro is $695</a>, for new, used and CPO cars. Full refund if you cancel before negotiations begin. Dealers and lenders pay us nothing.</p></div>
+<div class="highlight-box"><p><strong>Ready to hand off the dealers?</strong> <a href="/#full-service" data-service-tier="full_service">The Steer Me Right plan is $395</a> for new cars, and <a href="/#concierge" data-service-tier="concierge">Steer Me Right Pro is $695</a> for new, used and CPO cars. Full refund if you cancel before negotiations begin. Dealers and lenders pay us nothing.</p></div>
 
 <section class="guide-notes" aria-labelledby="guide-sources"><h2 id="guide-sources">Sources and updates</h2><p>Written by <a href="/about.html">Mason</a>, Steer Me Right’s founder and lead advisor. Steer Me Right is based in Austin, Texas, and has no other office. The listing figures were pulled on ${pulled} and will be refreshed when this page is updated. If something is out of date or wrong, email <a href="mailto:hello@steermeright.com">hello@steermeright.com</a> and we will correct it.</p><p>Related: <a href="/car-buying-service.html">car buying service</a>, <a href="/car-negotiation-service.html">car negotiation service</a> and <a href="/compare-car-buying-services.html">car buying services compared</a>.</p></section>
 </div>

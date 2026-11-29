@@ -20,7 +20,7 @@ The result has the buyer's name, where they live, the plan and every search answ
 
 Turn the answers into filters and state them in a line or two before searching:
 - Models and trims. When the buyer named a model, stay with it; when they described a type of car, pick two to four models that fit.
-- Model years, mileage ceiling, and new, used or certified.
+- Model years, mileage ceiling, and new, used or certified. Steer Me Right (`full_service`) covers new cars only (rule of November 29, 2026): search `car_type=new` whatever the intake says, and if the buyer asked for used or certified, tell Mason in the run summary; offering Pro is his call. A Steer Me Right buyer who paid before November 29, 2026 keeps used and certified.
 - The budget is all-in: tax, title, registration and dealer fees come out of it. Set the advertised-price ceiling at the budget minus the buyer's state sales tax and about $1,000 of fees. Keep a car slightly over it only if it looks likely to come down.
 - Must-have features, colors and dealbreakers.
 - Location: the main ZIP code of the buyer's city.

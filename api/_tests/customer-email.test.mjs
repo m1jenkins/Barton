@@ -379,7 +379,7 @@ const patToday = template => renderCustomerEmail(template, buyerFromRow({ ...SAM
 // and has its own test), first 16 hex. Without a live link every email must
 // stay byte-for-byte what Mason approved; change these only with his OK on new copy.
 const TODAY = Object.freeze({
-  welcome: '96bd0628fd7e3aec', what_to_expect: 'df5cdfba9d000ed0', deal_done: '03fac51172d220da', review_ask: '960a71ae060b6bca'
+  welcome: '9bf2a2debf7cef22', what_to_expect: 'df5cdfba9d000ed0', deal_done: '03fac51172d220da', review_ask: '960a71ae060b6bca'
 });
 function snapshot(template, options) {
   const hash = createHash('sha256');
