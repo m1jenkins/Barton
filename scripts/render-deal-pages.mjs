@@ -308,14 +308,19 @@ function dealsPage(config, vehicles, sources) {
   };
   checkNeeds(vehicles, [...page.cashNeeds, ...page.choiceNeeds, ...page.programNeeds, ...page.regions.flatMap(region => region.needs)], 'deals page');
 
+  // Each pick ends with its own "Ask Mason" button (November 29, 2026). Clarity showed phone visitors tapping the car names
+  // here and none tapping the dark plans box that used to follow the list, so the ask sits where they already are. The
+  // button opens the site's inquiry form with the car and offer filled in; data-cta-location names the pick.
   const pickHtml = picks.map(item => {
     const { pick, vehicle, card } = item;
+    const offer = `${card.figure} ${card.word}`;
     return `<li><p class="vp-ic-offers__label">${carLink(vehicle)}</p>
 <p class="vp-ic-offers__big">${esc(card.figure)} <span>${esc(card.word)}</span></p>
 <p class="vp-ic-offers__text">${esc(card.text)}</p>
 <p class="dl-pick__less">About ${dollars(item.less)} less than a ${dollars(item.price)} loan over ${item.months} months at ${baseRate}%.</p>
 <p class="dl-pick__who"><strong>Who it suits.</strong> ${fill(pick.who, { even: item.even })}</p>
-<p class="dl-pick__catch"><strong>The catch.</strong> ${fill(pick.catch, {})}</p></li>`;
+<p class="dl-pick__catch"><strong>The catch.</strong> ${fill(pick.catch, {})}</p>
+<p class="dl-pick__ask"><button type="button" class="ask-mason__button" data-open-inquiry="Deal question: ${esc(offer)}" data-inquiry-vehicle="${esc(vehicle.name)}" data-inquiry-prompt="The trim you want, your ZIP code and when you’d like to buy" data-cta-location="deal-new-car-deals-this-month-pick-${vehicle.slug.replace(/-price\.html$/, '')}" aria-label="Ask Mason about the ${esc(vehicle.name)} ${esc(offer)} offer">Ask Mason</button></p></li>`;
   }).join('\n');
 
   // APR
@@ -411,8 +416,8 @@ ${tabs([['verdict', 'Verdict'], ['apr', '0% APR'], ['cash', 'Cash back'], ['choi
 <ul class="vp-ic-offers dl-picks" role="list">
 ${pickHtml}
 </ul>
+<p class="dl-handoff">Rather not call dealers yourself? We contact dozens of dealers, negotiate the price and fees, and bring you the offers. From $395. Full refund if you cancel before negotiations begin. <a href="#plans" data-cta-location="deals-early">See the plans</a></p>
 </section>
-${cta}
 
 <section id="apr" class="vp-section">
 <h2>${page.aprHeading}</h2>

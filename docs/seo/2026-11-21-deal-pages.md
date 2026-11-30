@@ -37,6 +37,7 @@ npm run check:deals   # CI runs this; fails when the pages drift
 - Cash or 0%: `breakEven()` finds the loan rate at which cash and the low rate cost the same, from each guide's `incentives.choice` inputs (price, months, the 6.35% average new-car rate). Below that rate, take the cash.
 - Prose that quotes a guide's wording carries `needs` strings; the build fails if a refreshed guide no longer contains them. Copy may use `{tokens}`; an unknown token throws.
 - Headline offers and the by-brand blocks use each guide's `incentives.cards`; the military, college and loyalty table merges identical offers across cars.
+- Each of the four picks ends with an "Ask Mason" button that opens the inquiry form with the car and offer filled in (`data-cta-location` `deal-new-car-deals-this-month-pick-<car>`). It replaced the dark plans box after the picks on November 29, 2026: Clarity (October 29 to November 27) showed phone visitors tapping the car names in the picks and none tapping the box. A plain line under the picks keeps the refund sentence (the test needs it) and links the plans. The ranking page keeps the box.
 
 ## Rules
 

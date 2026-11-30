@@ -54,12 +54,17 @@
 
 /* Picks: the price guide's two-by-two offer grid with who it suits and the catch */
 .dr .dl-body .dl-picks { margin-top:18px; }
-.dr .dl-picks li { padding-bottom:26px; }
+.dr .dl-picks li, .dr .dl-picks li:nth-child(even) { padding-bottom:26px; }
 .dr .dl-picks .vp-ic-offers__label { font-size:16px; }
 .dr .dl-picks p { margin:0; }
 .dr .dl-picks .dl-pick__less { margin-top:8px; font-size:14px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
 .dr .dl-picks .dl-pick__who, .dr .dl-picks .dl-pick__catch { margin-top:8px; font-size:14.5px; line-height:1.55; color:var(--ink); }
 .dr .dl-picks .dl-pick__catch { color:var(--muted); }
+/* Each pick's "Ask Mason" button sits at the foot of its cell, so the two in a row line up */
+.dr .dl-picks .dl-pick__ask { margin-top:auto; padding-top:16px; }
+.dr .dl-picks .dl-pick__ask .ask-mason__button { white-space:nowrap; }
+.dr .dl-body .dl-handoff { margin-top:24px; font-size:15px; line-height:1.6; color:var(--muted); }
+.dr .dl-body .dl-handoff a { font-weight:600; white-space:nowrap; }
 .dr .dl-body .dl-sub { margin:36px 0 0; font-size:clamp(21px,2vw,25px); line-height:1.2; letter-spacing:-.02em; }
 
 /* By brand: the guides' own headline cards, listed under each maker */
