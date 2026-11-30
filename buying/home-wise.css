@@ -80,6 +80,11 @@
    below that the row swipes sideways and runs to the screen edges so the next card peeks in. */
 .dr.wz .wz-hero-rating { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 8px; margin-bottom:24px; font-size:15px; line-height:22px; font-weight:600; color:var(--wz-on-sign); }
 .dr.wz .wz-hero-rating strong { font-weight:600; }
+/* The whole rating line links to the Google Maps listing, where the reviews are (November 29, 2026) */
+.dr.wz .wz-hero-rating a { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 8px; color:inherit; text-decoration:none; border-radius:9999px; }
+.dr.wz .wz-hero-rating a > span:last-child { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.dr.wz .wz-hero-rating a:hover > span:last-child { text-decoration-thickness:2px; }
+.dr.wz .wz-hero-rating a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
 .dr.wz .wz-google-badge { display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:#fff; }
 .dr.wz .wz-google-badge .wz-google-g { width:15px; height:15px; }
 .dr.wz .wz-stars { color:#E9A100; font-size:16px; line-height:1; letter-spacing:2px; }
