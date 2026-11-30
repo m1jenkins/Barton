@@ -3,6 +3,9 @@ import { UPLOAD_ORIGIN, blobStore, documentSettings, finishUpload, startUpload }
 import { keepLooking, makePick } from './_lib/buyer-picks.js';
 import { checkLink, dealTrackerSettings, dollars, loadBuyerView, loadPhotoSource, renderLinkClosed, renderNotice, renderPickConfirm, renderTracker, renderUnavailable, touchOpened } from './_lib/deal-tracker.js';
 import { header, readRawBody, requestUrl, withApiErrors } from './_lib/http.js';
+import { fetchPhoto } from './_lib/listing-media.js';
+
+export { fetchPhoto };
 
 // A buyer's Deal Tracker at /deal/<token> (vercel.json rewrites it here as ?t=).
 // GET checks the link, renders the page and records the open. A listing photo,
@@ -31,10 +34,6 @@ const SECURITY_HEADERS = Object.freeze({
 });
 const REFUSED = Object.freeze({ invalid: 404, revoked: 410, expired: 410 });
 const MASON = 'mason@steermeright.com';
-// A listing photo passed through: an image type, under Vercel's 4.5 MB response cap.
-const PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
-const PHOTO_MAX_BYTES = 4 * 1024 * 1024;
-const PHOTO_TIMEOUT_MS = 8000;
 const PHOTO = /^(\d{1,2})\.(\d{1,2})$/;
 
 function send(res, status, body, extra = {}) {
@@ -101,29 +100,6 @@ function reviewError(view, { car = null, price = null } = {}, isPick = false) {
   if (car.best_cents == null) return { error: 'no_price' };
   if (car.best_cents !== price) return { error: 'price_changed', current_cents: car.best_cents };
   return null;
-}
-
-// Fetches one listing photo and hands back its bytes and type, or null when it
-// can't be had as a small image. No cookies, no referrer, no redirects followed:
-// a redirect could point anywhere.
-export async function fetchPhoto(url, { fetchImpl = fetch } = {}) {
-  try {
-    const response = await fetchImpl(url, {
-      redirect: 'manual', credentials: 'omit', referrerPolicy: 'no-referrer',
-      headers: { Accept: 'image/avif,image/webp,image/jpeg,image/png,image/*;q=0.8' },
-      signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS)
-    });
-    if (response.status !== 200) return null;
-    const type = String(response.headers.get('content-type') ?? '').split(';', 1)[0].trim().toLowerCase();
-    if (!PHOTO_TYPES.has(type)) return null;
-    const length = Number(response.headers.get('content-length'));
-    if (Number.isFinite(length) && length > PHOTO_MAX_BYTES) return null;
-    const body = Buffer.from(await response.arrayBuffer());
-    if (!body.length || body.length > PHOTO_MAX_BYTES) return null;
-    return { body, type };
-  } catch {
-    return null;
-  }
 }
 
 // documentStore: the Blob store, for tests; by default built from documentSettings

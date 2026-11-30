@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+// Local preview of the ops dashboard, for Mason to look over a layout change
+// before it deploys. It is the real handler (api/ops.js) on an in-memory
+// database built from db/*.sql and filled with made-up buyers and dealers: no
+// Neon, no secrets, no real names. The preview signs itself in, so every form
+// works and saves into that throwaway database. Car photos are the site's own
+// vehicle images, served through the page's real ?photo= route.
+// npm run ops:preview, then open http://127.0.0.1:4182
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { PGlite } from '@electric-sql/pglite';
+import { opsHandler } from '../api/ops.js';
+
+const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const PASSWORD = 'ops-preview-password-not-a-secret';
+const MIGRATIONS = ['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql', '003_checkout_offer_snapshot.sql',
+  '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql', '007_deal_events.sql', '008_deal_events_per_car.sql',
+  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql'];
+// The made-up photo host, mapped to the site's own car photos.
+const PHOTO_HOST = 'https://photos.example/';
+const HOUR = 3600000;
+const at = hoursAgo => new Date(Date.now() - hoursAgo * HOUR).toISOString();
+
+function tagged(client) {
+  const sql = async (strings, ...values) => {
+    const query = strings.reduce((text, part, index) => text + (index ? `$${index}` : '') + part, '');
+    return (await client.query(query, values)).rows;
+  };
+  sql.begin = fn => client.transaction(tx => fn(tagged(tx)));
+  sql.json = value => JSON.stringify(value);
+  return sql;
+}
+
+// The sample deal keeps one ID, so its page's address survives a restart.
+const SAMPLE_DEAL = '11111111-1111-4111-8111-111111111111';
+
+async function buyer(pg, name, city, fields, { paidHoursAgo, shortlistedHoursAgo = null, id = crypto.randomUUID() }) {
+  const attempt = crypto.randomUUID(), purchase = crypto.randomUUID(), session = `cs_test_${id}`, dealId = crypto.randomUUID();
+  await pg.query(`INSERT INTO checkout_attempts (id, client_reference_id, idempotency_key, request_hash, tier_id, expected_amount, status)
+    VALUES ($1, $1, $2, $3, 'full_service', 39500, 'paid')`, [attempt, attempt, 'a'.repeat(64)]);
+  await pg.query(`INSERT INTO stripe_events (event_id, event_type, checkout_session_id, livemode, stripe_created_at)
+    VALUES ($1, 'checkout.session.completed', $1, false, now())`, [session]);
+  await pg.query(`INSERT INTO purchases (id, checkout_session_id, checkout_attempt_id, client_reference_id, stripe_event_id,
+    stripe_payment_intent_id, tier_id, amount_total, currency, payment_status, livemode, paid_at)
+    VALUES ($1, $2, $3, $3, $2, $4, 'full_service', 39500, 'usd', 'paid', false, now())`, [purchase, session, attempt, `pi_${id}`]);
+  await pg.query(`INSERT INTO onboarding_submissions (id, checkout_session_id, purchase_id, idempotency_key, request_hash, tier_id, name, email, phone, city, fields, created_at)
+    VALUES ($1, $2, $3, $4, $5, 'full_service', $6, 'buyer@example.test', '512-555-0100', $7, $8, $9)`,
+  [id, session, purchase, id, 'b'.repeat(64), name, city, JSON.stringify(fields), at(paidHoursAgo)]);
+  await pg.query('INSERT INTO deals (id, onboarding_id, shortlisted_at, created_at, search_summary) VALUES ($1, $2, $3, $4, $5)',
+    [dealId, id, shortlistedHoursAgo == null ? null : at(shortlistedHoursAgo), at(paidHoursAgo),
+      shortlistedHoursAgo == null ? null : 'Used RAV4s and CR-Vs from 2022 on within 100 miles. Five worth a first email; two more dropped for accident history.']);
+  await pg.query('INSERT INTO deal_tracker_links (onboarding_id) VALUES ($1)', [id]);
+  return { id, dealId };
+}
+
+async function seed(pg) {
+  const sam = await buyer(pg, 'Sam Sample', '78701', {
+    // Stored the way the chat intake sends it: option codes for the choices (buying/intake.js formValues).
+    preferred_makes: 'Toyota RAV4 or Honda CR-V', vehicle_type: 'suv', condition: 'used', model_years: '2022 or newer', year_min: '2022',
+    max_mileage: '40000', budget: '$38,000', payment_method: 'finance', financing_status: 'Yes, I’m pre-approved', trade_in: 'yes',
+    trade_vehicle: '2018 Honda Civic, about 70,000 miles', trade_mileage: '70000', timeline: '1-month', search_radius: 'Within 100 miles',
+    colors: 'White or silver, but not black. Gray interior if possible', dealbreakers: 'No accident history. No third row.',
+    needs: 'Two car seats and a big dog in the back. Mostly highway.', features: ['Heated seats', 'Apple CarPlay', 'Blind-spot monitor'],
+    notes: 'Looked at an XLE at a dealer last month and liked it.'
+  }, { paidHoursAgo: 240, shortlistedHoursAgo: 200, id: SAMPLE_DEAL });
+  const car = (rank, title, vin, dealer, location, color, mileage, [asking, market, target, walk, estimate], photos = []) => pg.query(
+    `INSERT INTO deal_listings (id, deal_id, rank, title, price_cents, market_price_cents, target_price_cents, walk_away_cents, est_otd_cents,
+      mileage, days_on_lot, vin, listing_url, dealer_name, dealer_location, dealer_phone, color, photo_urls, details)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, '512-555-0199', $16, $17::jsonb, $18::jsonb)`,
+    [crypto.randomUUID(), sam.dealId, rank, title, asking * 100, market * 100, target * 100, walk * 100, estimate * 100, mileage, 12 + rank * 9, vin,
+      `https://dealer.example/inventory/sample-${rank}`, dealer, location, color, JSON.stringify(photos.map(name => `${PHOTO_HOST}${name}.webp`)),
+      JSON.stringify({ trim: title.split(' ').slice(3).join(' '), drivetrain: 'AWD', interior_color: 'Gray fabric' })]);
+  await car(1, '2024 Toyota RAV4 XLE', '2T3P1RFV8RW000001', 'Example Motors of Springfield', 'Springfield (about 12 mi)', 'Ice Cap White', 12345, [34500, 34900, 36600, 37400, 37777], ['vehicle-toyota-rav4-xle-premium']);
+  await car(2, '2023 Honda CR-V EX-L', '5J6RS4H70PL000002', 'Sample Honda', 'Shelbyville (about 34 mi)', 'Crystal Black Pearl', 23456, [33900, 34300, 36100, 36900, 37150], ['vehicle-honda-cr-v-hybrid-sport']);
+  await car(3, '2024 Mazda CX-5 Select', 'JM3KFBCM1R0000003', 'Placeholder Mazda', 'Capital City (about 58 mi)', 'Soul Red Crystal', 44100, [31200, 31500, 33400, 34100, 34480], ['vehicle-mazda-cx-5-front']);
+  await car(4, '2022 Toyota RAV4 Limited', '2T3N1RFV4NW000004', 'Demo Toyota of Ogdenville', 'Ogdenville (about 140 mi)', 'Silver Sky Metallic', 31800, [35900, 35600, 37900, 38700, 39300]);
+  await car(5, '2023 Honda CR-V Sport', '7FARS6H50PE000005', 'Trial Auto Group', 'North Haverbrook (about 71 mi)', 'Lunar Rock', 28900, [32400, 32700, 34500, 35200, 35600]);
+  const log = (kind, dealer, hoursAgo, extra = {}) => pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents, note, options, source_message_id, occurred_at)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10)`, [sam.id, kind, extra.actor ?? 'sample-agent', dealer, extra.vin ?? null, extra.otd ?? null,
+    extra.note ?? null, extra.options ? JSON.stringify(extra.options) : null, extra.source ?? null, at(hoursAgo)]);
+  await log('first_email_sent', 'Example Motors of Springfield', 190, { source: 'gmail-101' });
+  await log('quote', 'Example Motors of Springfield', 120, { vin: '2T3P1RFV8RW000001', otd: 3710000, source: 'gmail-102', note: 'Written price. Includes an $899 protection package and a $225 doc fee.' });
+  await log('counter', 'Example Motors of Springfield', 96, { source: 'gmail-103', note: 'Asked them to take the protection package off.' });
+  await log('quote', 'Example Motors of Springfield', 30, { vin: '2T3P1RFV8RW000001', otd: 3640000, source: 'gmail-104', note: 'Package removed. $36,400 out the door, good through Saturday.' });
+  await log('first_email_sent', 'Sample Honda', 190, { source: 'gmail-201' });
+  await log('email_received', 'Sample Honda', 50, { source: 'gmail-202', note: 'No numbers. Asked the buyer to come in for a test drive first.' });
+  await log('first_email_sent', 'Placeholder Mazda', 188, { source: 'gmail-301' });
+  await log('first_email_sent', 'Trial Auto Group', 188, { source: 'gmail-501' });
+  await log('dropped', 'Trial Auto Group', 140, { source: 'gmail-502', note: 'Car sold before they answered.' });
+  await log('quote', 'Loaner Lot Toyota', 20, { otd: 3590000, source: 'text:G-900', note: 'Texted a price on a white 2024 XLE they have arriving Friday. Not on the shortlist.' });
+  await log('needs_mason', 'Example Motors of Springfield', 4, { note: 'Example Motors is at $36,400, $200 under target. Take it, or counter once more at $36,000?', options: ['Take $36,400', 'Counter at $36,000'] });
+  await pg.query(`INSERT INTO dealer_email_drafts (id, deal_id, dealer_name, listing_ranks, to_email, subject, body, status, created_at)
+    VALUES ($1, $2, 'Demo Toyota of Ogdenville', '{4}', 'sales@dealer.example', 'Out-the-door price on the RAV4 Limited', 'Hello', 'pending', $3)`,
+  [crypto.randomUUID(), sam.dealId, at(26)]);
+  await pg.query(`INSERT INTO dealer_text_threads (onboarding_id, contact_key, contact_name, how, last_synced_at) VALUES
+    ($1, '5125550101', 'Robin · Example Motors', 'contact_tag', $2), ($1, '5125550109', 'Jo · Loaner Lot Toyota', 'contact_tag', $2),
+    ($1, '5125550177', 'Alex · Somewhere Auto', 'contact_tag', $2)`, [sam.id, at(0.1)]);
+  await pg.query(`INSERT INTO dealer_text_contacts (onboarding_id, phone_key, dealer_name, added_by) VALUES ($1, '5125550101', 'Example Motors of Springfield', 'sample-agent')`, [sam.id]);
+  const text = (guid, contact, name, hoursAgo, fromDealer, body) => pg.query(`INSERT INTO dealer_texts (message_guid, onboarding_id, contact_key, contact_name, sent_at, from_dealer, body)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)`, [guid, sam.id, contact, name, at(hoursAgo), fromDealer, body]);
+  await text('G-101', '5125550101', 'Robin · Example Motors', 6, false, 'Thanks Robin. Can you hold it through Saturday if we get to $36,000?');
+  await text('G-102', '5125550101', 'Robin · Example Motors', 2, true, 'I can hold it till Saturday. Let me ask my manager about 36,000.');
+  await text('G-900', '5125550109', 'Jo · Loaner Lot Toyota', 20, true, 'We have a white 24 XLE landing Friday, 35,900 out the door if you want first look.');
+  await text('G-700', '5125550177', 'Alex · Somewhere Auto', 9, true, 'Saw you were looking for a RAV4. Still in the market?');
+  await pg.query('INSERT INTO buyer_text_threads (onboarding_id, last_synced_at) VALUES ($1, $2)', [sam.id, at(0.1)]);
+  await pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body) VALUES ('B-1', $1, $2, true, 'Sample text')`, [sam.id, at(7)]);
+  await pg.query(`INSERT INTO buyer_updates (onboarding_id, body, status, actor) VALUES ($1, $2, 'draft', 'car-negotiation')`,
+    [sam.id, 'Two written prices are in. The RAV4 is the best so far at $36,400 out the door. Nothing to do on your side yet.']);
+
+  // A buyer whose search hasn't run, and a closed deal, so the front page has all three.
+  await buyer(pg, 'Riley Example', '75201', {
+    preferred_makes: 'Mazda Miata', condition: 'new', budget: '$36,000', payment_method: 'cash', trade_in: 'no',
+    timeline: 'flexible', search_radius: 'Anywhere in the US', colors: 'Anything but white'
+  }, { paidHoursAgo: 20 });
+  const done = await buyer(pg, 'Casey Placeholder', '77002', { preferred_makes: 'Honda Civic', condition: 'new', budget: '$29,000', colors: 'Open to any color' },
+    { paidHoursAgo: 600, shortlistedHoursAgo: 560 });
+  await pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, note, occurred_at) VALUES ($1, 'closed', 'mason', 'Bought', $2)`, [done.id, at(100)]);
+  return sam.id;
+}
+
+export async function createOpsPreview() {
+  const pg = await PGlite.create();
+  for (const name of MIGRATIONS) await pg.exec(await readFile(resolve(root, 'db', name), 'utf8'));
+  const sampleDeal = await seed(pg);
+  const sql = tagged(pg);
+  // A listing photo: the made-up host answers with one of the site's own car photos.
+  const fetchImpl = async url => {
+    const name = String(url).startsWith(PHOTO_HOST) ? /^[\w-]+(?=\.webp$)/.exec(String(url).slice(PHOTO_HOST.length))?.[0] : null;
+    if (!name) return new Response(null, { status: 404 });
+    return new Response(await readFile(resolve(root, `assets/external/optimized/${name}-640.webp`)), { status: 200, headers: { 'content-type': 'image/webp' } });
+  };
+  const server = createServer((req, res) => {
+    if (req.url === '/') { res.writeHead(302, { Location: `/api/ops?deal=${sampleDeal}` }).end(); return; }
+    const handler = opsHandler({
+      environment: {
+        OPS_PASSWORD: PASSWORD, DEAL_TRACKER_ENABLED: 'true', DEAL_TRACKER_SECRET: 'ops-preview-tracker-secret-not-a-secret',
+        APP_ORIGIN: `http://${req.headers.host}`
+      },
+      getDatabase: () => sql, fetchImpl
+    });
+    // The preview signs itself in. Nothing here is real, and it listens on this Mac only.
+    req.headers.authorization = `Basic ${Buffer.from(`preview:${PASSWORD}`).toString('base64')}`;
+    req.headers['x-forwarded-proto'] = 'http';
+    Promise.resolve(handler(req, res)).catch(error => { console.error(error); if (!res.headersSent) res.writeHead(500); res.end('Preview error'); });
+  });
+  return { server, sampleDeal };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const port = Number(process.env.OPS_PREVIEW_PORT || 4182);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid OPS_PREVIEW_PORT');
+  const { server, sampleDeal } = await createOpsPreview();
+  server.listen(port, '127.0.0.1', () => console.log(`Ops dashboard preview: http://127.0.0.1:${port}/api/ops\nSample deal: http://127.0.0.1:${port}/api/ops?deal=${sampleDeal}`));
+}

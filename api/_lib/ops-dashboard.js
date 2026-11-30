@@ -3,12 +3,16 @@ import { ConfigError } from './config.js';
 import { DOC_LABELS } from './buyer-documents.js';
 import { clearPick } from './buyer-picks.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
+import { CAR_STATES, buyerWants, carBoard, carColor, carFlags } from './deal-board.js';
 import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, pickStatus } from './deal-view.js';
+import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
 
 // Mason's private deal dashboard at /api/ops (docs/implementation-operations.md,
 // "Ops dashboard"). Everything on it is read from Neon: the deals opened at paid
 // intake or by the /car-search skill and the deal_events log his agents add to.
-// It only ever writes one thing, a 'resolved' row when Mason marks a needs_mason item done.
+// A deal's own page leads with what the buyer wants and a card per car
+// (deal-board.js). The page adds rows for Mason (editDeal, resolveNeed) and
+// works the Deal Tracker panel; it never shows a buyer's email or phone.
 
 const STALE_DAYS = 2;
 const TIME_ZONE = 'America/Chicago';
@@ -117,16 +121,19 @@ export function agentStatus(runs, logged, now = Date.now()) {
 }
 
 // tracker: whether the Deal Tracker is on. Only then are its link row, Buyer
-// Updates, Buyer Picks and Buyer Documents read, so with it off
-// the page runs exactly the queries it always has.
+// Updates, Buyer Picks and Buyer Documents read, and the Dealer Texts and the
+// Buyer Texts' sync time (db/014, db/016), so with it off the page reads only
+// the tables it always has. The buyer's intake answers come as `fields`; their
+// email and phone are never read here.
 export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
-  const [deal] = await sql`SELECT d.id, d.onboarding_id, d.search_summary, d.created_at, d.shortlisted_at, o.name, o.city, o.tier_id
+  const [deal] = await sql`SELECT d.id, d.onboarding_id, d.search_summary, d.created_at, d.shortlisted_at, o.name, o.city, o.tier_id,
+      o.fields, o.created_at AS intake_at
     FROM deals d JOIN onboarding_submissions o ON o.id = d.onboarding_id WHERE d.onboarding_id = ${onboardingId}`;
   if (!deal) return null;
-  const [listings, events, drafts, links, updates, picks, documents] = await Promise.all([
-    sql`SELECT rank, title, vin, price_cents, market_price_cents, target_price_cents, walk_away_cents, mileage, days_on_lot,
-        dealer_name, dealer_location, listing_url FROM deal_listings WHERE deal_id = ${deal.id} ORDER BY rank`,
-    sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, note, options, answer, resolves_event_id, occurred_at
+  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerTexts] = await Promise.all([
+    sql`SELECT rank, title, vin, price_cents, market_price_cents, target_price_cents, walk_away_cents, est_otd_cents, mileage, days_on_lot,
+        color, photo_urls, details, dealer_name, dealer_location, dealer_phone, listing_url FROM deal_listings WHERE deal_id = ${deal.id} ORDER BY rank`,
+    sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, note, options, answer, resolves_event_id, source_message_id, occurred_at
       FROM deal_events WHERE onboarding_id = ${onboardingId} ORDER BY occurred_at DESC, id DESC`,
     sql`SELECT dealer_name, status, created_at, sent_at, last_error FROM dealer_email_drafts WHERE deal_id = ${deal.id} ORDER BY created_at`,
     tracker ? sql`SELECT version, revoked_at, first_opened_at, last_opened_at FROM deal_tracker_links WHERE onboarding_id = ${onboardingId}` : [],
@@ -135,9 +142,33 @@ export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
     tracker ? sql`SELECT id, kind, opened_by_update_id, vin, dealer_name, otd_cents, created_at, cleared_at, cleared_by
       FROM buyer_picks WHERE onboarding_id = ${onboardingId} ORDER BY created_at DESC, id DESC` : [],
     tracker ? sql`SELECT id, doc_type, content_type, bytes, created_at, deleted_at
-      FROM buyer_documents WHERE onboarding_id = ${onboardingId} ORDER BY created_at DESC, id DESC` : []
+      FROM buyer_documents WHERE onboarding_id = ${onboardingId} ORDER BY created_at DESC, id DESC` : [],
+    tracker ? sql`SELECT contact_key, contact_name, last_synced_at FROM dealer_text_threads
+      WHERE onboarding_id = ${onboardingId} ORDER BY contact_name NULLS LAST, contact_key` : [],
+    // The newest texts are enough to say where each dealer's thread stands.
+    tracker ? sql`SELECT message_guid, contact_key, sent_at, from_dealer, body, unsent FROM dealer_texts
+      WHERE onboarding_id = ${onboardingId} ORDER BY sent_at DESC, message_guid LIMIT 400` : [],
+    tracker ? sql`SELECT phone_key, dealer_name FROM dealer_text_contacts WHERE onboarding_id = ${onboardingId} ORDER BY id` : [],
+    tracker ? sql`SELECT t.last_synced_at, (SELECT max(b.sent_at) FROM buyer_texts b
+        WHERE b.onboarding_id = t.onboarding_id AND b.from_buyer) AS last_from_buyer
+      FROM buyer_text_threads t WHERE t.onboarding_id = ${onboardingId}` : []
   ]);
-  return { deal, listings, events, drafts, ...(tracker ? { tracker: { link: links[0] ?? null, updates, picks, documents, url: null } } : {}) };
+  return {
+    deal, listings, events, drafts,
+    ...(tracker ? {
+      tracker: { link: links[0] ?? null, updates, picks, documents, url: null },
+      texts: { threads, messages, contacts }, buyer_texts: buyerTexts[0] ?? null
+    } : {})
+  };
+}
+
+// One of a car's stored listing photos, as a URL the server may fetch, or null.
+// rank and index (from 0) pick it; the URL itself never comes from the request.
+export async function loadDealPhoto(sql, onboardingId, rank, index) {
+  if (!Number.isSafeInteger(rank) || !Number.isSafeInteger(index) || index < 0 || index >= MAX_PHOTOS) return null;
+  const [row] = await sql`SELECT l.photo_urls FROM deal_listings l JOIN deals d ON d.id = l.deal_id
+    WHERE d.onboarding_id = ${onboardingId} AND l.rank = ${rank}`;
+  return row ? photoList(row.photo_urls)[index] ?? null : null;
 }
 
 // A needs_mason row that is still open, or null. Used before logging 'resolved'.
@@ -481,7 +512,57 @@ details.note p{color:var(--text);white-space:pre-wrap}
 .auth-fallback summary{padding:0;font-size:13px}
 .auth-fallback .auth-form{margin-top:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media (max-width:640px){.hide-sm{display:none}th,td{padding:9px 10px}}
+.wants{padding:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:0}
+.facts div{min-width:0}
+.facts dt,.wants h3{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 2px}
+.facts dd{margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.wants-block{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.wants-block p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.wants-block.avoid{border:1px solid var(--warn);border-radius:8px;padding:10px 12px;background:var(--warn-bg)}
+.wants-block.avoid h3{color:var(--warn)}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:8px 0 6px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:48px}
+.sw.sep{align-self:center;min-width:0;padding-top:0}
+.chip{position:relative;display:block;width:46px;height:46px;border-radius:9px;border:1px solid rgba(128,128,128,.55)}
+.chip.any{background:conic-gradient(#c2212b,#f0cc1f,#2f6d41,#2057b8,#5f3b8d,#c2212b)}
+.sw.no .chip::before,.sw.no .chip::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:5px;margin-left:-2.5px;background:#d92d20;border-radius:3px;box-shadow:0 0 0 1.5px #fff;transform:rotate(45deg)}
+.sw.no .chip::after{transform:rotate(-45deg)}
+.sw.no{color:#d92d20;font-weight:600}
+.chip.sm{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start;margin-top:12px}
+.car{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.car[open]{border-color:var(--accent)}
+.car.s-dropped{opacity:.62}
+.car>summary{display:flex;flex-direction:column;padding:0;color:var(--text);list-style:none;cursor:pointer}
+.car>summary::-webkit-details-marker{display:none}
+.car>summary:hover .car-title{text-decoration:underline}
+.car-photo{display:grid;place-items:center;aspect-ratio:16/10;background:var(--chip);color:var(--muted);overflow:hidden}
+.car-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.car-photo.none{aspect-ratio:auto;height:64px}
+.car-main{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
+.car-title{font-size:16px;font-weight:600}
+.car-line{font-size:14px}
+.car-state{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.car-flags{display:flex;flex-wrap:wrap;gap:6px}
+.car-stand{font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg);overflow-wrap:anywhere}
+.car-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:13px}
+.via{display:inline-flex;gap:5px;align-items:center;margin-right:10px}
+.via b{font-weight:600}
+.car-more{padding:0 14px 14px;border-top:1px solid var(--line);font-size:14px}
+.car-more h3{font-size:12px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+.car-more dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px 14px;margin:12px 0 0}
+.car-more dt{font-size:12px;color:var(--muted)}
+.car-more dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.car-more .list li{padding:8px 0}
+.more-cue::after{content:"Details ▾";color:var(--muted)}
+.car[open] .more-cue::after{content:"Close ▴"}
+details.fold{margin-top:14px}
+details.fold>summary{font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted);padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+details.fold[open]>summary{margin-bottom:10px}
+details.fold h2:first-of-type{margin-top:16px}
+.updated{font-size:13px}
+@media (max-width:640px){.hide-sm{display:none}th,td{padding:9px 10px}.facts{grid-template-columns:1fr 1fr}.facts dd{font-size:15px}}
 `;
 
 const optionList = options => (Array.isArray(options) ? options : typeof options === 'string' ? (() => { try { return JSON.parse(options); } catch { return []; } })() : [])
@@ -825,6 +906,150 @@ ${past.length ? safe`<ul class="list compact">${join(past, pick => safe`<li clas
   <p>${pick.kind === 'keep_looking' ? 'Asked' : 'Picked'} ${when(pick.created_at, now)} · cleared ${pick.cleared_by === 'mason' ? 'by you' : 'when the dealer was dropped'} ${when(pick.cleared_at, now)}</p></div></li>`)}</ul>` : ''}</div>`;
 }
 
+// What the buyer asked for, at the top of their deal's page: the short answers
+// as facts, their colors as swatches (a red X over one they ruled out) with the
+// answer as written under them, then the longer answers, dealbreakers first.
+function wantsSection(deal, wants, buyerTexts, now) {
+  const { facts, colors, notes } = wants;
+  const chip = (color, extra = '') => safe`<span class="sw${extra}"><span class="chip" style="background:${color.hex}"></span>${extra ? `No ${color.name.toLowerCase()}` : color.name}</span>`;
+  const swatches = colors && (colors.any || colors.wanted.length || colors.avoided.length || colors.interior.length)
+    ? safe`<div class="swatches" role="img" aria-label="${[
+      colors.wanted.length ? `Wants ${colors.wanted.map(color => color.name).join(', ')}` : colors.any || colors.avoided.length ? 'Open to any color' : '',
+      colors.avoided.length ? `ruled out ${colors.avoided.map(color => color.name).join(', ')}` : '',
+      colors.interior.length ? `interior ${colors.interior.map(color => color.name).join(', ')}` : ''].filter(Boolean).join('; ')}">
+      ${!colors.wanted.length && (colors.any || colors.avoided.length) ? raw('<span class="sw"><span class="chip any"></span>Any color</span>') : ''}${join(colors.wanted, color => chip(color))}${join(colors.avoided, color => chip(color, ' no'))}${colors.interior.length ? safe`<span class="sw sep">Interior</span>${join(colors.interior, color => chip(color))}` : ''}</div>`
+    : '';
+  const dealbreakers = notes.find(note => note.label === 'Dealbreakers');
+  const texted = buyerTexts
+    ? safe` Buyer Texts synced ${when(buyerTexts.last_synced_at, now)}${buyerTexts.last_from_buyer ? safe`; they last texted ${when(buyerTexts.last_from_buyer, now)}` : ''}.`
+    : '';
+  return safe`<h2>What they want</h2>
+<div class="card wants">
+  ${facts.length ? safe`<dl class="facts">${join(facts, fact => safe`<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`)}</dl>` : raw('<p class="muted">The intake has no search answers.</p>')}
+  ${colors ? safe`<div class="wants-block"><h3>Colors</h3>${swatches}<p class="muted">They wrote: “${colors.text}”</p></div>` : ''}
+  ${dealbreakers ? safe`<div class="wants-block avoid"><h3>Dealbreakers</h3><p>${dealbreakers.value}</p></div>` : ''}
+  ${join(notes.filter(note => note !== dealbreakers), note => safe`<div class="wants-block"><h3>${note.label}</h3><p>${note.value}</p></div>`)}
+  <p class="muted wants-block">From their intake on ${absolute(deal.intake_at ?? deal.created_at)}. Anything they've changed since by text or email isn't on this page yet.${texted}</p>
+</div>`;
+}
+
+const countOf = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+const STATE_TONES = Object.freeze({ agreed: 'good', quoted: 'good', replied: '', waiting: '', to_approve: 'warn', not_contacted: '', dropped: '' });
+const STATE_ORDER = Object.freeze(['agreed', 'quoted', 'replied', 'waiting', 'to_approve', 'not_contacted', 'dropped']);
+const webUrl = value => (/^https?:\/\//i.test(String(value ?? '')) ? String(value) : null);
+
+// Where a car or dealer stands, in one line: the newest logged event or text.
+function standLine(latest, now) {
+  if (!latest) return raw('<span class="muted">Nothing logged with this dealer yet.</span>');
+  const flat = clip(String(latest.text ?? '').replace(/\s+/g, ' ').trim(), 170);
+  const lead = latest.type === 'text' ? (latest.from_dealer ? 'Dealer texted' : 'You texted')
+    : `${KIND_LABELS[latest.kind] ?? latest.kind}${latest.otd_cents != null ? ` ${money(latest.otd_cents)}` : ''}`;
+  return safe`<strong>${lead}</strong>${flat ? safe`: ${flat}` : ''} <span class="muted nowrap">· ${when(latest.at, now)}</span>`;
+}
+
+const channelLine = (channels, now) => (channels.length
+  ? join(channels, channel => safe`<span class="via"><b>${channel.via}</b> <span class="muted">${when(channel.last, now)}</span></span>`)
+  : raw('<span class="muted">No contact yet</span>'));
+
+// What opens under a card: the dealer's history on this car and their latest texts.
+function carHistory(entry, now) {
+  const shown = entry.history.slice(0, 12);
+  return safe`${shown.length ? safe`<h3>History with this dealer (${entry.history.length})</h3><ul class="list compact">${join(shown, event => eventLine(event, now))}</ul>
+    ${entry.history.length > shown.length ? raw('<p class="muted">The rest is in the log below.</p>') : ''}` : ''}
+  ${entry.texts.length ? safe`<h3>Latest texts</h3><ul class="list compact">${join(entry.texts, text => safe`<li><div class="main"><strong>${text.from_dealer ? 'Dealer' : 'You'}</strong>
+    <p class="note">${text.unsent ? '[unsent]' : clip(String(text.body ?? '').replace(/\s+/g, ' ').trim(), 320)}</p></div><span class="muted nowrap">${when(text.sent_at, now)}</span></li>`)}</ul>` : ''}`;
+}
+
+// One card per car on the shortlist, cars in play first: photo, the car, its
+// dealer, where it stands, how Mason is talking to the dealer, and a link to
+// the dealer's own page. Opening a card shows its prices, details and history.
+function carCard(deal, car, wants, now) {
+  const color = carColor(car.color);
+  const flags = carFlags(car, wants);
+  const link = webUrl(car.listing_url);
+  const hasPhoto = photoList(car.photo_urls).length > 0;
+  const details = car.details && typeof car.details === 'object' && !Array.isArray(car.details) ? car.details : {};
+  const facts = DETAIL_FIELDS.map(([key, label]) => [label, details[key]]).filter(([, value]) => value != null && typeof value !== 'object' && String(value).trim());
+  const phone = String(car.dealer_phone ?? '').trim();
+  return safe`<details class="car s-${car.state}">
+  <summary>
+    <span class="car-photo${hasPhoto ? '' : ' none'}">${hasPhoto ? safe`<img src="/api/ops?deal=${deal.onboarding_id}&amp;photo=${Number(car.rank)}.0" alt="" loading="lazy" decoding="async">` : CAR_ICON}</span>
+    <span class="car-main">
+      <span class="car-title"><span class="muted">#${car.rank}</span> ${car.title}</span>
+      <span class="car-line">${color ? safe`<span class="chip sm" style="background:${color.hex}"></span>` : ''}${[car.color, car.mileage != null ? `${Number(car.mileage).toLocaleString('en-US')} mi` : null, car.price_cents != null ? `asking ${money(car.price_cents)}` : null].filter(Boolean).join(' · ') || '—'}</span>
+      <span class="car-line muted">${car.dealer_name}${car.dealer_location ? ` · ${car.dealer_location}` : ''}</span>
+      <span class="car-state"><span class="tag ${STATE_TONES[car.state]}">${CAR_STATES[car.state]}</span>${car.best_cents != null ? safe` <strong>${money(car.best_cents)}</strong> <span class="muted">out the door</span>${versus(car.best_cents, car.target_price_cents)}` : car.target_price_cents != null ? safe` <span class="muted">Target ${money(car.target_price_cents)}</span>` : ''}</span>
+      ${flags.length ? safe`<span class="car-flags">${join(flags, flag => safe`<span class="tag ${flag.tone === 'warn' ? 'warn' : ''}">${flag.text}</span>`)}</span>` : ''}
+      <span class="car-stand">${standLine(car.latest, now)}</span>
+      <span class="car-foot"><span>${channelLine(car.channels, now)}</span>${link ? safe`<a href="${link}" rel="noopener noreferrer" target="_blank">Dealer's page ↗</a>` : ''}<span class="more-cue"></span></span>
+    </span>
+  </summary>
+  <div class="car-more">
+    <dl><div><dt>Asking</dt><dd>${money(car.price_cents)}</dd></div><div><dt>Market</dt><dd>${money(car.market_price_cents)}</dd></div>
+      <div><dt>Target</dt><dd>${money(car.target_price_cents)}</dd></div><div><dt>Walk away</dt><dd>${money(car.walk_away_cents)}</dd></div>
+      <div><dt>Estimated total</dt><dd>${money(car.est_otd_cents)}</dd></div><div><dt>Best so far</dt><dd>${money(car.best_cents)}</dd></div>
+      <div><dt>Days on lot</dt><dd>${car.days_on_lot ?? '—'}</dd></div>${car.vin ? safe`<div><dt>VIN</dt><dd>${car.vin}</dd></div>` : ''}
+      ${phone ? safe`<div><dt>Dealer phone</dt><dd>${phone}</dd></div>` : ''}${join(facts, ([label, value]) => safe`<div><dt>${label}</dt><dd>${clip(String(value), 80)}</dd></div>`)}</dl>
+    ${carHistory(car, now)}
+  </div>
+</details>`;
+}
+
+// A dealer in the log with no car on the shortlist: the same card without a car.
+function dealerCard(entry, now) {
+  return safe`<details class="car s-${entry.state}">
+  <summary><span class="car-main">
+    <span class="car-title">${entry.dealer_name}</span>
+    <span class="car-line muted">No car on the shortlist</span>
+    <span class="car-state"><span class="tag ${STATE_TONES[entry.state]}">${CAR_STATES[entry.state]}</span>${entry.best_cents != null ? safe` <strong>${money(entry.best_cents)}</strong> <span class="muted">out the door</span>` : ''}</span>
+    <span class="car-stand">${standLine(entry.latest, now)}</span>
+    <span class="car-foot"><span>${channelLine(entry.channels, now)}</span><span class="more-cue"></span></span>
+  </span></summary>
+  <div class="car-more">${carHistory(entry, now)}</div>
+</details>`;
+}
+
+function carsSection(deal, board, wants, now) {
+  const cars = [...board.cars].sort((a, b) => STATE_ORDER.indexOf(a.state) - STATE_ORDER.indexOf(b.state) || a.rank - b.rank);
+  const contacted = cars.filter(car => !['not_contacted', 'to_approve'].includes(car.state)).length;
+  return safe`<h2>Cars (${cars.length})${cars.length ? safe` <span class="muted">· ${contacted} contacted</span>` : ''}</h2>
+${cars.length ? safe`<div class="cars">${join(cars, car => carCard(deal, car, wants, now))}</div>` : raw('<div class="card"><p class="empty">No cars on the shortlist.</p></div>')}
+${board.others.length ? safe`<h2>Other dealers in the log (${board.others.length})</h2><div class="cars">${join(board.others, entry => dealerCard(entry, now))}</div>` : ''}
+${board.loose.length ? safe`<h2>Dealer Texts not tied to a car (${board.loose.length})</h2><div class="card"><ul class="list">${join(board.loose, thread => safe`<li><div class="main">
+  <strong>${thread.contact_name ?? 'Unnamed contact'}</strong> <span class="muted">· ${countOf(thread.count, 'text')}</span>
+  ${thread.last ? safe`<p class="note"><strong>${thread.last.from_dealer ? 'Dealer' : 'You'}</strong>: ${clip(String(thread.last.text ?? '').replace(/\s+/g, ' ').trim(), 200)}</p>` : ''}
+  <p class="muted">A thread joins a dealer's card once one of its texts is logged, or its number is on the deal's dealer list.</p></div>
+  <span class="muted nowrap">${thread.last ? when(thread.last.at, now) : safe`synced ${when(thread.last_synced_at, now)}`}</span></li>`)}</ul></div>` : ''}`;
+}
+
+// What on this deal is waiting on Mason, under what the buyer wants and above the cars:
+// the agents' open questions (not one asked before the deal's latest close),
+// first emails to approve, Buyer Update drafts and a standing Buyer Pick.
+function dealNeeds(detail, summary, events, answers, now) {
+  const { deal, drafts, tracker } = detail;
+  const lastClose = summary.closed ? Math.max(0, ...events.filter(event => event.kind === 'closed').map(event => Number(event.id))) : 0;
+  const open = events.filter(event => event.kind === 'needs_mason' && !answers.has(String(event.id)) && Number(event.id) > lastClose);
+  const toApprove = summary.closed ? [] : drafts.filter(draft => ['pending', 'failed'].includes(draft.status));
+  const updateDrafts = tracker?.updates.filter(update => update.status === 'draft') ?? [];
+  const standing = summary.closed ? [] : tracker?.picks.filter(pick => !pick.cleared_at) ?? [];
+  const count = open.length + (toApprove.length ? 1 : 0) + (updateDrafts.length ? 1 : 0) + (standing.length ? 1 : 0);
+  if (!count) return { html: '', trackerOpen: false };
+  const html = safe`<h2>Needs you (${count})</h2><div class="card"><ul class="list">
+  ${join([...open].reverse(), need => safe`<li><div class="main">${need.dealer_name ? safe`<span class="muted">${need.dealer_name}</span>` : ''}
+    <p>${need.note}</p><p class="muted">${need.actor || 'agent'} · ${when(need.occurred_at, now)}</p>${needForm(need, deal.onboarding_id)}</div></li>`)}
+  ${toApprove.length ? safe`<li><div class="main"><p>${countOf(toApprove.length, 'first email')} waiting for your approval: ${toApprove.map(draft => draft.dealer_name).join(', ')}</p></div><span class="tag">To approve</span></li>` : ''}
+  ${updateDrafts.length ? safe`<li><div class="main"><p>${countOf(updateDrafts.length, 'Buyer Update draft')} to approve. <a href="#tracker">Open the Deal Tracker panel</a></p></div><span class="tag">To approve</span></li>` : ''}
+  ${standing.length ? safe`<li><div class="main"><p>The buyer ${standing[0].kind === 'keep_looking' ? 'asked us to keep looking' : 'made a pick'}. <a href="#tracker">Open the Deal Tracker panel</a></p></div><span class="tag">Buyer Pick</span></li>` : ''}
+  </ul></div>`;
+  return { html, trackerOpen: updateDrafts.length > 0 || standing.length > 0 };
+}
+
+const fold = (title, content, { open = false, id = null } = {}) => safe`<details class="fold"${id ? safe` id="${id}"` : ''}${open ? raw(' open') : ''}><summary>${title}</summary>${content}</details>`;
+
+// A deal's page: what the buyer wants, then a card per car with where it stands,
+// then everything else folded away (docs/implementation-operations.md, "Ops
+// dashboard"). It doesn't refresh itself, so an open card or a half-typed
+// update isn't lost.
 export function renderDeal(detail, now = Date.now()) {
   const { deal, listings, events, drafts } = detail;
   const oldestFirst = [...events].reverse();
@@ -833,40 +1058,44 @@ export function renderDeal(detail, now = Date.now()) {
   const answers = new Map(events.filter(event => event.resolves_event_id).map(event => [String(event.resolves_event_id), event]));
   const shown = events.filter(event => event.kind !== 'resolved');
   const days = Map.groupBy(shown, event => dayLabel(event.occurred_at, now));
+  const wants = buyerWants(deal);
+  const board = carBoard(listings, events, { drafts, texts: detail.texts });
+  const needs = dealNeeds(detail, summary, events, answers, now);
   const body = safe`
 <p><a href="/api/ops">← All deals</a></p>
 <header><h1>${deal.name}</h1><span class="muted">${deal.city} · ${TIERS[deal.tier_id] ?? deal.tier_id} · <code>${deal.onboarding_id}</code></span></header>
+<p class="muted updated">As of ${absolute(now)} CT · <a href="/api/ops?deal=${deal.onboarding_id}">Refresh</a></p>
+${wantsSection(deal, wants, detail.buyer_texts ?? null, now)}
+${needs.html}
 <div class="stats">
-  <div class="stat"><b>${STAGES[summary.stage]}</b><span class="muted">Stage</span></div>
+  <div class="stat"><b>${STAGES[summary.stage]}</b><span class="muted">Stage${summary.closed && summary.outcome ? `: ${clip(summary.outcome, 60)}` : ''}</span></div>
   <div class="stat"><b>${money(summary.best_cents)}</b><span class="muted">${summary.best_dealer ?? 'Best out-the-door'}</span></div>
   <div class="stat"><b>${money(summary.target_cents)}</b><span class="muted">Target</span></div>
   <div class="stat"><b>${summary.quotes}/${summary.dealers}</b><span class="muted">Dealers quoting</span></div>
 </div>
-<h2>Update deal</h2>
-${editPanel(deal, summary, listings)}
-${detail.tracker ? safe`<h2>Deal Tracker</h2>${trackerPanel(deal, summary, detail.tracker, listings, oldestFirst, now)}` : ''}
-${deal.search_summary ? safe`<h2>Search</h2><div class="card"><p class="empty" style="color:inherit">${deal.search_summary}</p></div>` : ''}
-<h2>Shortlist (${listings.length})</h2>
-${listings.length ? safe`<div class="card scroll"><table>
+${carsSection(deal, board, wants, now)}
+${fold('Update deal', editPanel(deal, summary, listings))}
+${detail.tracker ? fold('Deal Tracker', trackerPanel(deal, summary, detail.tracker, listings, oldestFirst, now), { open: needs.trackerOpen, id: 'tracker' }) : ''}
+${deal.search_summary ? fold('Search notes', safe`<div class="card"><p class="empty" style="color:inherit">${deal.search_summary}</p></div>`) : ''}
+${listings.length ? fold(`Price table (${listings.length})`, safe`<div class="card scroll"><table>
   <thead><tr><th>#</th><th>Car</th><th>Dealer</th><th class="num">Asking</th><th class="num">Market</th><th class="num">Target</th><th class="num">Best so far</th><th class="num hide-sm">Walk away</th><th class="num hide-sm">Days on lot</th></tr></thead>
   <tbody>${join(listings, item => {
     const price = item.vin ? best.get(item.vin.trim().toUpperCase()) : null;
     return safe`<tr><td>${item.rank}</td>
-    <td class="wide"><a href="${/^https?:\/\//i.test(item.listing_url) ? item.listing_url : '#'}" rel="noopener noreferrer" target="_blank">${item.title}</a>${item.vin ? safe`<br><span class="muted">${item.vin}</span>` : ''}</td>
+    <td class="wide"><a href="${webUrl(item.listing_url) ?? '#'}" rel="noopener noreferrer" target="_blank">${item.title}</a>${item.vin ? safe`<br><span class="muted">${item.vin}</span>` : ''}</td>
     <td class="wide">${item.dealer_name}${item.dealer_location ? safe`<br><span class="muted">${item.dealer_location}</span>` : ''}</td>
     <td class="num">${money(item.price_cents)}</td><td class="num">${money(item.market_price_cents)}</td><td class="num">${money(item.target_price_cents)}</td>
     <td class="num">${price ? safe`${money(price.otd_cents)}<br><span class="muted">${price.dealer_name}</span>` : '—'}</td>
     <td class="num hide-sm">${money(item.walk_away_cents)}</td><td class="num hide-sm">${item.days_on_lot ?? '—'}</td></tr>`;
-  })}</tbody></table></div>` : raw('<div class="card"><p class="empty">No cars on the shortlist.</p></div>')}
-${drafts.length ? safe`<h2>First emails</h2><div class="card"><ul class="list compact">${join(drafts, draft => safe`<li><div class="main"><strong>${draft.dealer_name}</strong>${draft.last_error ? safe`<p class="muted">${draft.last_error}</p>` : ''}</div>
-  <span class="muted nowrap">${draft.status} · ${when(draft.sent_at || draft.created_at, now)}</span></li>`)}</ul></div>` : ''}
-<h2>Log (${shown.length})</h2>
-<div class="card">${shown.length ? join([...days], ([label, items]) => safe`<h3 class="day">${label}</h3><ul class="list compact">${join(items, event => {
+  })}</tbody></table></div>`) : ''}
+${drafts.length ? fold(`First emails (${drafts.length})`, safe`<div class="card"><ul class="list compact">${join(drafts, draft => safe`<li><div class="main"><strong>${draft.dealer_name}</strong>${draft.last_error ? safe`<p class="muted">${draft.last_error}</p>` : ''}</div>
+  <span class="muted nowrap">${draft.status} · ${when(draft.sent_at || draft.created_at, now)}</span></li>`)}</ul></div>`) : ''}
+${fold(`Log (${shown.length})`, safe`<div class="card">${shown.length ? join([...days], ([label, items]) => safe`<h3 class="day">${label}</h3><ul class="list compact">${join(items, event => {
     const answer = answers.get(String(event.id)) ?? null;
     const open = event.kind === 'needs_mason' && !answer;
     return eventLine(event, now, { answer, form: open ? needForm(event, deal.onboarding_id) : null });
-  })}</ul>`) : raw('<p class="empty">Nothing logged yet.</p>')}</div>`;
-  return page(`${deal.name} · ops`, String(body));
+  })}</ul>`) : raw('<p class="empty">Nothing logged yet.</p>')}</div>`)}`;
+  return page(`${deal.name} · ops`, String(body), { refresh: false });
 }
 
 export function renderMessage(title, message) {

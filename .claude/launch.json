@@ -83,6 +83,16 @@
       ],
       "port": 4181,
       "url": "http://127.0.0.1:4181"
+    },
+    {
+      "name": "ops-preview",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "ops:preview"
+      ],
+      "port": 4182,
+      "url": "http://127.0.0.1:4182"
     }
   ]
 }

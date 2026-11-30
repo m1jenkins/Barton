@@ -1,0 +1,215 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buyerWants, carBoard, carColor, carFlags, colorWants } from '../_lib/deal-board.js';
+
+// What a deal's page on the ops dashboard leads with (api/_lib/deal-board.js):
+// the buyer's intake answers, their colors read into swatches, the checks that
+// flag a car outside what they asked for, and where each car stands with its dealer.
+
+const names = list => list.map(color => color.name);
+
+test('the color answer is read into wanted and ruled-out swatches, clause by clause', () => {
+  const cases = [
+    // [answer, wanted, ruled out, open to any, interior]
+    ['Blue or gray, but not white', ['Blue', 'Gray'], ['White'], false, []],
+    ['Open to any color', [], [], true, []],
+    ['Anything but black', [], ['Black'], true, []],
+    ['any color except red or orange', [], ['Red', 'Orange'], true, []],
+    ['No white or black', [], ['White', 'Black'], false, []],
+    ['not white', [], ['White'], false, []],
+    ['I love blue and hate red', ['Blue'], ['Red'], false, []],
+    ['white, silver. Don’t want black', ['White', 'Silver'], ['Black'], false, []],
+    ['Avoid silver; grey is fine', ['Gray'], ['Silver'], false, []],
+    ['Pearl white or silver', ['White', 'Silver'], [], false, []],
+    ['White with tan interior', ['White'], [], false, ['Tan']],
+    ['Black exterior and tan interior', ['Black'], [], false, ['Tan']],
+    // A color both asked for and ruled out is shown only as ruled out.
+    ['White is fine, just not pearl white', [], ['White'], false, []],
+    ['Whatever looks good', [], [], false, []],
+    ['', [], [], false, []]
+  ];
+  for (const [answer, wanted, avoided, any, interior] of cases) {
+    const read = colorWants(answer);
+    assert.deepEqual([names(read.wanted), names(read.avoided), read.any, names(read.interior)], [wanted, avoided, any, interior], answer);
+    assert.equal(read.text, answer, 'the answer as written is kept to show under the swatches');
+  }
+});
+
+test('a listing color gets a swatch only when its name settles on one color', () => {
+  const cases = {
+    'Platinum White Pearl': 'White', 'Midnight Black Metallic': 'Black', 'Celestial Silver Metallic': 'Silver', Magnetic: 'Gray',
+    'Soul Red Crystal': 'Red', 'Ruby Flare Pearl': 'Red', 'Canyon River Blue': 'Blue', Pearl: 'White', grey: 'Gray',
+    'Lunar Rock': null, 'Black/Red two-tone': null, Blueprint: null, '': null
+  };
+  for (const [name, expected] of Object.entries(cases)) assert.equal(carColor(name)?.name ?? null, expected, name);
+  assert.equal(carColor(null), null);
+});
+
+const intake = fields => ({ city: '78701', fields });
+
+test('what they want is built from the intake answers, key by key', () => {
+  const wants = buyerWants(intake({
+    preferred_makes: 'Toyota RAV4 or Honda CR-V', condition: 'Used', model_years: '2022 or newer', max_mileage: 'Under 60,000 mi',
+    budget: '$38,000', payment_method: 'Financing', financing_status: 'Yes, I’m pre-approved', trade_in: 'Yes, I have a trade-in',
+    trade_vehicle: '2018 Honda Civic, about 70,000 miles', timeline: 'Within a month', search_radius: 'Within 250 miles',
+    colors: 'Blue or gray, but not white', dealbreakers: 'No accidents. No third row.', needs: 'Two car seats', features: ['Heated seats', 'CarPlay'],
+    notes: 'Saw one at a dealer already',
+    // Never shown: contact details, the delivery address, the trade-in's plate.
+    delivery_address: '12 Secret Lane', trade_identifier: 'PLATE-123', contact_preference: 'text'
+  }));
+  const facts = Object.fromEntries(wants.facts.map(fact => [fact.label, fact.value]));
+  assert.equal(facts.Car, 'Toyota RAV4 or Honda CR-V');
+  assert.equal(facts['How far'], 'Within 250 miles · from 78701');
+  assert.equal(facts.Paying, 'Financing · Yes, I’m pre-approved');
+  assert.match(facts['Trade-in'], /2018 Honda Civic/);
+  assert.deepEqual(wants.notes.map(note => note.label), ['Dealbreakers', 'What it needs to do', 'Features', 'Anything else']);
+  assert.deepEqual(wants.limits, { max_mileage: 60000, budget_cents: 3800000, min_year: 2022, radius_miles: 250 });
+  assert.deepEqual(names(wants.colors.avoided), ['White']);
+  const everything = JSON.stringify(wants);
+  for (const hidden of ['Secret Lane', 'PLATE-123']) assert.ok(!everything.includes(hidden), hidden);
+});
+
+test('answers stored as the form\'s option codes are shown in words and still set limits', () => {
+  // What the chat intake and the older form actually store (buying/intake.js formValues).
+  const wants = buyerWants(intake({
+    preferred_makes: 'Mazda CX-5', vehicle_type: 'suv', condition: 'new', year_min: '2023', max_mileage: '60000', budget: '30k-45k',
+    payment_method: 'finance', trade_in: 'maybe', trade_vehicle: '2018 Honda Civic', trade_mileage: '70000', timeline: '1-month',
+    primary_use: 'family', search_radius: 'Within 250 miles'
+  }));
+  assert.deepEqual(Object.fromEntries(wants.facts.map(fact => [fact.label, fact.value])), {
+    Car: 'Mazda CX-5 · SUV', 'New or used': 'New', 'Model years': '2023 or newer', 'Max mileage': 'Under 60,000 mi',
+    'All-in budget': '$30,000 to $45,000', 'How far': 'Within 250 miles · from 78701', Timing: 'Within a month', Paying: 'Financing',
+    'Trade-in': 'Maybe · 2018 Honda Civic · 70,000 mi'
+  });
+  assert.deepEqual(wants.notes, [{ label: 'What it needs to do', value: 'Family vehicle' }]);
+  assert.deepEqual(wants.limits, { max_mileage: 60000, budget_cents: 4500000, min_year: 2023, radius_miles: 250 });
+  assert.equal(buyerWants(intake({ trade_in: 'no', trade_vehicle: 'ignored' })).facts[1].value, 'No trade-in');
+  assert.equal(buyerWants(intake({ budget: '150k-plus' })).limits.budget_cents, null, '"or more" is no cap');
+  // Without units there is no limit to flag a car against.
+  assert.deepEqual(buyerWants(intake({ search_radius: '2 hours', max_mileage: '60' })).limits, { max_mileage: null, budget_cents: null, min_year: null, radius_miles: null });
+});
+
+test('answers with no firm limit set none, and an empty intake still renders', () => {
+  const wants = buyerWants(intake({ budget: 'About $550 a month', max_mileage: 'Flexible', model_years: 'Any year', search_radius: 'Anywhere in the US', trade_in: 'No trade-in', trade_vehicle: 'ignored' }));
+  assert.deepEqual(wants.limits, { max_mileage: null, budget_cents: null, min_year: null, radius_miles: null });
+  assert.equal(wants.facts.find(fact => fact.label === 'Trade-in').value, 'No trade-in');
+  assert.equal(wants.colors, null);
+  assert.equal(buyerWants(intake({ budget: '$35,000–$40,000' })).limits.budget_cents, 4000000, 'the top of a range');
+  assert.equal(buyerWants(intake({ budget: '42k' })).limits.budget_cents, 4200000);
+  assert.deepEqual(buyerWants({ city: null, fields: null }).facts, []);
+});
+
+test('a car is flagged only where it is checked against a firm answer', () => {
+  const wants = buyerWants(intake({ colors: 'Blue or gray, but not white', max_mileage: 'Under 60,000 mi', budget: '$38,000', model_years: '2022 or newer', search_radius: 'Within 250 miles' }));
+  const flags = car => carFlags({ title: '2023 Toyota RAV4', color: 'Blue', mileage: 20000, price_cents: 3000000, ...car }, wants).map(flag => `${flag.tone}: ${flag.text}`);
+  assert.deepEqual(flags({}), []);
+  assert.deepEqual(flags({ color: 'Platinum White Pearl' }), ['warn: White: a color they ruled out']);
+  assert.deepEqual(flags({ color: 'Soul Red Crystal' }), ['note: Red: not a color they named']);
+  assert.deepEqual(flags({ color: 'Lunar Rock' }), [], 'a color with no swatch is never flagged');
+  assert.deepEqual(flags({ mileage: 72500 }), ['warn: 12,500 mi over their limit']);
+  assert.deepEqual(flags({ title: '2020 Toyota RAV4 XLE' }), ['warn: 2020: older than the 2022 they asked for']);
+  assert.deepEqual(flags({ dealer_location: 'Johnson City, TN (about 370 mi)' }), ['warn: 370 mi away, past their 250']);
+  assert.deepEqual(flags({ price_cents: 3900000 }), ['warn: Asking price is $1,000 over their budget']);
+  assert.deepEqual(flags({ price_cents: 3600000, est_otd_cents: 3950000 }), ['warn: Estimated total is $1,500 over their budget']);
+  assert.deepEqual(flags({ est_otd_cents: 3950000, best_cents: 3790000 }), [], 'a written price under budget beats the estimate');
+  // Open to any color: nothing about color is flagged.
+  const open = buyerWants(intake({ colors: 'Open to any color' }));
+  assert.deepEqual(carFlags({ title: '2023 Toyota RAV4', color: 'Black' }, open), []);
+});
+
+const VIN_A = '1HGCM82633A004352', VIN_B = '2T3P1RFV8RW000001';
+const listings = [
+  { rank: 1, title: '2024 Toyota RAV4 XLE', vin: VIN_A, dealer_name: 'Zzyzx Motors' },
+  { rank: 2, title: '2023 Honda CR-V EX-L', vin: VIN_B, dealer_name: 'Sample Honda' },
+  { rank: 3, title: '2024 Mazda CX-5', vin: null, dealer_name: 'Placeholder Mazda' },
+  { rank: 4, title: '2024 Subaru Forester', vin: null, dealer_name: 'Quiet Subaru' }
+];
+let nextId = 1;
+const event = (kind, dealer, hoursAgo, extra = {}) => ({
+  id: nextId++, kind, dealer_name: dealer, vin: null, otd_cents: null, note: null, source_message_id: null,
+  occurred_at: new Date(Date.UTC(2026, 11, 10, 12) - hoursAgo * 3600000).toISOString(), ...extra
+});
+const text = (guid, contact, hoursAgo, fromDealer, body) => ({
+  message_guid: guid, contact_key: contact, from_dealer: fromDealer, body, unsent: false,
+  sent_at: new Date(Date.UTC(2026, 11, 10, 12) - hoursAgo * 3600000).toISOString()
+});
+
+test('each car stands where the log, the first emails and the dealer texts put it', () => {
+  const events = [
+    event('first_email_sent', 'Zzyzx Motors', 72, { source_message_id: 'gmail-1' }),
+    event('quote', 'Zzyzx Motors', 48, { vin: VIN_A, otd_cents: 3710000, source_message_id: 'gmail-2' }),
+    event('counter', 'Zzyzx Motors', 30, { note: 'Asked them to take off the protection package', source_message_id: 'gmail-3' }),
+    event('first_email_sent', 'Sample Honda', 70, { source_message_id: 'gmail-4' }),
+    event('email_received', 'Sample Honda', 20, { note: 'Asked the buyer to come in', source_message_id: 'gmail-5' }),
+    // A dealer contacted outside the shortlist, whose price came by text.
+    event('quote', 'Offlist Auto', 10, { otd_cents: 3650000, note: 'Texted a price on a car they have coming in', source_message_id: 'text:G-9' }),
+    // Never part of a car's standing.
+    event('needs_mason', 'Zzyzx Motors', 1, { note: 'Should we counter again?' })
+  ];
+  const drafts = [
+    { dealer_name: 'Placeholder Mazda', status: 'sent', sent_at: event('note', null, 60).occurred_at },
+    { dealer_name: 'Quiet Subaru', status: 'pending', sent_at: null }
+  ];
+  const texts = {
+    threads: [
+      { contact_key: '5125550101', contact_name: 'Ruben · Zzyzx', last_synced_at: event('note', null, 0).occurred_at },
+      { contact_key: '5125550109', contact_name: 'Dana · Offlist', last_synced_at: event('note', null, 0).occurred_at },
+      { contact_key: '5125550177', contact_name: 'Pat · Unknown Dealer', last_synced_at: event('note', null, 0).occurred_at }
+    ],
+    messages: [
+      text('G-1', '5125550101', 5, false, 'Any movement on the fee?'),
+      text('G-2', '5125550101', 3, true, 'Best I can do is 36,900 out the door'),
+      text('G-9', '5125550109', 10, true, 'We have one landing Friday, 36,500 OTD'),
+      text('G-7', '5125550177', 2, true, 'Still interested?')
+    ],
+    // The deal's dealer list names Zzyzx's number; Offlist's thread is tied by its logged text.
+    contacts: [{ phone_key: '5125550101', dealer_name: 'zzyzx motors' }]
+  };
+  const board = carBoard(listings, events, { drafts, texts });
+  const byRank = Object.fromEntries(board.cars.map(car => [car.rank, car]));
+
+  assert.equal(byRank[1].state, 'quoted');
+  assert.equal(byRank[1].best_cents, 3710000);
+  assert.deepEqual(byRank[1].channels.map(channel => channel.via), ['Text', 'Email'], 'newest channel first');
+  assert.deepEqual([byRank[1].latest.type, byRank[1].latest.from_dealer, byRank[1].latest.text], ['text', true, 'Best I can do is 36,900 out the door']);
+  assert.ok(!byRank[1].history.some(item => item.kind === 'needs_mason'));
+
+  assert.equal(byRank[2].state, 'replied');
+  assert.deepEqual([byRank[2].latest.type, byRank[2].latest.kind], ['event', 'email_received']);
+  assert.deepEqual(byRank[2].channels.map(channel => channel.via), ['Email']);
+
+  assert.equal(byRank[3].state, 'waiting', 'a sent first email with no reply');
+  assert.deepEqual(byRank[3].channels.map(channel => channel.via), ['Email']);
+  assert.equal(byRank[4].state, 'to_approve');
+  assert.deepEqual(byRank[4].channels, []);
+
+  assert.deepEqual(board.others.map(entry => [entry.dealer_name, entry.state, entry.best_cents, entry.channels.map(channel => channel.via)]),
+    [['Offlist Auto', 'quoted', 3650000, ['Text']]]);
+  // A contact's name is never matched to a dealer by guessing.
+  assert.deepEqual(board.loose.map(thread => [thread.contact_name, thread.count, thread.last.text]), [['Pat · Unknown Dealer', 1, 'Still interested?']]);
+});
+
+test('agreed, dropped and a second car at one dealer', () => {
+  const two = [
+    { rank: 1, title: 'Car A', vin: VIN_A, dealer_name: 'Twin Motors' },
+    { rank: 2, title: 'Car B', vin: VIN_B, dealer_name: 'Twin Motors' },
+    { rank: 3, title: 'Car C', vin: null, dealer_name: 'Gone Motors' }
+  ];
+  const events = [
+    event('first_email_sent', 'Twin Motors', 90),
+    event('quote', 'Twin Motors', 50, { vin: VIN_A, otd_cents: 3600000 }),
+    event('quote', 'Twin Motors', 49, { vin: VIN_B, otd_cents: 3900000 }),
+    event('agreed', 'Twin Motors', 5, { vin: VIN_A, otd_cents: 3550000 }),
+    event('quote', 'Gone Motors', 40, { otd_cents: 3400000 }),
+    event('dropped', 'Gone Motors', 30, { note: 'Car sold' })
+  ];
+  const [a, b, c] = carBoard(two, events).cars;
+  assert.deepEqual([a.state, a.best_cents], ['agreed', 3550000]);
+  assert.deepEqual([b.state, b.best_cents], ['quoted', 3900000]);
+  assert.ok(!b.history.some(item => item.vin === VIN_A), 'the other car\'s price stays on the other card');
+  assert.deepEqual([c.state, c.best_cents], ['dropped', null], 'a drop withdraws the dealer\'s price');
+  assert.equal(carBoard(two, []).cars.every(car => car.state === 'not_contacted' && car.latest === null), true);
+  // A note acknowledging Mason's answer carries the page's own marker, not an email.
+  const acked = carBoard(two, [event('note', 'Gone Motors', 2, { note: 'Told them no', source_message_id: 'answer:41' })]).cars[2];
+  assert.deepEqual([acked.state, acked.channels], ['waiting', []]);
+});

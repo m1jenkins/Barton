@@ -2,6 +2,7 @@ import { blobStore, documentSettings, readDocument, sendDocument } from './_lib/
 import { database } from './_lib/db.js';
 import { HttpError, header, readRawBody, requestUrl, withApiErrors } from './_lib/http.js';
 import { dealTrackerSettings, linkUrl } from './_lib/deal-tracker.js';
+import { fetchPhoto } from './_lib/listing-media.js';
 import { smtpTransport } from './_lib/intake-email.js';
 import {
   SEND_COOLDOWN_MS, clearSessionCookieHeader, createChallengeToken, createMagicToken, createSessionToken,
@@ -9,7 +10,7 @@ import {
   sendMagicLinkEmail, sessionCookieHeader, verifyChallengeToken, verifyMagicToken
 } from './_lib/ops-auth.js';
 import {
-  editDeal, isAuthorized, loadDashboard, loadDeal, opsPassword,
+  editDeal, isAuthorized, loadDashboard, loadDeal, loadDealPhoto, opsPassword,
   renderDashboard, renderDeal, renderMagicConfirm, renderMessage, renderSignIn, resolveNeed, trackerAction
 } from './_lib/ops-dashboard.js';
 
@@ -23,15 +24,19 @@ import {
 // With the Deal Tracker on, POST with tracker=<post|approve|discard|retract|revoke|restore|reissue|clear_pick>,
 // deal=<intake ID> and, per update, update=<id> works its panel on the deal page.
 // clear_pick takes pick=<id>. GET ?document=<id> downloads a Buyer Document (any deal's).
+// GET ?deal=<intake ID>&photo=<rank>.<n> passes through one of a car's listing photos
+// (n from 0), fetched from the URL car search stored, for the cards on the deal's page.
 export const config = { maxDuration: 20 };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PHOTO = /^(\d{1,2})\.(\d{1,2})$/;
 const SECURITY_HEADERS = Object.freeze({
   'Cache-Control': 'no-store, max-age=0',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'same-origin',
-  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+  // img-src 'self': the deal page's car photos, served by this function (?photo=).
+  'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 });
 
 // Under no-referrer (or strict browser policies) a same-origin HTML form POST can
@@ -60,9 +65,10 @@ const DOCUMENT_ERRORS = Object.freeze({
 
 // documentStore: the Blob store, for tests; by default built from documentSettings.
 // createTransport: SMTP transport factory, for tests; by default smtpTransport.
+// fetchImpl: fetch for listing photos, for tests.
 export function opsHandler({
   environment = process.env, getDatabase = database, now = () => Date.now(),
-  documentStore = null, createTransport = smtpTransport
+  documentStore = null, createTransport = smtpTransport, fetchImpl = fetch
 } = {}) {
   let lastMagicSentAt = -Infinity;
   return withApiErrors(async (req, res) => {
@@ -192,6 +198,19 @@ export function opsHandler({
     }
 
     const dealId = url.searchParams.get('deal');
+    const photoRef = url.searchParams.get('photo');
+    if (dealId != null && photoRef != null) {
+      // The photo's own URL is looked up by the car's rank; nothing in the request is fetched.
+      const match = PHOTO.exec(photoRef);
+      const source = match && UUID.test(dealId) ? await loadDealPhoto(sql, dealId.toLowerCase(), Number(match[1]), Number(match[2])) : null;
+      const photo = source ? await fetchPhoto(source, { fetchImpl }) : null;
+      if (!photo) return send(res, 404, null);
+      res.statusCode = 200;
+      // Kept by the browser for an hour, so reopening the page doesn't fetch every photo again.
+      for (const [name, value] of Object.entries({ ...SECURITY_HEADERS, 'Cache-Control': 'private, max-age=3600', 'Content-Type': photo.type,
+        'Content-Length': String(photo.body.length), 'Content-Security-Policy': "default-src 'none'; sandbox" })) res.setHeader(name, value);
+      return res.end(photo.body);
+    }
     if (dealId != null) {
       if (!UUID.test(dealId)) return send(res, 404, renderMessage('No such deal', 'That link does not match a deal.'));
       const detail = await loadDeal(sql, dealId.toLowerCase(), { tracker: Boolean(tracker) });

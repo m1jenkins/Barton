@@ -5,7 +5,7 @@ import { buyerFromRow } from './customer-emails/index.js';
 import { openPickRound } from './buyer-picks.js';
 import { agreedOffer, bestPrices, dealerNames, pickStatus } from './deal-view.js';
 import { summarizeDeal } from './ops-dashboard.js';
-import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoUrl } from './listing-media.js';
+import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoList } from './listing-media.js';
 
 // The Deal Tracker: a buyer's private page for their deal (GLOSSARY.md,
 // docs/deal-tracker-build-plan-2026-11-21.md). DEAL_TRACKER_ENABLED switches the
@@ -134,10 +134,6 @@ function webUrl(value) {
 const jsonValue = value => {
   if (typeof value !== 'string') return value;
   try { return JSON.parse(value); } catch { return null; }
-};
-const photoList = value => {
-  const list = jsonValue(value);
-  return Array.isArray(list) ? list.map(photoUrl).filter(Boolean).slice(0, MAX_PHOTOS) : [];
 };
 
 // A car's listing details as the buyer may see them: the named fields only, as
