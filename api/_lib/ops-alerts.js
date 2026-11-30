@@ -98,9 +98,13 @@ function message(subject, lines, link) {
 
 async function needEmail(sql, alert, settings) {
   const [need] = await sql`SELECT e.id, e.onboarding_id, e.note, e.options, e.actor, e.dealer_name, e.occurred_at, o.name,
-      EXISTS (SELECT 1 FROM deal_events r WHERE r.resolves_event_id = e.id) AS resolved
+      EXISTS (SELECT 1 FROM deal_events r WHERE r.resolves_event_id = e.id) AS resolved,
+      COALESCE((SELECT x.kind = 'closed' AND x.id > e.id FROM deal_events x
+        WHERE x.onboarding_id = e.onboarding_id AND x.kind IN ('closed', 'reopened')
+        ORDER BY x.occurred_at DESC, x.id DESC LIMIT 1), false) AS closed_since
     FROM deal_events e JOIN onboarding_submissions o ON o.id = e.onboarding_id WHERE e.id = ${alert.event_id}`;
-  if (!need || need.resolved) return null;
+  // As on the dashboard: a question from before the deal's latest close needs no answer.
+  if (!need || need.resolved || need.closed_since) return null;
   const options = parseJson(need.options);
   return message(`Needs you: ${need.name}${need.dealer_name ? ` · ${need.dealer_name}` : ''}`, [
     need.note,
@@ -197,7 +201,11 @@ async function pickEmail(sql, alert, settings) {
 
 // The digest's "From your buyers" lines: counts of draft updates and picks.
 async function buyerCounts(sql) {
-  const [drafts] = await sql`SELECT count(*)::int AS n FROM buyer_updates WHERE status = 'draft'`;
+  // A draft written before its deal's latest close is left out, like that deal's questions.
+  const [drafts] = await sql`SELECT count(*)::int AS n FROM buyer_updates u WHERE u.status = 'draft'
+    AND NOT COALESCE((SELECT x.kind = 'closed' AND x.occurred_at > u.created_at FROM deal_events x
+      WHERE x.onboarding_id = u.onboarding_id AND x.kind IN ('closed', 'reopened')
+      ORDER BY x.occurred_at DESC, x.id DESC LIMIT 1), false)`;
   const [picks] = await sql`SELECT count(*) FILTER (WHERE kind = 'pick')::int AS picks, count(*) FILTER (WHERE kind = 'keep_looking')::int AS keep_looking
     FROM buyer_picks WHERE cleared_at IS NULL AND created_at > now() - interval '1 day'`;
   const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;

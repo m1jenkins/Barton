@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { ConfigError } from './config.js';
 import { DOC_LABELS } from './buyer-documents.js';
 import { clearPick } from './buyer-picks.js';
@@ -46,13 +46,23 @@ export function isAuthorized(authorization, password) {
 // tracker: whether the Deal Tracker is on. Only then are Buyer Picks read, so with it off the dashboard runs exactly the queries it always has.
 export async function loadDashboard(sql, { tracker = false } = {}) {
   const [needs, drafts, waiting, deals, events, activity, leads, runs, logged, picks] = await Promise.all([
+    // A closed deal needs nothing from Mason: a question it was asked before its
+    // latest close is left out (it comes back if the deal is reopened), and so is
+    // a first email. A question logged after the close still shows.
     sql`SELECT e.id, e.onboarding_id, e.note, e.options, e.actor, e.dealer_name, e.occurred_at, o.name
       FROM deal_events e JOIN onboarding_submissions o ON o.id = e.onboarding_id
+      LEFT JOIN LATERAL (SELECT x.id, x.kind FROM deal_events x
+        WHERE x.onboarding_id = e.onboarding_id AND x.kind IN ('closed', 'reopened')
+        ORDER BY x.occurred_at DESC, x.id DESC LIMIT 1) last ON true
       WHERE e.kind = 'needs_mason' AND NOT EXISTS (SELECT 1 FROM deal_events r WHERE r.resolves_event_id = e.id)
+        AND NOT COALESCE(last.kind = 'closed' AND last.id > e.id, false)
       ORDER BY e.occurred_at, e.id`,
     sql`SELECT d.dealer_name, d.status, d.created_at, d.last_error, o.name, deals.onboarding_id
       FROM dealer_email_drafts d JOIN deals ON deals.id = d.deal_id JOIN onboarding_submissions o ON o.id = deals.onboarding_id
-      WHERE d.status IN ('pending', 'failed') ORDER BY d.created_at`,
+      WHERE d.status IN ('pending', 'failed')
+        AND (SELECT e.kind FROM deal_events e WHERE e.onboarding_id = deals.onboarding_id AND e.kind IN ('closed', 'reopened')
+          ORDER BY e.occurred_at DESC, e.id DESC LIMIT 1) IS DISTINCT FROM 'closed'
+      ORDER BY d.created_at`,
     // Paid intakes still waiting for a car search: no deal yet (before the Deal
     // Tracker, or the switch off) or a deal in Confirming search, unless Mason closed it.
     sql`SELECT o.id, o.name, o.city, o.tier_id, o.created_at, o.fields->>'preferred_makes' AS wants
@@ -131,9 +141,13 @@ export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
 }
 
 // A needs_mason row that is still open, or null. Used before logging 'resolved'.
-export async function resolveNeed(sql, eventId, answer = null) {
+// tapped: the answer came from one of the question's own option buttons, not the
+// reply box. Tapping a Close button ("Close: Bought") closes the deal in the same
+// transaction, so a finished deal doesn't wait on an agent's next run to leave
+// the open deals. Anything else, typed replies included, is only an answer.
+export async function resolveNeed(sql, eventId, answer = null, { tapped = false } = {}) {
   return sql.begin(async tx => {
-    const [need] = await tx`SELECT id, onboarding_id FROM deal_events
+    const [need] = await tx`SELECT id, onboarding_id, options FROM deal_events
       WHERE id = ${eventId} AND kind = 'needs_mason'
         AND NOT EXISTS (SELECT 1 FROM deal_events r WHERE r.resolves_event_id = ${eventId})
       FOR UPDATE`;
@@ -141,11 +155,26 @@ export async function resolveNeed(sql, eventId, answer = null) {
     await tx`INSERT INTO deal_events (onboarding_id, kind, actor, resolves_event_id, answer, note)
       VALUES (${need.onboarding_id}, 'resolved', 'mason', ${need.id}, ${answer || null},
         ${answer ? 'Answered on the ops dashboard' : 'Marked done on the ops dashboard'})`;
+    const outcome = tapped && optionList(need.options).some(option => option.trim() === answer) ? closeOutcome(answer) : null;
+    if (outcome) {
+      const [last] = await tx`SELECT kind FROM deal_events WHERE onboarding_id = ${need.onboarding_id} AND kind IN ('closed', 'reopened')
+        ORDER BY occurred_at DESC, id DESC LIMIT 1`;
+      if (last?.kind !== 'closed') {
+        await tx`INSERT INTO deal_events (onboarding_id, kind, actor, note) VALUES (${need.onboarding_id}, 'closed', 'mason', ${outcome})`;
+      }
+    }
     return true;
   });
 }
 
 export const OUTCOMES = Object.freeze(['Bought', 'Buyer walked away', 'Refunded', 'Other']);
+// The outcome a Close answer names, or null. Agents offer these as a question's
+// options: "Close: Bought", "Close: Walked away", "Close: Refunded".
+const CLOSE_ANSWERS = Object.freeze({
+  'close: bought': 'Bought', 'close: walked away': 'Buyer walked away', 'close: buyer walked away': 'Buyer walked away',
+  'close: refunded': 'Refunded', 'close: other': 'Other'
+});
+export const closeOutcome = answer => CLOSE_ANSWERS[String(answer ?? '').trim().replace(/\s+/g, ' ').toLowerCase()] ?? null;
 export const DEAL_EDITS = Object.freeze(['close', 'reopen', 'agreed', 'drop', 'note']);
 
 // "$32,300", "32300" or "32,300.50" to cents; null if it isn't a sensible car price.
@@ -161,7 +190,16 @@ export function dollarsToCents(text) {
 export async function editDeal(sql, onboardingId, form) {
   const edit = form.edit;
   if (!DEAL_EDITS.includes(edit)) return { error: 'Unknown change' };
-  const [deal] = await sql`SELECT d.id FROM deals d WHERE d.onboarding_id = ${onboardingId}`;
+  // The front page's Close forms start on "Close as…", so nothing closes by a slip.
+  if (edit === 'close' && form.outcome === '') return { error: 'Pick how the deal ended' };
+  let [deal] = await sql`SELECT d.id FROM deals d WHERE d.onboarding_id = ${onboardingId}`;
+  // A paid intake from before deals opened at intake has no deal row, and
+  // deal_events hangs off deals, so closing one opens its row first. That is the
+  // only way to take it off "Paid intake with no car search yet".
+  if (!deal && edit === 'close') {
+    [deal] = await sql`INSERT INTO deals (id, onboarding_id) SELECT ${randomUUID()}, o.id FROM onboarding_submissions o
+      WHERE o.id = ${onboardingId} ON CONFLICT (onboarding_id) DO UPDATE SET updated_at = deals.updated_at RETURNING id`;
+  }
   if (!deal) return { error: 'No such deal' };
   const text = value => String(value ?? '').trim().replace(/\s+/g, ' ');
   const note = text(form.note).slice(0, 1000) || null;
@@ -387,8 +425,13 @@ form.answer input[type=text]{font:inherit;font-size:13px;padding:5px 9px;border-
 details summary{cursor:pointer;color:var(--muted);padding:10px 0}
 .nowrap{white-space:nowrap}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--text)}
-.tile:hover{text-decoration:none;border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tile-link{display:flex;flex-direction:column;gap:8px;flex:1;color:var(--text)}
+.tile-link:hover{text-decoration:none}
+.close-form{display:flex;gap:6px;align-items:center;margin-top:8px}
+.tile .close-form{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
+.close-form select{font:inherit;font-size:13px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);min-width:0;flex:1 1 auto;max-width:220px}
 .tile.stale{border-color:var(--warn)}
 .tile-top{display:flex;gap:10px;align-items:center}
 .tile-name{display:flex;flex-direction:column;min-width:0;line-height:1.25}
@@ -468,7 +511,8 @@ function needsSection(data, summaries, now, picks = []) {
     ...data.waiting.map(intake => ({ group: 2, at: intake.created_at, html: safe`<li><div class="main">
       <strong>${intake.name}</strong> <span class="muted">· ${intake.city}</span>
       <p>Paid intake with no car search yet${intake.wants ? `: ${clip(intake.wants, 120)}` : ''}</p>
-      <p class="muted">${TIERS[intake.tier_id] ?? intake.tier_id} · ${when(intake.created_at, now)} · <code>${intake.id}</code></p></div>
+      <p class="muted">${TIERS[intake.tier_id] ?? intake.tier_id} · ${when(intake.created_at, now)} · <code>${intake.id}</code></p>
+      ${closeForm(intake.id, intake.name)}</div>
       <span class="tag">Run /car-search</span></li>` })),
     ...(data.agents ?? []).filter(agent => agent.overdue).map(agent => ({ group: 3, at: agent.last_run, html: safe`<li><div class="main">
       <strong>${agent.actor}</strong>
@@ -538,17 +582,28 @@ function standingPicks(data, open) {
 }
 const PICK_TAGS = Object.freeze({ pick: 'Pick made', keep_looking: 'Wants more options' });
 
-// One clickable tile per open deal; the whole tile opens the deal's page.
+// Closing from the front page: how the deal ended, then one button. It starts on
+// "Close as…" and the choice is required, so a slip closes nothing, and it comes
+// back to the front page so several finished deals can be closed in a row.
+function closeForm(onboardingId, name) {
+  return safe`<form method="post" action="/api/ops" class="close-form">
+    <input type="hidden" name="edit" value="close"><input type="hidden" name="deal" value="${onboardingId}"><input type="hidden" name="back" value="all">
+    <select name="outcome" required aria-label="How ${name}'s deal ended"><option value="">Close as…</option>${join(OUTCOMES, outcome => safe`<option>${outcome}</option>`)}</select>
+    <button type="submit">Close</button></form>`;
+}
+
+// One tile per open deal. Everything above the Close form is a link to the deal's page.
 function dealTiles(rows, now, picked = new Map()) {
   if (!rows.length) return raw('<div class="card"><p class="empty">No open deals.</p></div>');
-  return safe`<div class="tiles">${join(rows, deal => safe`<a class="tile${deal.stale ? ' stale' : ''}" href="/api/ops?deal=${deal.onboarding_id}">
+  return safe`<div class="tiles">${join(rows, deal => safe`<div class="tile${deal.stale ? ' stale' : ''}"><a class="tile-link" href="/api/ops?deal=${deal.onboarding_id}">
     <span class="tile-top"><span class="icon s-${deal.stage}">${CAR_ICON}</span>
       <span class="tile-name"><strong>${deal.name}</strong><span class="muted">${deal.city}</span></span></span>
     <span class="tile-car">${deal.car ?? 'No car picked yet'}${deal.cars > 1 ? safe` <span class="muted">+${deal.cars - 1}</span>` : ''}</span>
     <span class="tile-price">${deal.best_cents != null ? safe`<strong>${money(deal.best_cents)}</strong>${versus(deal.best_cents, deal.target_cents)}`
       : deal.stage === 'confirming' ? raw('<span class="muted">Search not run yet</span>') : safe`<span class="muted">Target ${money(deal.target_cents)}</span>`}</span>
     <span class="tile-foot"><span class="tag ${deal.stage === 'agreed' ? 'good' : ''}">${STAGES[deal.stage]}</span>${deal.stale ? safe` <span class="tag warn">Quiet ${deal.quiet_days}d</span>` : ''}${picked.has(deal.onboarding_id) ? safe` <span class="tag">${PICK_TAGS[picked.get(deal.onboarding_id)]}</span>` : ''}
-      <span class="muted">${when(deal.last_activity, now)}</span></span></a>`)}</div>`;
+      <span class="muted">${when(deal.last_activity, now)}</span></span></a>
+    ${closeForm(deal.onboarding_id, deal.name)}</div>`)}</div>`;
 }
 
 const dayKey = value => new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE }).format(new Date(value));

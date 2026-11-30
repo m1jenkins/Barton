@@ -17,8 +17,9 @@ import {
 // sign in via a 10-minute email magic link (or OPS_PASSWORD), which sets a 30-day
 // HttpOnly session cookie (Basic auth with OPS_PASSWORD is also still accepted).
 // GET renders the page from Neon;
-// POST with resolve=<event id> answers a needs_mason item (answer or reply) or marks it done;
-// POST with edit=<close|reopen|agreed|drop|note> and deal=<intake ID> updates a deal.
+// POST with resolve=<event id> answers a needs_mason item (answer or reply) or marks it done,
+// and closes the deal when the answer is one of its "Close: …" option buttons;
+// POST with edit=<close|reopen|agreed|drop|note> and deal=<intake ID> updates a deal (back=all returns to the front page).
 // With the Deal Tracker on, POST with tracker=<post|approve|discard|retract|revoke|restore|reissue|clear_pick>,
 // deal=<intake ID> and, per update, update=<id> works its panel on the deal page.
 // clear_pick takes pick=<id>. GET ?document=<id> downloads a Buyer Document (any deal's).
@@ -158,13 +159,15 @@ export function opsHandler({
         if (!UUID.test(dealId)) throw new HttpError(400, 'invalid_deal', 'deal must be an intake ID');
         const result = await editDeal(sql, dealId.toLowerCase(), Object.fromEntries(form));
         if (result.error) return send(res, 400, renderMessage('Not saved', `${result.error}. Go back and try again.`));
-        return send(res, 303, null, { Location: `/api/ops?deal=${dealId.toLowerCase()}` });
+        // The front page's Close forms send back=all, to close several deals in a row.
+        return send(res, 303, null, { Location: form.get('back') === 'all' ? '/api/ops' : `/api/ops?deal=${dealId.toLowerCase()}` });
       }
       const eventId = Number(form.get('resolve'));
       if (!Number.isSafeInteger(eventId) || eventId <= 0) throw new HttpError(400, 'invalid_event', 'resolve must be an event id');
       // An option button sends answer; Done sends the typed reply, which may be empty.
+      // A tapped "Close: …" option also closes the deal (resolveNeed).
       const answer = (form.get('answer') || form.get('reply') || '').trim().slice(0, 1000);
-      await resolveNeed(sql, eventId, answer || null);
+      await resolveNeed(sql, eventId, answer || null, { tapped: Boolean(form.get('answer')) });
       const back = form.get('back');
       return send(res, 303, null, { Location: UUID.test(back || '') ? `/api/ops?deal=${back.toLowerCase()}` : '/api/ops' });
     }
