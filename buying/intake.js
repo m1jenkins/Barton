@@ -53,7 +53,8 @@ export const questions = [
   { key: 'trade_vehicle', label: 'Your trade-in', question: 'What’s the trade-in? The year, make, model and rough mileage.', placeholder: 'A 2018 Honda Civic, about 70,000 miles', mobilePlaceholder: '2018 Civic, 70k miles',
     byTier: { concierge: { hint: tradeHint }, private_client: { hint: tradeHint } }, when: answers => Boolean(answers.trade_in) && answers.trade_in !== 'No trade-in', maxLength: 200 },
   { key: 'timeline', label: 'Timing', question: 'When do you need the car?', placeholder: 'A timeframe or a date', choices: ['As soon as possible', 'Within 2 weeks', 'Within a month', 'No rush'], required: true, maxLength: 80 },
-  { key: 'city', label: 'Where you live', question: 'Where do you live?', placeholder: 'Austin, TX or 78701', hint: 'A city and state or a ZIP code. We search from here, and taxes and registration depend on it.', required: true, maxLength: 160 },
+  // A ZIP code only (owner, November 29, 2026). The key stays `city`, the form's control name.
+  { key: 'city', label: 'ZIP code', question: 'What’s your ZIP code?', placeholder: 'For example, 78701', hint: 'We search from here, and taxes and registration depend on it.', inputMode: 'numeric', autocomplete: 'postal-code', required: true, maxLength: 10 },
   { key: 'search_radius', label: 'How far', question: 'How far would you go for the right car?', placeholder: 'For example, 250 miles', choices: ['Within 50 miles', 'Within 250 miles', 'Anywhere in the US'], maxLength: 80,
     byTier: { full_service: { placeholder: 'For example, 150 miles', choices: ['Within 50 miles', 'Within 100 miles', 'Within 200 miles'], hint: 'Your plan covers dealers within 200 miles of you.' } } },
   { key: 'needs', label: 'What it needs to do', question: 'What does the car need to do for you?', placeholder: 'Two car seats, room for the dog, a long commute…', hint: 'Passengers, cargo, driving habits and must-have features.', multiline: true, maxLength: 1000 },
@@ -164,9 +165,12 @@ export function normalizeAnswer(key, raw) {
       if (!emailPattern.test(email)) throw new Error('That email doesn’t look right. Try one like you@example.com.');
       return email;
     }
-    case 'city':
-      if (text.length < 2) throw new Error('Add a city and state, or a ZIP code.');
-      return text;
+    case 'city': {
+      // ZIP+4 (often from autofill) keeps its first five digits.
+      const zip = text.match(/^(\d{5})(?:[-\s]?\d{4})?$/)?.[1];
+      if (!zip) throw new Error('Enter your 5-digit ZIP code, like 78701.');
+      return zip;
+    }
     default: return capitalize(text);
   }
 }

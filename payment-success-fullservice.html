@@ -151,8 +151,8 @@
                                     <input class="ps-form__input" type="tel" id="ob-phone" name="phone" maxlength="40" required autocomplete="tel" placeholder="(512) 555-1234">
                                 </div>
                                 <div class="ps-form__group">
-                                    <label class="ps-form__label" for="ob-city">City / Area *</label>
-                                    <input class="ps-form__input" type="text" id="ob-city" name="city" maxlength="160" required autocomplete="address-level2" placeholder="Austin, TX">
+                                    <label class="ps-form__label" for="ob-city">ZIP code *</label>
+                                    <input class="ps-form__input" type="text" id="ob-city" name="city" maxlength="10" required inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}(-[0-9]{4})?" title="A 5-digit ZIP code, like 78701" placeholder="78701">
                                 </div>
                             </div>
                             <div class="ps-form__group">
@@ -303,6 +303,6 @@
   <div class="footer-bottom"><span>© 2026 Steer Me Right</span><span id="saved-indicator" role="status"></span></div>
 </footer><script src="/script.js?v=df0923b40058"></script>
 <script type="module" src="/buying/app.js?v=ee9458e6644c"></script>
-<script type="module" src="/buying/intake-chat.js?v=6b3850154a2a"></script>
+<script type="module" src="/buying/intake-chat.js?v=d7013541a54d"></script>
 </body>
 </html>

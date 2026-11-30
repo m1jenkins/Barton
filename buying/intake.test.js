@@ -4,7 +4,7 @@ import { questions, stepsFor, normalizeAnswer, restoreState, nextQuestion, progr
 import { validateOnboardingPayload } from '../api/_lib/validation.js';
 
 const reply = (state, ...answers) => answers.reduce((current, answer) => answerQuestion(current, answer, 'concierge'), state);
-const usedBuyer = () => reply(restoreState(), 'I’m looking for a Miata', 'Used', '2019-2023', '40k', '$30k', 'Financing', 'Not yet', 'Yes', '2018 Honda Civic, 70k miles', 'ASAP', 'Austin, TX', 'Nationwide', 'Weekend drives', 'Blue, not white', '100 Congress Ave, Austin', 'Jane Smith', '512.555.0100', 'Jane@Example.com', 'Text', 'Soft top only');
+const usedBuyer = () => reply(restoreState(), 'I’m looking for a Miata', 'Used', '2019-2023', '40k', '$30k', 'Financing', 'Not yet', 'Yes', '2018 Honda Civic, 70k miles', 'ASAP', '78701', 'Nationwide', 'Weekend drives', 'Blue, not white', '100 Congress Ave, Austin', 'Jane Smith', '512.555.0100', 'Jane@Example.com', 'Text', 'Soft top only');
 
 test('a used-car buyer answers every question in order and finishes', () => {
   const state = usedBuyer();
@@ -14,10 +14,32 @@ test('a used-car buyer answers every question in order and finishes', () => {
   assert.deepEqual(state.answers, {
     preferred_makes: 'Mazda MX-5 Miata', condition: 'Used', model_years: '2019–2023', max_mileage: 'Under 40,000 mi', budget: 'Up to $30,000 out the door',
     payment_method: 'Financing', financing_status: 'Not yet', trade_in: 'Yes, I have a trade-in', trade_vehicle: '2018 Honda Civic, 70k miles', timeline: 'As soon as possible',
-    city: 'Austin, TX', search_radius: 'Anywhere in the US', needs: 'Weekend drives', colors: 'Blue, not white', delivery_address: '100 Congress Ave, Austin', name: 'Jane Smith', phone: '(512) 555-0100',
+    city: '78701', search_radius: 'Anywhere in the US', needs: 'Weekend drives', colors: 'Blue, not white', delivery_address: '100 Congress Ave, Austin', name: 'Jane Smith', phone: '(512) 555-0100',
     email: 'jane@example.com', contact_preference: 'Text', notes: 'Soft top only',
   });
   assert.equal(firstName(state), 'Jane');
+});
+
+test('the location question takes a ZIP code and nothing else', () => {
+  const zip = questions.find(question => question.key === 'city');
+  assert.equal(zip.label, 'ZIP code');
+  assert.equal(zip.inputMode, 'numeric');
+  assert.equal(zip.autocomplete, 'postal-code');
+  assert.equal(zip.choices, undefined);
+  assert.equal(normalizeAnswer('city', '78701'), '78701');
+  assert.equal(normalizeAnswer('city', ' 02134 '), '02134');
+  // ZIP+4 from autofill keeps the first five digits.
+  assert.equal(normalizeAnswer('city', '78701-1234'), '78701');
+  assert.equal(normalizeAnswer('city', '78701 1234'), '78701');
+  for (const answer of ['Austin, TX', '7870', '787011', 'ABCDE', '78701-12']) {
+    assert.throws(() => normalizeAnswer('city', answer), /5-digit ZIP code/, answer);
+  }
+  // The chat's input stops at 10 characters, so longer answers never reach the ZIP check.
+  assert.throws(() => normalizeAnswer('city', 'Austin, TX 78701'), /10 characters/);
+  assert.throws(() => normalizeAnswer('city', ''), /Add an answer/);
+  // A city saved before the change is dropped, so the chat asks for the ZIP again.
+  assert.equal(restoreState({ version: 1, answers: { city: 'Austin, TX' } }).answers.city, undefined);
+  assert.equal(answerQuestion(usedBuyer(), 'Change my zip to 78702', 'concierge').answers.city, '78702');
 });
 
 test('new cars skip model years and mileage, cash skips pre-approval, and no trade skips the trade question', () => {
