@@ -50,6 +50,8 @@ export function buyerFromRow(row) {
     plan: plan.name,
     price: plan.price,
     hasTradeIn: /^(yes|maybe)/i.test(display(fields.trade_in)),
+    // Only a firm yes gets the welcome's "send me your trade-in details" note (2026-11-29).
+    tradeInYes: /^yes/i.test(display(fields.trade_in)),
     paying: payingFrom(display(fields.payment_method)),
     recap: [
       ...RECAP_KEYS.map(key => [LABELS.get(key), short(fields[key])]),

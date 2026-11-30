@@ -290,6 +290,8 @@
                     <h3 class="ps-form-success__headline">You're All Set!</h3>
                     <p class="ps-form-success__body">Your car profile has been submitted. Mason replies within one business day to confirm the search and when it starts.</p>
                     <p class="ps-form-success__body ps-form-success__body--muted">Watch your inbox and phone for Mason’s reply.</p>
+                    <p class="ps-form-success__body" id="onboarding-trade-note">Trading in a car? When you get a chance, text Mason at <a href="tel:+15128768736">(512) 876-8736</a> or email <a href="mailto:mason@steermeright.com">mason@steermeright.com</a> with its VIN, mileage, trim, a few photos, and any damage or warning lights.</p>
+                    <style>/* Shown only to a buyer who said yes to a trade-in (2026-11-29); the intake asks for no trade-in details. */ #onboarding-trade-note { display:none; margin-top:16px; } #onboarding-form:has(#ob-trade-in option[value="yes"]:checked) ~ #onboarding-success #onboarding-trade-note { display:block; } #onboarding-trade-note a { font-weight:600; color:inherit; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }</style>
                     <a href="/" class="btn--outline" style="margin-top: 24px; display:inline-flex; align-items:center; justify-content:center;">Return Home</a>
                 </div>
             </div>

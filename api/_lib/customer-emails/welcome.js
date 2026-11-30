@@ -2,6 +2,12 @@ import { button, card, checklist, note, paragraph, renderEmail, rows, safeUrl, s
 
 const recapCard = buyer => buyer.recap.length && card('What you asked for', [rows(buyer.recap)], 'If anything here is off, reply and tell me.');
 
+// For a buyer who said yes to a trade-in (2026-11-29). The intake asks for no trade-in
+// details, since most buyers don't have them handy at signup; this asks for them later.
+const tradeInCard = buyer => buyer.tradeInYes && card('Your trade-in', [
+  paragraph('When you get a chance, text me at (512) 876-8736 or email mason@steermeright.com with your trade-in’s VIN, mileage and trim, a few photos, and any damage or warning lights.')
+]);
+
 function planCard(buyer) {
   const pro = buyer.isPro;
   if (buyer.isPrivateClient) {
@@ -59,6 +65,7 @@ export function render(buyer, { tracker } = {}) {
         card('What happens next', [
           paragraph(`Within one business day, I’ll confirm your search and when it starts. From then on, you can follow it on your Deal Tracker.`)
         ]),
+        tradeInCard(buyer),
         planCard(buyer)
       ].filter(Boolean)
     });
@@ -90,6 +97,7 @@ export function render(buyer, { tracker } = {}) {
             : 'We bring you what we found and what we’d do. You see the car, the numbers and the paperwork, and the decision to buy is yours.'
         }
       ])]),
+      tradeInCard(buyer),
       planCard(buyer)
     ].filter(Boolean)
   });

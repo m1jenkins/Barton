@@ -379,7 +379,7 @@ const patToday = template => renderCustomerEmail(template, buyerFromRow({ ...SAM
 // and has its own test), first 16 hex. Without a live link every email must
 // stay byte-for-byte what Mason approved; change these only with his OK on new copy.
 const TODAY = Object.freeze({
-  welcome: '9bf2a2debf7cef22', what_to_expect: 'df5cdfba9d000ed0', deal_done: '03fac51172d220da', review_ask: '960a71ae060b6bca'
+  welcome: 'e6a343446ec5e120', what_to_expect: 'df5cdfba9d000ed0', deal_done: '03fac51172d220da', review_ask: '960a71ae060b6bca'
 });
 function snapshot(template, options) {
   const hash = createHash('sha256');
@@ -596,4 +596,18 @@ test('a bad DEAL_TRACKER_SECRET never breaks a paid intake, and spends no email 
   await assert.rejects(dispatchCustomerEmails({ sql, environment: bad, createTransport: fakeTransport([]) }), ConfigError,
     'the cron surfaces it, as it does a bad CUSTOMER_EMAIL_REPLY_TO');
   assert.equal((await queued())[0].attempts, 0);
+});
+
+test('the welcome asks for trade-in details only from a buyer who said yes to a trade-in', () => {
+  const welcome = (trade_in, tracker) => renderCustomerEmail('welcome',
+    buyerFromRow({ ...SAMPLE_BUYERS.standard.row, fields: { ...SAMPLE_BUYERS.standard.row.fields, trade_in } }), { tracker }).text;
+  for (const answer of ['yes', 'Yes, I have a trade-in']) {
+    for (const tracker of [undefined, { link: 'https://www.steermeright.com/deal/abc' }]) {
+      const text = welcome(answer, tracker);
+      assert.match(text, /YOUR TRADE-IN/, answer);
+      assert.match(text, /\(512\) 876-8736/, answer);
+      assert.match(text, /mason@steermeright\.com with your trade-in’s VIN, mileage and trim, a few photos, and any damage or warning lights/, answer);
+    }
+  }
+  for (const answer of ['no', 'No trade-in', 'maybe', 'Maybe', undefined]) assert.doesNotMatch(welcome(answer), /YOUR TRADE-IN|876-8736/, String(answer));
 });

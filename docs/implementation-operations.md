@@ -140,6 +140,7 @@ How it works:
 - **Sender.** Mail goes through the intake email's SMTP settings (Google Workspace) (`INTAKE_SMTP_*`), from "Mason at Steer Me Right" `<INTAKE_SMTP_USER>`, with Reply-To `CUSTOMER_EMAIL_REPLY_TO` (default `mason@steermeright.com`).
 - **Plans.** Only the $395 and Pro plans get these emails. The retired consultation plan gets none.
 - **Templates.** They live in `api/_lib/customer-emails/` and share the shell in `api/_lib/email-layout.js` (site palette and fonts, table layout, HTML and plain text built from one content list). They read only the whitelisted answers in `buyerFromRow`. Contact details, the delivery address, trade-in plates and free-text notes never appear.
+- **Trade-in note (November 29, 2026).** The intake asks for no trade-in details, since most buyers don't have them at signup. A buyer on any plan who answers Yes to a trade-in (not Maybe) gets a "Your trade-in" card in the welcome email, and the same note on the post-checkout confirmation (`#onboarding-trade-note` on the four `payment-success*.html` pages, shown by a CSS `:has()` rule on the form's `trade_in` answer): text Mason at (512) 876-8736 or email mason@steermeright.com with the VIN, mileage, trim, photos, and any damage or warning lights. Mason chose Yes only, all plans, and the number written into the pages and the email code.
 
 | Variable | Purpose |
 | --- | --- |
