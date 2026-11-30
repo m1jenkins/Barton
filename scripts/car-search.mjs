@@ -15,6 +15,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 //   node scripts/car-search.mjs document <document id> [output file]
 //                                                                  save one Buyer Document (ids from `documents`), by default to
 //                                                                  .car-searches/documents/ (git-ignored); prints where, never the contents
+//   node scripts/car-search.mjs photos missing                     the cars on open deals with no stored photos: intake ID, rank,
+//                                                                  VIN and title, nothing about the buyer
+//   node scripts/car-search.mjs photos <intake ID> <photos.json>   store photos on that deal's cars that have none, from a file
+//                                                                  like [{ "vin": "...", "photos": ["https://..."] }]. It never
+//                                                                  replaces a car's photos and works after the shortlist is locked
 // What an agent working a deal reads, with no database login. Each takes the intake ID or its first 8 characters:
 //   node scripts/car-search.mjs picks <intake ID>                  the standing Buyer Picks, newest first: a car at its price as
 //                                                                  picked, or "keep looking". Read-only: only the buyer makes one
@@ -30,10 +35,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 // or from .env.local in the repository root (git-ignored). submit passes the
 // shortlist JSON through as is; the server checks it, including each car's
 // est_otd and color once the Deal Tracker is on.
-const USAGE = 'Usage: node scripts/car-search.mjs get <intake ID> | submit <intake ID> <shortlist.json> | handoff <intake ID> | draft <intake ID> <text file | -> [car-search | car-negotiation | dealer-reply] | document <document id> [output file] | picks <intake ID> | documents <intake ID> | texts <intake ID> [last N] | deal <intake ID>';
+const USAGE = 'Usage: node scripts/car-search.mjs get <intake ID> | submit <intake ID> <shortlist.json> | handoff <intake ID> | draft <intake ID> <text file | -> [car-search | car-negotiation | dealer-reply] | document <document id> [output file] | photos missing | photos <intake ID> <photos.json> | picks <intake ID> | documents <intake ID> | texts <intake ID> [last N] | deal <intake ID>';
 // GET-only: none of these can change anything.
 const READS = ['picks', 'documents', 'texts', 'deal'];
-const COMMANDS = ['get', 'submit', 'handoff', 'draft', 'document', ...READS];
+const COMMANDS = ['get', 'submit', 'handoff', 'draft', 'document', 'photos', ...READS];
 // Who may sign a draft Buyer Update; the server holds the same list.
 const DRAFT_SKILLS = ['car-search', 'car-negotiation', 'dealer-reply'];
 const DOCUMENTS_DIR = fileURLToPath(new URL('../.car-searches/documents/', import.meta.url));
@@ -72,6 +77,7 @@ export async function carSearchRequest([command, intakeId, file, skill], { envir
   const token = environment.CAR_SEARCH_TOKEN?.trim();
   if (!token) throw new Error('CAR_SEARCH_TOKEN is not set. Add it to .env.local (see "Car search" in docs/implementation-operations.md).');
   if (!intakeId || !COMMANDS.includes(command) || (['submit', 'draft'].includes(command) && !file)) throw new Error(USAGE);
+  if (command === 'photos' && (intakeId === 'missing') === Boolean(file)) throw new Error(USAGE);
   if (command === 'document' && !/^[1-9]\d{0,17}$/.test(intakeId)) throw new Error(USAGE);
   if (command === 'draft' && skill != null && !DRAFT_SKILLS.includes(skill)) throw new Error(USAGE);
   if (READS.includes(command) && file != null && !(command === 'texts' && /^[1-9]\d{0,3}$/.test(file))) {
@@ -83,9 +89,12 @@ export async function carSearchRequest([command, intakeId, file, skill], { envir
   // Every command is named here: one this list doesn't know sends nothing.
   const post = async () => (command === 'submit' ? { intake_id: intakeId, shortlist: JSON.parse(await readFile(file, 'utf8')) }
     : command === 'draft' ? { intake_id: intakeId, action: 'draft_update', text: await read(file), ...(skill ? { skill } : {}) }
-      : command === 'handoff' ? { intake_id: intakeId, action: 'handoff' } : null);
+      : command === 'handoff' ? { intake_id: intakeId, action: 'handoff' }
+        : command === 'photos' ? { intake_id: intakeId, action: 'photos', cars: JSON.parse(await readFile(file, 'utf8')) } : null);
   let response;
-  if (command === 'get') {
+  if (command === 'photos' && intakeId === 'missing') {
+    response = await fetchImpl(`${base}/api/car-search?photos=missing`, { headers });
+  } else if (command === 'get') {
     response = await fetchImpl(`${base}/api/car-search?intake=${encodeURIComponent(intakeId)}`, { headers });
   } else if (READS.includes(command)) {
     const query = new URLSearchParams({ intake: intakeId, read: command, ...(file ? { last: file } : {}) });

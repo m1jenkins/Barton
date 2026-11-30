@@ -947,9 +947,10 @@ function standLine(latest, now) {
   return safe`<strong>${lead}</strong>${flat ? safe`: ${flat}` : ''} <span class="muted nowrap">· ${when(latest.at, now)}</span>`;
 }
 
-const channelLine = (channels, now) => (channels.length
+// logged: something is in the log for this dealer, though not how it was said.
+const channelLine = (channels, now, logged = false) => (channels.length
   ? join(channels, channel => safe`<span class="via"><b>${channel.via}</b> <span class="muted">${when(channel.last, now)}</span></span>`)
-  : raw('<span class="muted">No contact yet</span>'));
+  : raw(`<span class="muted">${logged ? 'Channel not logged' : 'No contact yet'}</span>`));
 
 // What opens under a card: the dealer's history on this car and their latest texts.
 function carHistory(entry, now) {
@@ -981,7 +982,7 @@ function carCard(deal, car, wants, now) {
       <span class="car-state"><span class="tag ${STATE_TONES[car.state]}">${CAR_STATES[car.state]}</span>${car.best_cents != null ? safe` <strong>${money(car.best_cents)}</strong> <span class="muted">out the door</span>${versus(car.best_cents, car.target_price_cents)}` : car.target_price_cents != null ? safe` <span class="muted">Target ${money(car.target_price_cents)}</span>` : ''}</span>
       ${flags.length ? safe`<span class="car-flags">${join(flags, flag => safe`<span class="tag ${flag.tone === 'warn' ? 'warn' : ''}">${flag.text}</span>`)}</span>` : ''}
       <span class="car-stand">${standLine(car.latest, now)}</span>
-      <span class="car-foot"><span>${channelLine(car.channels, now)}</span>${link ? safe`<a href="${link}" rel="noopener noreferrer" target="_blank">Dealer's page ↗</a>` : ''}<span class="more-cue"></span></span>
+      <span class="car-foot"><span>${channelLine(car.channels, now, car.history.length > 0)}</span>${link ? safe`<a href="${link}" rel="noopener noreferrer" target="_blank">Dealer's page ↗</a>` : ''}<span class="more-cue"></span></span>
     </span>
   </summary>
   <div class="car-more">
@@ -1003,7 +1004,7 @@ function dealerCard(entry, now) {
     <span class="car-line muted">No car on the shortlist</span>
     <span class="car-state"><span class="tag ${STATE_TONES[entry.state]}">${CAR_STATES[entry.state]}</span>${entry.best_cents != null ? safe` <strong>${money(entry.best_cents)}</strong> <span class="muted">out the door</span>` : ''}</span>
     <span class="car-stand">${standLine(entry.latest, now)}</span>
-    <span class="car-foot"><span>${channelLine(entry.channels, now)}</span><span class="more-cue"></span></span>
+    <span class="car-foot"><span>${channelLine(entry.channels, now, entry.history.length > 0)}</span><span class="more-cue"></span></span>
   </span></summary>
   <div class="car-more">${carHistory(entry, now)}</div>
 </details>`;

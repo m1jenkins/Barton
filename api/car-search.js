@@ -4,7 +4,7 @@ import { listPicks } from './_lib/buyer-picks.js';
 import { BuyerUpdateError, draftUpdate } from './_lib/buyer-updates.js';
 import { database } from './_lib/db.js';
 import { dealTrackerEnabled } from './_lib/deal-tracker.js';
-import { DEAL_ID, ShortlistError, carSearchToken, findDeal, handOffDeal, loadDeal, loadSearch, parseShortlist, saveShortlist } from './_lib/car-search.js';
+import { DEAL_ID, ShortlistError, carSearchToken, fillPhotos, findDeal, handOffDeal, listMissingPhotos, loadDeal, loadSearch, parsePhotoFill, parseShortlist, saveShortlist } from './_lib/car-search.js';
 import { TextsError, agentTexts, listTextThreads, parseTexts, saveTexts } from './_lib/buyer-texts.js';
 import { agentDealerTexts, listDealerThreads, parseContact, saveDealerTexts } from './_lib/dealer-texts.js';
 import { HttpError, header, readJsonBody, requestUrl, sendJson, withApiErrors } from './_lib/http.js';
@@ -21,6 +21,8 @@ import { HttpError, header, readJsonBody, requestUrl, sendJson, withApiErrors } 
 // POST "action": "draft_update" saves a draft Buyer Update for Mason to approve
 // on the ops dashboard (scripts/car-search.mjs draft); it never posts one. The
 // draft is signed with the skill that wrote it ("skill", one of DRAFT_SKILLS).
+// GET ?photos=missing lists the cars on open deals with no stored photos, and
+// POST "action": "photos" fills them in by VIN (never replacing any).
 // GET ?intake=<id>&read=picks|documents|texts|deal is what an agent working a
 // deal reads without a database login (scripts/car-search.mjs picks, documents,
 // texts, deal): the standing Buyer Picks, the list of Buyer Documents (never a
@@ -120,6 +122,14 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       return sendJson(res, 200, { ok: true, threads: await listTextThreads(getDatabase()) });
     }
 
+    if (req.method === 'GET' && requestUrl(req).searchParams.get('photos') === 'missing') {
+      // Listing photos came in with db/013; without it there are none to list.
+      if (!dealTrackerEnabled(environment)) return sendJson(res, 404, TRACKER_OFF);
+      return sendJson(res, 200, { ok: true,
+        note: 'Cars on open deals with no stored photos. Look each VIN up in MarketCheck (media.photo_links, with all photos) and send them with `node scripts/car-search.mjs photos <intake ID> <file>`.',
+        deals: await listMissingPhotos(getDatabase()) });
+    }
+
     if (req.method === 'GET' && requestUrl(req).searchParams.get('texts') === 'dealers') {
       return sendJson(res, 200, { ok: true, deals: await listDealerThreads(getDatabase()) });
     }
@@ -170,6 +180,21 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       if (result.error) return sendJson(res, 409, { ok: false, error: 'buyer_contact', message: 'That number or email is an open deal\'s buyer, so it is never filed as a dealer.' });
       return sendJson(res, 200, { ok: true, saved: result.saved });
     }
+    if (body.action === 'photos') {
+      // Fills in photos on cars that have none; never replaces any (fillPhotos).
+      if (!dealTrackerEnabled(environment)) return sendJson(res, 404, TRACKER_OFF);
+      let cars;
+      try {
+        cars = parsePhotoFill(body.cars);
+      } catch (error) {
+        if (!(error instanceof ShortlistError)) throw error;
+        return sendJson(res, 422, { ok: false, error: 'invalid_photos', problems: error.problems });
+      }
+      const result = await fillPhotos(getDatabase(), intakeId, cars);
+      if (!result) return sendJson(res, 404, { ok: false, error: 'deal_not_found', message: 'This intake has no deal.' });
+      return sendJson(res, 200, { ok: true, ...result,
+        note: 'skipped: the VIN is not on this shortlist, or the car already has photos.' });
+    }
     if (body.action === 'draft_update') {
       // Always a draft, signed with one of the skills' names and never Mason's:
       // whatever else the request says, only Mason's approval on the ops
@@ -188,7 +213,7 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       return sendJson(res, 200, { ok: true, update: { id: draft.id, status: 'draft', signed: skill },
         next: 'Mason gets an email and approves or discards the draft on the deal\'s ops page. The buyer sees nothing until he approves.' });
     }
-    if (body.action !== undefined) throw new HttpError(400, 'invalid_action', 'action must be "handoff", "texts", "dealer_texts", "draft_update" or left out');
+    if (body.action !== undefined) throw new HttpError(400, 'invalid_action', 'action must be "handoff", "texts", "dealer_texts", "photos", "draft_update" or left out');
 
     // With the Deal Tracker on, every car needs its estimated total and color.
     const tracker = dealTrackerEnabled(environment);
@@ -208,10 +233,13 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       return sendJson(res, 409, { ok: false, error: 'emails_already_sent',
         message: 'This search\'s dealer emails have already gone out or been handed off, so its shortlist can no longer be replaced.' });
     }
+    // Photos are optional, but a car without one shows a grey box to Mason and the buyer.
+    const noPhotos = tracker ? shortlist.listings.filter(listing => !listing.photo_urls.length).map(listing => listing.rank) : [];
     return sendJson(res, 200, {
       ok: true,
       cars: shortlist.listings.length,
-      dealer_emails: saved.drafts.map(draft => ({ dealer: draft.dealer_name, to: draft.to_email }))
+      dealer_emails: saved.drafts.map(draft => ({ dealer: draft.dealer_name, to: draft.to_email })),
+      ...(noPhotos.length ? { no_photos: noPhotos, note: 'These ranks were saved with no photos. If the listing has any (MarketCheck media.photo_links), add them and submit again.' } : {})
     });
   });
 }

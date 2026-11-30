@@ -188,6 +188,10 @@ Setup, in order:
 
 Check the deals with `SELECT onboarding_id, shortlisted_at FROM deals ORDER BY created_at DESC;`, their first emails with `SELECT dealer_name, to_email, status, decided_at, sent_at, last_error FROM dealer_email_drafts ORDER BY created_at DESC;`, and one deal's negotiation with `SELECT occurred_at, kind, dealer_name, otd_cents / 100 AS otd, note FROM deal_events WHERE onboarding_id = '<intake ID>' ORDER BY occurred_at;`.
 
+**Listing photos (November 30, 2026).** A car's photos show on the buyer's Deal Tracker and on Mason's deal page, from `deal_listings.photo_urls`. They are stored only when the search sends `photos` (and only with the Deal Tracker on), so a shortlist saved without them shows a grey box on every car. A dealer's own page can't stand in: dealer sites refuse a server's request (403, checked on one Land Rover dealer's site), while the MarketCheck photo host answers. Two things keep photos in:
+- The submit answer lists the ranks saved with none under `no_photos`, and the skill tells the search to send them for every car whose listing has any (`fetch_all_photos: true` on the MarketCheck search, which otherwise returns one).
+- For a shortlist already saved: `node scripts/car-search.mjs photos missing` (`GET /api/car-search?photos=missing`) lists the cars on open deals with no photos (intake ID, rank, VIN, title; nothing about the buyer). Look each VIN up in MarketCheck, write `[{ "vin": "…", "photos": ["https://…"] }]`, and run `node scripts/car-search.mjs photos <intake ID> <file>` (`"action": "photos"`). It fills only cars that have none, never replaces a photo, changes nothing else, and works after the shortlist is locked. The buyer sees the photos too, so run it on Mason's say.
+
 ### Deal update email — November 4, 2026
 
 `node scripts/deal-update-email.mjs .car-searches/<id>-update.json [--out <dir>]` renders a dashboard-style status email for the buyer and writes `<id>-update-email.html` and `.txt` next to the data file (or into `--out`). It only drafts: nothing is sent, and it reads no database. The first one is the BMW X5 search (`38358c20`).

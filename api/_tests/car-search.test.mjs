@@ -475,7 +475,9 @@ test('the car search endpoint requires and stores the estimate and color only wh
 
   const saved = await call(on, { intake_id: intake, shortlist: trackerShortlist });
   assert.equal(saved.statusCode, 200);
-  assert.deepEqual(json(saved), { ok: true, cars: 2, dealer_emails: [{ dealer: 'Dealer One', to: 'sales@dealer-one.example' }] });
+  // Neither car came with photos, so the answer names both ranks.
+  assert.deepEqual(json(saved), { ok: true, cars: 2, dealer_emails: [{ dealer: 'Dealer One', to: 'sales@dealer-one.example' }], no_photos: [1, 2],
+    note: 'These ranks were saved with no photos. If the listing has any (MarketCheck media.photo_links), add them and submit again.' });
   assert.deepEqual((await listingsOf(pg, intake)).map(row => [row.est_otd_cents, row.color]),
     [[3825000, 'Crimson Red Pearl'], [3690000, 'Magnetite Gray Metallic']]);
 
@@ -573,4 +575,80 @@ test('the helper script saves a Buyer Document where it is told, or under .car-s
     await assert.rejects(carSearchRequest(bad, { environment, fetchImpl }), /Usage/, bad.join(' '));
   }
   assert.equal(calls.length, 3);
+});
+
+test('photos are filled in by VIN on cars that have none, after the lock too, and never replaced', async t => {
+  const pg = await database(t, migrations);
+  const sql = tagged(pg);
+  const api = carSearchHandler({ environment: { ...environment, DEAL_TRACKER_ENABLED: 'true' }, getDatabase: () => sql });
+  const call = async (method, url, body) => {
+    const res = response();
+    await api({ method, url, body, headers: { host: 'www.steermeright.com', authorization: `Bearer ${token}`, 'content-type': 'application/json' } }, res);
+    return res;
+  };
+  const VIN_ONE = '4S4WMAUD7P3412345', VIN_TWO = '4S4WMAUD7P3499999';
+  const cars = shortlist.listings.map(listing => ({ ...listing, est_otd: 39000, color: 'Crimson Red' }));
+  // One car comes with a photo, one without: the answer says which rank has none.
+  const withOne = [{ ...cars[0], vin: VIN_ONE }, { ...cars[1], vin: VIN_TWO, photos: ['https://photos.example/kept.jpg'] }];
+  const open = await addIntake(pg);
+  const saved = await call('POST', '/api/car-search', { intake_id: open, shortlist: { ...shortlist, listings: withOne } });
+  assert.deepEqual([saved.statusCode, json(saved).no_photos], [200, [1]]);
+  assert.equal(json(await call('POST', '/api/car-search', { intake_id: open, action: 'handoff' })).ok, true);
+
+  // A closed deal's cars are not listed, and the list says nothing about a buyer.
+  const closed = await addIntake(pg);
+  await call('POST', '/api/car-search', { intake_id: closed, shortlist: { ...shortlist, listings: cars } });
+  await pg.query(`INSERT INTO deal_events (onboarding_id, kind, note) VALUES ($1, 'closed', 'Bought')`, [closed]);
+  const missing = await call('GET', '/api/car-search?photos=missing');
+  assert.deepEqual(json(missing).deals, [{ intake_id: open, cars: [{ rank: 1, vin: VIN_ONE, title: withOne[0].title }] }]);
+  for (const hidden of ['Pat Buyer', 'pat@example.test', '205-555-0100']) assert.ok(!missing.body.includes(hidden), hidden);
+
+  // Every problem at once, and nothing is stored.
+  const bad = await call('POST', '/api/car-search', { intake_id: open, action: 'photos',
+    cars: [{ vin: 'short', photos: ['http://insecure.example/a.jpg'] }, { vin: VIN_ONE, photos: [] }] });
+  assert.equal(bad.statusCode, 422);
+  assert.deepEqual(json(bad).problems, ['cars[0].vin must be a 17-character VIN', 'cars[0].photos[0] must be an https photo URL on a named host', 'cars[1].photos is empty']);
+  assert.equal((await call('POST', '/api/car-search', { intake_id: open, action: 'photos', cars: 'nope' })).statusCode, 422);
+
+  // The shortlist is locked, and the photos still go in: the empty car is filled,
+  // the car that had one keeps it, and a VIN that isn't on the shortlist is skipped.
+  const fill = await call('POST', '/api/car-search', { intake_id: open, action: 'photos', cars: [
+    { vin: VIN_ONE.toLowerCase(), photos: ['https://photos.example/one.jpg', 'https://photos.example/two.jpg'] },
+    { vin: VIN_TWO, photos: ['https://photos.example/replaced.jpg'] },
+    { vin: '1HGCM82633A004352', photos: ['https://photos.example/other.jpg'] }] });
+  assert.equal(fill.statusCode, 200);
+  assert.deepEqual([json(fill).filled, json(fill).skipped], [[VIN_ONE], [VIN_TWO, '1HGCM82633A004352']]);
+  const stored = (await pg.query(`SELECT l.rank, l.photo_urls, l.target_price_cents FROM deal_listings l JOIN deals d ON d.id = l.deal_id
+    WHERE d.onboarding_id = $1 ORDER BY l.rank`, [open])).rows;
+  assert.deepEqual(stored.map(row => row.photo_urls), [['https://photos.example/one.jpg', 'https://photos.example/two.jpg'], ['https://photos.example/kept.jpg']]);
+  assert.equal(stored[0].target_price_cents, 3450000, 'nothing else about the car changes');
+  assert.deepEqual(json(await call('GET', '/api/car-search?photos=missing')).deals, []);
+  // Running it again changes nothing.
+  assert.deepEqual(json(await call('POST', '/api/car-search', { intake_id: open, action: 'photos',
+    cars: [{ vin: VIN_ONE, photos: ['https://photos.example/again.jpg'] }] })).filled, []);
+
+  assert.equal((await call('POST', '/api/car-search', { intake_id: crypto.randomUUID(), action: 'photos',
+    cars: [{ vin: VIN_ONE, photos: ['https://photos.example/x.jpg'] }] })).statusCode, 404);
+});
+
+test('the helper script lists cars with no photos and sends a photos file', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'car-search-photos-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url, init });
+    return { status: 200, json: async () => ({ ok: true }) };
+  };
+  const env = { CAR_SEARCH_TOKEN: token, CAR_SEARCH_URL: 'http://localhost:3000' };
+  await carSearchRequest(['photos', 'missing'], { environment: env, fetchImpl });
+  assert.deepEqual([calls[0].url, calls[0].init.method], ['http://localhost:3000/api/car-search?photos=missing', undefined]);
+  const cars = [{ vin: '4S4WMAUD7P3412345', photos: ['https://photos.example/one.jpg'] }];
+  await writeFile(join(dir, 'photos.json'), JSON.stringify(cars));
+  await carSearchRequest(['photos', 'abc', join(dir, 'photos.json')], { environment: env, fetchImpl });
+  assert.equal(calls[1].init.method, 'POST');
+  assert.deepEqual(JSON.parse(calls[1].init.body), { intake_id: 'abc', action: 'photos', cars });
+  for (const bad of [['photos'], ['photos', 'abc'], ['photos', 'missing', join(dir, 'photos.json')]]) {
+    await assert.rejects(carSearchRequest(bad, { environment: env, fetchImpl }), /Usage/, bad.join(' '));
+  }
+  assert.equal(calls.length, 2);
 });

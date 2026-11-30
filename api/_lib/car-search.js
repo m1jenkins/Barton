@@ -160,6 +160,57 @@ function photos(value, path, problems) {
   });
 }
 
+// Photos for cars already on a shortlist, by VIN: [{ vin, photos }]. For a
+// search saved without them. Throws ShortlistError with every problem.
+export function parsePhotoFill(input) {
+  const problems = [];
+  if (!Array.isArray(input) || !input.length || input.length > 20) throw new ShortlistError(['cars must be a list of 1 to 20 cars, each { vin, photos }']);
+  const cars = input.map((item, index) => {
+    const car = item && typeof item === 'object' && !Array.isArray(item) ? item : {};
+    const vin = typeof car.vin === 'string' ? car.vin.trim().toUpperCase() : '';
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) problems.push(`cars[${index}].vin must be a 17-character VIN`);
+    const urls = photos(car.photos, `cars[${index}].photos`, problems);
+    if (Array.isArray(car.photos) && !car.photos.length) problems.push(`cars[${index}].photos is empty`);
+    return { vin, photo_urls: urls };
+  });
+  if (problems.length) throw new ShortlistError(problems);
+  return cars;
+}
+
+// Stores those photos on the deal's cars that have none. A car that already has
+// photos keeps them, and a VIN that isn't on the shortlist is skipped, so this
+// can run again, and after the shortlist is locked: it changes no price, dealer
+// or email. Returns { filled, skipped } as lists of VINs, or null with no deal.
+export async function fillPhotos(sql, onboardingId, cars) {
+  const [deal] = await sql`SELECT id FROM deals WHERE onboarding_id = ${onboardingId}`;
+  if (!deal) return null;
+  const filled = [], skipped = [];
+  for (const car of cars) {
+    // ::text first: see saveShortlist.
+    const rows = await sql`UPDATE deal_listings SET photo_urls = ${JSON.stringify(car.photo_urls)}::text::jsonb
+      WHERE deal_id = ${deal.id} AND upper(vin) = ${car.vin} AND jsonb_array_length(photo_urls) = 0 RETURNING rank`;
+    (rows.length ? filled : skipped).push(car.vin);
+  }
+  return { filled, skipped };
+}
+
+// Every car with no photos on a deal that is still open, grouped by deal: the
+// intake ID and, per car, its rank, VIN and title. Nothing about the buyer.
+export async function listMissingPhotos(sql) {
+  const rows = await sql`SELECT d.onboarding_id, l.rank, l.vin, l.title FROM deal_listings l JOIN deals d ON d.id = l.deal_id
+    LEFT JOIN LATERAL (SELECT e.kind FROM deal_events e WHERE e.onboarding_id = d.onboarding_id AND e.kind IN ('closed', 'reopened')
+      ORDER BY e.occurred_at DESC, e.id DESC LIMIT 1) last ON true
+    WHERE last.kind IS DISTINCT FROM 'closed' AND jsonb_array_length(l.photo_urls) = 0
+    ORDER BY d.created_at, d.onboarding_id, l.rank`;
+  const deals = new Map();
+  for (const row of rows) {
+    const cars = deals.get(row.onboarding_id) ?? [];
+    cars.push({ rank: row.rank, vin: row.vin ?? null, title: row.title });
+    deals.set(row.onboarding_id, cars);
+  }
+  return [...deals].map(([intake_id, cars]) => ({ intake_id, cars }));
+}
+
 // The listing's details for the buyer's page: only the named fields
 // (DETAIL_FIELDS), each a short line of text, and up to 40 features.
 const DETAIL_KEYS = new Set([...DETAIL_FIELDS.map(([key]) => key), 'features']);
