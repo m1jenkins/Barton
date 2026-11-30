@@ -51,10 +51,23 @@ test('the budget is the all-in, out-the-door amount, or a monthly payment', () =
   assert.equal(normalizeAnswer('budget', 'about 600 a month'), 'Up to $600 a month');
   assert.equal(normalizeAnswer('budget', '30-40k'), '$30,000–$40,000 out the door');
   assert.equal(normalizeAnswer('budget', '$40k, a bit more for the right car'), '$40k, a bit more for the right car');
-  assert.throws(() => normalizeAnswer('budget', 'flexible'), /Give us a number/);
-  assert.throws(() => normalizeAnswer('budget', 'under 40,000 miles'), /sounds like mileage/);
-  assert.throws(() => normalizeAnswer('budget', '40k-30k'), /lower amount first/);
   assert.match(questions.find(question => question.key === 'budget').hint, /taxes, fees and delivery/);
+});
+
+test('the budget is free text: any amount, and any answer at all, is kept', () => {
+  assert.equal(normalizeAnswer('budget', '$65,000'), 'Up to $65,000 out the door');
+  assert.equal(normalizeAnswer('budget', '75k'), 'Up to $75,000 out the door');
+  assert.equal(normalizeAnswer('budget', '$1,200,000'), 'Up to $1,200,000 out the door');
+  assert.equal(normalizeAnswer('budget', '$15,000,000'), 'Up to $15,000,000 out the door');
+  assert.equal(normalizeAnswer('budget', '$100,000+'), '$100,000+');
+  for (const text of ['flexible', 'Not sure', 'depends on the car', 'seventy thousand', 'under 40,000 miles', '40k-30k', '0', '$0 down, 650 a month', '-5000']) {
+    assert.equal(normalizeAnswer('budget', text), text.charAt(0).toUpperCase() + text.slice(1), text);
+  }
+  assert.throws(() => normalizeAnswer('budget', ''), /Add an answer/, 'budget is still required');
+  assert.throws(() => normalizeAnswer('budget', 'x'.repeat(301)), /300 characters/, 'and still within the server’s limit');
+  for (const tier of ['full_service', 'concierge', 'private_client']) {
+    assert.equal(stepsFor({}, tier).find(question => question.key === 'budget').choices, undefined, `${tier} offers no budget quick picks`);
+  }
 });
 
 test('answers are checked the way the form and server check them', () => {
@@ -97,7 +110,7 @@ test('editing reopens one question and then returns to the next unanswered one',
 
 test('a saved conversation is restored, and invalid saved answers are dropped', () => {
   const state = restoreState({ version: 1, answers: { preferred_makes: 'miata', budget: 'flexible', email: 'not-an-email' }, skipped: { model_years: true, budget: true }, editing: 'nope' });
-  assert.deepEqual(state, { version: 1, answers: { preferred_makes: 'Mazda MX-5 Miata' }, skipped: { model_years: true }, editing: null });
+  assert.deepEqual(state, { version: 1, answers: { preferred_makes: 'Mazda MX-5 Miata', budget: 'Flexible' }, skipped: { model_years: true }, editing: null });
   assert.deepEqual(restoreState({ version: 2, answers: { preferred_makes: 'Miata' } }).answers, {});
 });
 
@@ -163,10 +176,10 @@ test('Private Client asks the Pro questions with its own prompts and no 200-mile
   const steps = stepsFor({}, 'private_client');
   const byKey = key => steps.find(question => question.key === key);
   assert.ok(byKey('delivery_address'), 'delivery is asked');
-  assert.deepEqual(byKey('budget').choices, ['$125,000', '$175,000', '$250,000']);
+  assert.match(byKey('budget').placeholder, /\$140,000/);
   assert.match(byKey('preferred_makes').placeholder, /Porsche 911/);
   assert.deepEqual(byKey('search_radius').choices, ['Within 50 miles', 'Within 250 miles', 'Anywhere in the US']);
   assert.match(stepsFor({ trade_in: 'Maybe' }, 'private_client').find(question => question.key === 'trade_vehicle').hint, /trade-in support/);
   // The shared questions are untouched for the other plans.
-  assert.deepEqual(stepsFor({}, 'concierge').find(question => question.key === 'budget').choices, ['$30,000', '$45,000', '$60,000']);
+  assert.match(stepsFor({}, 'concierge').find(question => question.key === 'budget').placeholder, /\$42,000/);
 });

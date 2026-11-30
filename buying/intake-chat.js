@@ -1,4 +1,4 @@
-import { questions, stepsFor, restoreState, nextQuestion, progress, isComplete, answerQuestion, skipQuestion, formValues, questionForControl, firstName } from './intake.js?v=9a81154efa73';
+import { questions, stepsFor, restoreState, nextQuestion, progress, isComplete, answerQuestion, skipQuestion, formValues, questionForControl, firstName } from './intake.js?v=344629163a4c';
 
 // Steer Me Right and Steer Me Right Pro payment pages. The form stays the default until
 // this module runs, so a buyer whose browser can't load it still has a working intake.

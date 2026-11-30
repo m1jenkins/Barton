@@ -44,8 +44,9 @@ export const questions = [
   { key: 'condition', label: 'New or used', question: 'New, used, or certified pre-owned?', placeholder: 'New, used, or either', choices: ['New', 'Used', 'Certified pre-owned', 'Open to all'], required: true, maxLength: 40, tiers: ['concierge', 'private_client'] },
   { key: 'model_years', label: 'Model years', question: 'Which model years would work?', placeholder: 'For example, 2020 or newer', choices: ['2023 or newer', '2020 or newer', 'Any year'], when: notNew, maxLength: 40 },
   { key: 'max_mileage', label: 'Mileage', question: 'How many miles is too many?', placeholder: 'For example, under 60,000 miles', choices: ['Under 30,000 mi', 'Under 60,000 mi', 'Flexible'], when: notNew, maxLength: 40 },
-  { key: 'budget', label: 'All-in budget', question: 'What’s the most you’d pay, out the door?', placeholder: 'For example, $42,000', choices: ['$30,000', '$45,000', '$60,000'], hint: 'Include taxes, fees and delivery. A monthly payment works too.', required: true, maxLength: 300,
-    byTier: { private_client: { placeholder: 'For example, $140,000', choices: ['$125,000', '$175,000', '$250,000'] } } },
+  // Budget is typed, never picked: quick-pick amounts read as a ceiling (owner, November 29, 2026).
+  { key: 'budget', label: 'All-in budget', question: 'What’s the most you’d pay, out the door?', placeholder: 'For example, $42,000', hint: 'Include taxes, fees and delivery. A monthly payment works too.', required: true, maxLength: 300,
+    byTier: { private_client: { placeholder: 'For example, $140,000' } } },
   { key: 'payment_method', label: 'Paying', question: 'How are you planning to pay?', placeholder: 'Cash, financing, or a lease', choices: ['Cash', 'Financing', 'Lease', 'Not sure yet'], hint: 'Just your plan for now. No financial documents needed.', maxLength: 80 },
   { key: 'financing_status', label: 'Loan pre-approval', question: 'Do you already have a loan pre-approval from a bank or credit union?', placeholder: 'Yes, or not yet', choices: ['Yes, I’m pre-approved', 'Not yet'], when: answers => answers.payment_method === 'Financing', maxLength: 80 },
   { key: 'trade_in', label: 'Trade-in', question: 'Do you have a car to trade in?', placeholder: 'Yes, no, or maybe', choices: ['Yes, I have a trade-in', 'No trade-in', 'Maybe'], maxLength: 80 },
@@ -74,24 +75,20 @@ export function stepsFor(answers = {}, tier = 'full_service') {
     .map(question => question.byTier?.[tier] ? { ...question, ...question.byTier[tier] } : question);
 }
 
+// The budget takes any answer. A plain amount, monthly payment or range is tidied;
+// anything else ("flexible", "$40k, a bit more for the right car") stays in the buyer's words.
 function normalizeBudget(text) {
-  if (/\b(?:miles?|mi)\b/i.test(text)) throw new Error('That sounds like mileage. What’s the most you’d pay, out the door?');
-  const amounts = [...text.matchAll(/(\d[\d,]*(?:\.\d+)?)\s*(k)?/gi)].map(match => toNumber(match[1], match[2]));
-  if (!amounts.length) throw new Error('Give us a number, like $42,000 out the door or $650 a month.');
-  if (amounts.some(value => value <= 0 || value > 10000000) || /^[a-z\s]*-\s*\$?\s*\d/i.test(text)) throw new Error('Give us a positive amount, like $42,000.');
   let match = text.match(new RegExp(`^${bound}${amount}\\s*${allIn}$`, 'i'));
-  if (match) return `Up to $${numberText(toNumber(match[1], match[2]))} out the door`;
+  if (match && toNumber(match[1], match[2]) > 0) return `Up to $${numberText(toNumber(match[1], match[2]))} out the door`;
   match = text.match(new RegExp(`^${bound}${amount}\\s*${monthly}$`, 'i'));
-  if (match) return `Up to $${numberText(toNumber(match[1], match[2]))} a month`;
+  if (match && toNumber(match[1], match[2]) > 0) return `Up to $${numberText(toNumber(match[1], match[2]))} a month`;
   match = text.match(new RegExp(`^${amount}\\s*(?:-|–|—|to)\\s*${amount}\\s*${allIn}$`, 'i'));
   if (match) {
     // "30-40k" means $30,000 to $40,000.
     const high = toNumber(match[3], match[4]);
     const low = toNumber(match[1], match[2] || (match[4] && Number(match[1].replaceAll(',', '')) < 1000 ? 'k' : ''));
-    if (low >= high) throw new Error('Put the lower amount first, like $35,000 to $40,000.');
-    return `$${numberText(low)}–$${numberText(high)} out the door`;
+    if (low > 0 && low < high) return `$${numberText(low)}–$${numberText(high)} out the door`;
   }
-  // Anything richer ("$40k, a bit more for the right car") is kept in the buyer's words.
   return capitalize(text);
 }
 
