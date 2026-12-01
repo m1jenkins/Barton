@@ -19,7 +19,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PASSWORD = 'ops-preview-password-not-a-secret';
 const MIGRATIONS = ['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql', '003_checkout_offer_snapshot.sql',
   '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql', '007_deal_events.sql', '008_deal_events_per_car.sql',
-  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql', '017_claude_requests.sql'];
+  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql', '017_claude_requests.sql', '018_car_dropped.sql'];
 // A made-up Tell Claude task. fetchImpl answers it; nothing reaches Anthropic.
 const TASK_URL = 'https://api.anthropic.com/v1/claude_code/routines/trig_PREVIEW000/fire';
 // The made-up photo host, mapped to the site's own car photos.
@@ -104,6 +104,8 @@ async function seed(pg) {
   await log('first_email_sent', 'Trial Auto Group', 188, { source: 'gmail-501' });
   await log('dropped', 'Trial Auto Group', 140, { source: 'gmail-502', note: 'Car sold before they answered.' });
   await log('quote', 'Loaner Lot Toyota', 20, { otd: 3590000, source: 'text:G-900', note: 'Texted a price on a white 2024 XLE they have arriving Friday. Not on the shortlist.' });
+  // A car the buyer doesn't want (the ✕ on its card): logged with no dealer, keyed by VIN.
+  await log('car_dropped', null, 8, { actor: 'mason', vin: '5J6RS4H70PL000002', note: 'Buyer passed on the CR-V: wants the RAV4.' });
   await log('needs_mason', 'Example Motors of Springfield', 4, { note: 'Example Motors is at $36,400, $200 under target. Take it, or counter once more at $36,000?', options: ['Take $36,400', 'Counter at $36,000'] });
   await pg.query(`INSERT INTO dealer_email_drafts (id, deal_id, dealer_name, listing_ranks, to_email, subject, body, status, created_at)
     VALUES ($1, $2, 'Demo Toyota of Ogdenville', '{4}', 'sales@dealer.example', 'Out-the-door price on the RAV4 Limited', 'Hello', 'pending', $3)`,

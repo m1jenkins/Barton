@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { ConfigError } from './config.js';
 import { wantsNow } from './deal-board.js';
+import { droppedCars } from './deal-view.js';
 import { SEARCH_FIELDS, display, oneLine } from './intake-email.js';
 import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoUrl } from './listing-media.js';
 
@@ -31,6 +32,11 @@ export async function loadSearch(sql, onboardingId) {
   // laid over its answers, so a new search works from what they want now.
   const changes = intake.deal_id ? await sql`SELECT kind, actor, itemized, occurred_at FROM deal_events
     WHERE onboarding_id = ${intake.id} AND kind = 'wants_changed' ORDER BY occurred_at, id` : [];
+  // Cars the buyer doesn't want (db/018), by VIN with the car's title, so a redo leaves them out.
+  const marks = intake.deal_id ? await sql`SELECT kind, vin, note, actor, occurred_at, id FROM deal_events
+    WHERE onboarding_id = ${intake.id} AND kind IN ('car_dropped', 'car_restored')` : [];
+  const gone = droppedCars(marks);
+  const titles = gone.size ? await sql`SELECT vin, title FROM deal_listings WHERE deal_id = ${intake.deal_id}` : [];
   const current = wantsNow({ city: intake.city, fields: intake.fields }, changes);
   const fields = current.fields;
   const search = Object.fromEntries(SEARCH_FIELDS
@@ -52,6 +58,9 @@ export async function loadSearch(sql, onboardingId) {
     shortlist: intake.shortlisted_at ? {
       submitted: new Date(intake.shortlisted_at).toISOString(),
       cars: intake.cars,
+      ...(gone.size ? { not_wanted: [...gone].map(([vin, drop]) => ({
+        vin, car: titles.find(row => String(row.vin ?? '').trim().toUpperCase() === vin)?.title ?? null, why: drop.note
+      })) } : {}),
       dealer_emails: emails.map(row => ({ dealer: row.dealer_name, to: row.to_email, status: row.status }))
     } : null
   };
@@ -86,7 +95,11 @@ export async function loadDeal(sql, deal) {
     // 42P01: db/013 isn't applied yet, so there are no Buyer Updates to show.
     if (error?.code !== '42P01') throw error;
   }
-  return { intake_id: deal.onboarding_id, summary: deal.search_summary, shortlisted_at: deal.shortlisted_at, listings, events, updates };
+  // A car the buyer doesn't want (Mason's ✕ on the ops page, db/018) says so on
+  // its listing: when, why if Mason said, and who. Don't quote or chase it.
+  const gone = droppedCars(events);
+  const cars = listings.map(item => ({ ...item, not_wanted: gone.get(String(item.vin ?? '').trim().toUpperCase()) ?? null }));
+  return { intake_id: deal.onboarding_id, summary: deal.search_summary, shortlisted_at: deal.shortlisted_at, listings: cars, events, updates };
 }
 
 export class ShortlistError extends Error {
@@ -420,18 +433,38 @@ export async function handOffDeal(sql, onboardingId) {
   if (!search.shortlist) return { error: 'no_shortlist' };
   return sql.begin(async tx => {
     const [deal] = await tx`SELECT id FROM deals WHERE onboarding_id = ${onboardingId} FOR UPDATE`;
-    await tx`
-      UPDATE dealer_email_drafts SET status = 'handed_off', decided_at = now()
-      WHERE deal_id = ${deal.id} AND status IN ('pending', 'failed')
-    `;
+    // A first email about cars the buyer doesn't want (Mason's ✕, db/018) is
+    // never handed off: every car in it dropped, it is discarded; some, it goes
+    // with the cars to leave out of it.
+    const marks = await tx`SELECT id, kind, vin, note, actor, occurred_at FROM deal_events
+      WHERE onboarding_id = ${onboardingId} AND kind IN ('car_dropped', 'car_restored')`;
+    const gone = droppedCars(marks);
+    const listings = await tx`SELECT rank, title, vin FROM deal_listings WHERE deal_id = ${deal.id}`;
+    const dropped = new Map(listings.filter(item => gone.has(String(item.vin ?? '').trim().toUpperCase())).map(item => [Number(item.rank), item.title]));
+    const open = await tx`SELECT id, dealer_name, listing_ranks FROM dealer_email_drafts
+      WHERE deal_id = ${deal.id} AND status IN ('pending', 'failed') ORDER BY created_at, id`;
+    const skipped = [];
+    for (const draft of open) {
+      const ranks = (draft.listing_ranks ?? []).map(Number);
+      if (ranks.length && ranks.every(rank => dropped.has(rank))) {
+        await tx`UPDATE dealer_email_drafts SET status = 'discarded', decided_at = now() WHERE id = ${draft.id}`;
+        skipped.push(draft.dealer_name);
+      } else {
+        await tx`UPDATE dealer_email_drafts SET status = 'handed_off', decided_at = now() WHERE id = ${draft.id}`;
+      }
+    }
     const drafts = await tx`
-      SELECT dealer_name, to_email FROM dealer_email_drafts
+      SELECT dealer_name, to_email, listing_ranks FROM dealer_email_drafts
       WHERE deal_id = ${deal.id} AND status = 'handed_off' ORDER BY created_at, id
     `;
-    if (drafts.length === 0) return { error: 'no_dealer_emails' };
+    if (drafts.length === 0) return { error: 'no_dealer_emails', ...(skipped.length ? { not_sent_every_car_dropped: skipped } : {}) };
     return {
       deal: search.intake_id.slice(0, 8),
-      dealer_emails: drafts.map(draft => ({ dealer: draft.dealer_name, to: draft.to_email }))
+      dealer_emails: drafts.map(draft => {
+        const leaveOut = (draft.listing_ranks ?? []).map(Number).filter(rank => dropped.has(rank)).map(rank => dropped.get(rank));
+        return { dealer: draft.dealer_name, to: draft.to_email, ...(leaveOut.length ? { leave_out: leaveOut } : {}) };
+      }),
+      ...(skipped.length ? { not_sent_every_car_dropped: skipped } : {})
     };
   });
 }

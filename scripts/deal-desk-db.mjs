@@ -15,7 +15,9 @@ import { findDeal, loadDeal } from '../api/_lib/car-search.js';
 //   node scripts/deal-desk-db.mjs deals                 every deal with its last logged event
 //   node scripts/deal-desk-db.mjs deal <intake ID or its first 8 characters>
 //                                                       one deal's shortlist and its full event log
-//                                                       (and its Buyer Updates, so an agent sees what the buyer was told)
+//                                                       (and its Buyer Updates, so an agent sees what the buyer was told).
+//                                                       A car with not_wanted set is one the buyer doesn't want (Mason's ✕
+//                                                       on the ops page, db/018): don't quote, counter or chase it
 //   node scripts/deal-desk-db.mjs log <events.json | ->  add events to deal_events; a rerun adds nothing twice.
 //                                                       A quote or agreed needs the car's VIN: the Deal Tracker prices each car by VIN
 //   node scripts/deal-desk-db.mjs update <intake ID> <actor> [--post] [--ready-for-pick] <text file | ->

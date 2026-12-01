@@ -3,7 +3,7 @@ import { ConfigError } from './config.js';
 import { CONTENT_TYPES, DOC_LABELS, MAX_BYTES, listReceipts } from './buyer-documents.js';
 import { buyerFromRow } from './customer-emails/index.js';
 import { openPickRound } from './buyer-picks.js';
-import { agreedOffer, bestPrices, dealerNames, pickStatus } from './deal-view.js';
+import { agreedOffer, bestPrices, dealerNames, droppedCars, pickStatus } from './deal-view.js';
 import { summarizeDeal } from './ops-dashboard.js';
 import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoList } from './listing-media.js';
 
@@ -239,7 +239,10 @@ export async function loadBuyerView(sql, onboardingId, now = Date.now()) {
     };
   }
   const canPick = view.pick.open && !view.pick.standing;
-  const cars = listings.map(item => {
+  // A car the buyer doesn't want (Mason's ✕ on the ops page, db/018) is left out,
+  // and with it its photos; it comes back if Mason puts it back.
+  const gone = droppedCars(events);
+  const cars = listings.filter(item => !gone.has(vinKey(item.vin))).map(item => {
     const rank = Number(item.rank);
     const vin = vinKey(item.vin);
     const isAgreed = Boolean(offer?.vin && vin === offer.vin);

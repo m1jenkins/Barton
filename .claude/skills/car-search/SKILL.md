@@ -14,7 +14,7 @@ Intake: $ARGUMENTS
 
 Run `node scripts/car-search.mjs get <intake ID>`. The intake ID is the "Intake ID" line in the Paid intake email. If Mason pasted the email instead of the ID, take the ID from it; if there is no ID at all, ask for it. If the script says `CAR_SEARCH_TOKEN` is not set, stop and point Mason to "Car search" in `docs/implementation-operations.md`.
 
-The result has the buyer's name, where they live, the plan and every search answer. If `shortlist` is not null, a search was already submitted: say what is there and ask whether to redo it before going on.
+The result has the buyer's name, where they live, the plan and every search answer. If `shortlist` is not null, a search was already submitted: say what is there and ask whether to redo it before going on. `shortlist.not_wanted` lists the cars the buyer doesn't want (Mason dropped them on the ops page): leave those VINs out of a redo, and treat `why` as a hint about what else to avoid.
 
 ## 2. Plan the search
 
@@ -117,6 +117,7 @@ Then run `node scripts/car-search.mjs submit <intake ID> .car-searches/<intake I
 When Mason says "send them", run `node scripts/car-search.mjs handoff <intake ID>`. The server marks the first emails handed off, which locks the shortlist: the cars those emails ask about stay the ones on the buyer's page, and a later `submit` is refused. It sends nothing.
 - On success it lists the dealers whose first emails are locked in.
 - If it returns an error, show it to Mason. Running `handoff` again is safe: the server gives the same answer.
+- A first email about cars Mason dropped (the buyer doesn't want them) isn't handed off: `not_sent_every_car_dropped` names those dealers, and a dealer with `leave_out` gets its email without those cars. Tell Mason both.
 
 ## 9. Draft the shortlist update
 

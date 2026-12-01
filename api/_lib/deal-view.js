@@ -38,18 +38,35 @@ function replay(events) {
 
 const shortlistVins = listings => new Set(listings.map(item => vinKey(item.vin)).filter(Boolean));
 
+// The cars the buyer doesn't want, keyed by upper-cased VIN: each VIN whose
+// latest car_dropped or car_restored is a drop (db/018). Unlike a dealer drop,
+// it sticks: nothing but car_restored brings the car back.
+//   { at, note, actor } of the drop.
+export function droppedCars(events) {
+  const dropped = new Map();
+  for (const event of chronological(events)) {
+    const vin = vinKey(event.vin);
+    if (!vin) continue;
+    if (event.kind === 'car_dropped') dropped.set(vin, { at: event.occurred_at, note: event.note ?? null, actor: event.actor ?? null });
+    if (event.kind === 'car_restored') dropped.delete(vin);
+  }
+  return dropped;
+}
+
 // Each shortlisted car's Best price so far, keyed by upper-cased VIN: the lowest
 // of each standing dealer's latest written price on that car. A raised price
 // replaces the dealer's lower one; counters are ours and never count. A dealer
 // who comes back after being dropped has to quote again before a price shows.
+// A car the buyer doesn't want (droppedCars) has no price.
 export function bestPrices(listings, events) {
   const vins = shortlistVins(listings);
+  const gone = droppedCars(events);
   const { ordered, isDropped, withdrawn } = replay(events);
   const latest = new Map();
   for (const entry of ordered) {
     const { event, key } = entry;
     const vin = vinKey(event.vin);
-    if (!PRICED.has(event.kind) || event.otd_cents == null || !vins.has(vin)) continue;
+    if (!PRICED.has(event.kind) || event.otd_cents == null || !vins.has(vin) || gone.has(vin)) continue;
     latest.set(`${key} ${vin}`, { ...entry, vin });
   }
   const best = new Map();
@@ -64,11 +81,14 @@ export function bestPrices(listings, events) {
   }]));
 }
 
-// The price agreed on this deal: the latest 'agreed' from a dealer still in it.
+// The price agreed on this deal: the latest 'agreed' from a dealer still in it,
+// on a car the buyer still wants.
 export function agreedOffer(listings, events) {
   const vins = shortlistVins(listings);
+  const gone = droppedCars(events);
   const { ordered, isDropped, withdrawn } = replay(events);
-  const agreed = ordered.filter(entry => entry.event.kind === 'agreed' && !isDropped(entry.key) && !withdrawn(entry)).at(-1);
+  const agreed = ordered.filter(entry => entry.event.kind === 'agreed' && !isDropped(entry.key) && !withdrawn(entry)
+    && !gone.has(vinKey(entry.event.vin))).at(-1);
   if (!agreed) return null;
   const vin = vinKey(agreed.event.vin);
   return { vin: vins.has(vin) ? vin : null, dealer_name: agreed.event.dealer_name.trim(), otd_cents: agreed.event.otd_cents ?? null, occurred_at: agreed.event.occurred_at };

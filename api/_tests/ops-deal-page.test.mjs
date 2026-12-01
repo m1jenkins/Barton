@@ -4,6 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { PGlite } from '@electric-sql/pglite';
 import { opsHandler } from '../ops.js';
+import { handOffDeal, loadDeal, loadSearch } from '../_lib/car-search.js';
+import { makePick } from '../_lib/buyer-picks.js';
+import { loadBuyerView } from '../_lib/deal-tracker.js';
 
 // A deal's page on the ops dashboard (docs/implementation-operations.md, "Ops
 // dashboard"): what the buyer wants first, then a card per car with its photo,
@@ -20,7 +23,7 @@ const VIN_A = '1HGCM82633A004352', VIN_B = '2T3P1RFV8RW000001';
 
 const BEFORE_TEXTS = ['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql',
   '003_checkout_offer_snapshot.sql', '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql',
-  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql'];
+  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '018_car_dropped.sql'];
 const sqlFile = name => readFile(new URL(`../../db/${name}`, import.meta.url), 'utf8');
 const beforeTexts = await Promise.all(BEFORE_TEXTS.map(sqlFile));
 const textTables = await Promise.all(['014_buyer_texts.sql', '016_dealer_texts.sql'].map(sqlFile));
@@ -114,7 +117,7 @@ test('the deal page leads with what the buyer wants, colors as swatches, then a 
   const html = String(page.body);
 
   // What they want, needs you, cars, then the rest folded away, in that order.
-  const order = ['<h2>What they want', '<h2>Needs you (1)', '<h2 id="texts">Texts with Sample', '<h2>Cars (3)', '<summary>Update deal', '<summary>Deal Tracker', '<summary>Log ('].map(mark => html.indexOf(mark));
+  const order = ['<h2>What they want', '<h2>Needs you (1)', '<h2 id="texts">Texts with Sample', '<h2 id="cars">Cars (3)', '<summary>Update deal', '<summary>Deal Tracker', '<summary>Log ('].map(mark => html.indexOf(mark));
   assert.ok(order.every(index => index > 0), `every section is there: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(between(html, '<h2>Needs you', '<h2>Cars').includes('OPEN-QUESTION'));
@@ -143,7 +146,7 @@ test('each car card shows its photo, where it stands, the channel and the dealer
   const { pg, sql } = await database(t);
   const id = await deal(pg);
   const html = String((await get(sql, `/api/ops?deal=${id}`)).body);
-  const cards = between(html, '<h2>Cars (3)', '<h2>Dealer Texts not tied').split('<details class="car').slice(1);
+  const cards = between(html, '<h2 id="cars">Cars (3)', '<h2>Dealer Texts not tied').split('<details class="car').slice(1);
   const card = title => cards.find(item => item.includes(title));
 
   // Quoted by email, then the dealer texted: the text is where it stands.
@@ -184,7 +187,7 @@ test('with the Deal Tracker off the page reads no text tables and still shows wa
   const page = await get(sql, `/api/ops?deal=${id}`, { environment: {} });
   assert.equal(page.statusCode, 200);
   const html = String(page.body);
-  assert.ok(html.includes('<h2>What they want') && html.includes('<h2>Cars (3)') && html.includes('Price in'));
+  assert.ok(html.includes('<h2>What they want') && html.includes('<h2 id="cars">Cars (3)') && html.includes('Price in'));
   assert.ok(!html.includes('Buyer Texts synced') && !html.includes('<summary>Deal Tracker') && !html.includes('id="texts"'));
 });
 
@@ -211,7 +214,7 @@ test('Mason\'s texts with the buyer show under Needs you, newest first, the rest
   await pg.query('UPDATE buyer_text_threads SET last_synced_at = $2 WHERE onboarding_id = $1', [id, at(0.1)]);
 
   const html = String((await get(sql, `/api/ops?deal=${id}`)).body);
-  const order = ['<h2>Needs you', '<h2 id="texts">Texts with Sample (9)</h2>', '<h2>Cars (3)'].map(mark => html.indexOf(mark));
+  const order = ['<h2>Needs you', '<h2 id="texts">Texts with Sample (9)</h2>', '<h2 id="cars">Cars (3)'].map(mark => html.indexOf(mark));
   assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], `in order: ${order}`);
   assert.ok(between(html, '<h2>What they want', '<h2>Needs you').includes('<a href="#texts">Read their texts</a>'));
 
@@ -273,4 +276,115 @@ test('a car photo is passed through only for Mason, only from the stored https U
   assert.equal((await get(sql, `/api/ops?deal=${id}&photo=1.0`, { fetchImpl: html })).statusCode, 404);
   const redirect = async () => new Response(null, { status: 302, headers: { location: 'https://elsewhere.example/' } });
   assert.equal((await get(sql, `/api/ops?deal=${id}&photo=1.0`, { fetchImpl: redirect })).statusCode, 404);
+});
+
+async function post(sql, fields) {
+  const req = Object.assign(Readable.from([Buffer.from(new URLSearchParams(fields).toString())]), { method: 'POST', url: '/api/ops', headers: {
+    host: 'www.steermeright.com', 'x-forwarded-proto': 'https', origin: 'https://www.steermeright.com', 'sec-fetch-site': 'same-origin',
+    'content-type': 'application/x-www-form-urlencoded', authorization: `Basic ${Buffer.from(`mason:${PASSWORD}`).toString('base64')}`
+  } });
+  const res = { statusCode: 200, headers: {}, body: '',
+    setHeader(name, value) { this.headers[name.toLowerCase()] = value; }, getHeader(name) { return this.headers[name.toLowerCase()]; },
+    end(body = '') { this.body = String(body); } };
+  await opsHandler({ environment: { OPS_PASSWORD: PASSWORD, ...TRACKER }, getDatabase: () => sql })(req, res);
+  return res;
+}
+
+const carMarks = async (pg, id) => (await pg.query(`SELECT kind, actor, dealer_name, vin, note FROM deal_events
+  WHERE onboarding_id = $1 AND kind IN ('car_dropped', 'car_restored') ORDER BY id`, [id])).rows;
+
+test('the ✕ on a car drops it from the deal: logged for the agents, last on the page, off the buyer\'s page, and it can be put back', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  let html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  // A small ✕ per car with a VIN, opening an "are you sure" popover with the drop form.
+  assert.ok(html.includes('<button type="button" class="car-x" popovertarget="drop-1" aria-label="Drop #1 2024 Toyota RAV4 XLE"'));
+  const popover = between(html, '<div id="drop-1" popover', '</div></div>');
+  assert.ok(popover.includes('Drop this car?') && popover.includes('name="edit" value="drop_car"') && popover.includes(`name="vin" value="${VIN_A}"`));
+  assert.ok(popover.includes('popovertargetaction="hide"'), 'Cancel closes it');
+  assert.ok(!html.includes('popovertarget="drop-3"'), 'a car with no VIN has no ✕');
+  assert.ok(!/<script/i.test(html), 'no script: the popover is plain HTML');
+  assert.ok(html.includes('<b>Quotes in</b>'));
+
+  // The RAV4 is the quoted car: dropping it takes its price out of the deal.
+  const dropped = await post(sql, { edit: 'drop_car', deal: id, vin: VIN_A.toLowerCase(), note: 'Buyer is done with the RAV4' });
+  assert.equal(dropped.statusCode, 303);
+  assert.equal(dropped.headers.location, `/api/ops?deal=${id}#cars`);
+  assert.deepEqual(await carMarks(pg, id), [{ kind: 'car_dropped', actor: 'mason', dealer_name: null, vin: VIN_A, note: 'Buyer is done with the RAV4' }]);
+  await post(sql, { edit: 'drop_car', deal: id, vin: VIN_A });
+  assert.equal((await carMarks(pg, id)).length, 1, 'a repeated tap adds nothing');
+
+  html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  assert.ok(html.includes('<h2 id="cars">Cars (2) <span class="muted">· 1 contacted · 1 not wanted</span>'));
+  const cards = between(html, '<h2 id="cars">', '<h2>Dealer Texts not tied').split('<div class="car-wrap">').slice(1);
+  assert.ok(cards.at(-1).includes('2024 Toyota RAV4 XLE'), 'a dropped car sorts last');
+  const rav4 = cards.at(-1);
+  assert.ok(rav4.includes('class="car s-not_wanted"') && rav4.includes('Buyer doesn’t want it') && rav4.includes('Buyer is done with the RAV4'));
+  assert.ok(rav4.includes('name="edit" value="restore_car"') && rav4.includes('Put back') && !rav4.includes('class="car-x"'));
+  assert.ok(!between(rav4, '<span class="car-state">', '</span></span>').includes('$37,100'), 'no best price on a dropped car');
+  assert.ok(html.includes('Car dropped</span> <span class="muted">#1 2024 Toyota RAV4 XLE</span>'), 'the log names the car');
+  assert.ok(!html.includes('<b>Quotes in</b>'), 'its quote no longer puts the deal in Quotes in');
+
+  // The agents see it on the listing; a new search knows to leave it out.
+  const agent = await loadDeal(sql, { id: (await pg.query('SELECT id FROM deals WHERE onboarding_id = $1', [id])).rows[0].id, onboarding_id: id });
+  assert.equal(agent.listings.find(item => item.vin === VIN_A).not_wanted.note, 'Buyer is done with the RAV4');
+  assert.equal(agent.listings.find(item => item.vin === VIN_B).not_wanted, null);
+  assert.deepEqual((await loadSearch(sql, id)).shortlist.not_wanted, [{ vin: VIN_A, car: '2024 Toyota RAV4 XLE', why: 'Buyer is done with the RAV4' }]);
+
+  // The buyer's page leaves it out, photos and all.
+  const buyer = await loadBuyerView(sql, id);
+  assert.deepEqual(buyer.cars.map(car => car.rank), [2, 3]);
+
+  const back = await post(sql, { edit: 'restore_car', deal: id, vin: VIN_A });
+  assert.equal(back.statusCode, 303);
+  assert.deepEqual((await carMarks(pg, id)).map(mark => mark.kind), ['car_dropped', 'car_restored']);
+  html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  assert.ok(html.includes('<h2 id="cars">Cars (3)') && html.includes('popovertarget="drop-1"'));
+  assert.deepEqual((await loadBuyerView(sql, id)).cars.map(car => car.rank), [1, 2, 3]);
+  assert.equal((await loadSearch(sql, id)).shortlist.not_wanted, undefined);
+});
+
+test('only a car on this deal can be dropped, and not one the buyer has picked', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  for (const vin of ['', 'NOTAVIN', '5YJ3E1EA7KF000000']) {
+    const res = await post(sql, { edit: 'drop_car', deal: id, vin });
+    assert.equal(res.statusCode, 400, vin);
+  }
+  const update = (await pg.query(`INSERT INTO buyer_updates (onboarding_id, actor, status, body, ready_for_pick, posted_at)
+    VALUES ($1, 'mason', 'posted', 'Pick one', true, now()) RETURNING id`, [id])).rows[0].id;
+  await pg.query(`INSERT INTO buyer_picks (onboarding_id, opened_by_update_id, kind, vin, dealer_name, otd_cents)
+    VALUES ($1, $2, 'pick', $3, 'Zzyzx Motors', 3710000)`, [id, update, VIN_A]);
+  const refused = await post(sql, { edit: 'drop_car', deal: id, vin: VIN_A });
+  assert.equal(refused.statusCode, 400);
+  assert.match(refused.body, /picked this car/);
+  assert.deepEqual(await carMarks(pg, id), []);
+  assert.equal((await post(sql, { edit: 'drop_car', deal: id, vin: VIN_B })).statusCode, 303, 'the other car still drops');
+});
+
+test('a dropped car leaves the first emails at handoff, and the buyer can\'t pick it', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  const dealId = (await pg.query('SELECT id FROM deals WHERE onboarding_id = $1', [id])).rows[0].id;
+  const draft = (dealer, ranks) => pg.query(`INSERT INTO dealer_email_drafts (id, deal_id, dealer_name, listing_ranks, to_email, subject, body)
+    VALUES ($1, $2, $3, $4, 'sales@dealer.example', 'Price', 'Hello')`, [crypto.randomUUID(), dealId, dealer, ranks]);
+  await draft('Zzyzx Motors', [1]);
+  await draft('Two Car Motors', [1, 2]);
+  await draft('Sample Honda', [2]);
+  // A second written price, so the deal stays in Quotes in once the RAV4 goes.
+  await pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents) VALUES ($1, 'quote', 'duet-deals', 'Sample Honda', $2, 3500000)`, [id, VIN_B]);
+  await pg.query(`INSERT INTO buyer_updates (onboarding_id, actor, status, body, ready_for_pick, posted_at) VALUES ($1, 'mason', 'posted', 'Pick one', true, now())`, [id]);
+  assert.equal((await post(sql, { edit: 'drop_car', deal: id, vin: VIN_A })).statusCode, 303);
+
+  assert.deepEqual(await makePick(sql, { onboardingId: id, rank: 1, expectedCents: 3710000 }), { error: 'no_price' }, 'a forged pick of the dropped car is refused');
+
+  const handoff = await handOffDeal(sql, id);
+  assert.deepEqual(handoff.not_sent_every_car_dropped, ['Zzyzx Motors']);
+  assert.deepEqual(handoff.dealer_emails, [
+    { dealer: 'Two Car Motors', to: 'sales@dealer.example', leave_out: ['2024 Toyota RAV4 XLE'] },
+    { dealer: 'Sample Honda', to: 'sales@dealer.example' }
+  ]);
+  const statuses = (await pg.query('SELECT dealer_name, status FROM dealer_email_drafts WHERE deal_id = $1 ORDER BY dealer_name', [dealId])).rows;
+  assert.deepEqual(statuses.map(row => `${row.dealer_name}: ${row.status}`), ['Sample Honda: handed_off', 'Two Car Motors: handed_off', 'Zzyzx Motors: discarded']);
+  assert.deepEqual((await handOffDeal(sql, id)).dealer_emails.map(row => row.dealer), ['Two Car Motors', 'Sample Honda'], 'running it again gives the same emails');
 });

@@ -4,7 +4,7 @@
 // emails and Dealer Texts. Pure functions: no database, no HTML.
 
 import { answerText, display, oneLine } from './intake-email.js';
-import { agreedOffer, bestPrices, dealerKey, droppedAfter } from './deal-view.js';
+import { agreedOffer, bestPrices, dealerKey, droppedAfter, droppedCars } from './deal-view.js';
 
 const time = value => new Date(value).getTime();
 const vinKey = vin => String(vin ?? '').trim().toUpperCase();
@@ -457,7 +457,8 @@ export function carOptions(car, wants) {
 
 export const CAR_STATES = Object.freeze({
   agreed: 'Price agreed', quoted: 'Price in', replied: 'Replied, no price yet', waiting: 'Waiting on the dealer',
-  to_approve: 'First email waiting for you', not_contacted: 'Not contacted', dropped: 'Dropped'
+  to_approve: 'First email waiting for you', not_contacted: 'Not contacted', dropped: 'Dropped',
+  not_wanted: 'Buyer doesn’t want it'
 });
 const EMAIL_KINDS = new Set(['first_email_sent', 'email_received']);
 const PRICED = new Set(['quote', 'agreed']);
@@ -545,9 +546,13 @@ export function carBoard(listings, events, { drafts = [], texts = {} } = {}) {
     };
   }
 
+  // A car the buyer doesn't want (db/018) says so whatever its dealer is doing.
+  const gone = droppedCars(events);
   const cars = listings.map(item => {
     const key = dealerKey(item.dealer_name);
-    return { ...item, ...standing(key, vinKey(item.vin) || null, { onlyCar: (carsAt.get(key) ?? []).length === 1 }) };
+    const entry = { ...item, ...standing(key, vinKey(item.vin) || null, { onlyCar: (carsAt.get(key) ?? []).length === 1 }) };
+    const dropped = gone.get(vinKey(item.vin)) ?? null;
+    return dropped ? { ...entry, state: 'not_wanted', best_cents: null, dropped } : { ...entry, dropped: null };
   });
   const listed = new Set(listings.map(item => dealerKey(item.dealer_name)));
   const others = [...new Set([...byDealer.keys(), ...textsByDealer.keys()])].filter(key => !listed.has(key)).map(key => ({

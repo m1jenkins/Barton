@@ -5,7 +5,7 @@ import { clearPick } from './buyer-picks.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
 import { STUCK_MINUTES, loadRequests, requestState } from './claude-requests.js';
 import { CAR_STATES, buyerWants, carBoard, carColor, carFlags, carOptions } from './deal-board.js';
-import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, pickStatus } from './deal-view.js';
+import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, droppedCars, pickStatus } from './deal-view.js';
 import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
 
 // Mason's private deal dashboard at /api/ops (docs/implementation-operations.md,
@@ -21,7 +21,8 @@ const DEALER_KINDS = new Set(['quote', 'email_received', 'agreed']);
 const KIND_LABELS = Object.freeze({
   first_email_sent: 'First email sent', quote: 'Quote', counter: 'Counter', agreed: 'Agreed', dropped: 'Dropped',
   note: 'Note', closed: 'Closed', reopened: 'Reopened', email_received: 'Dealer email', form_submitted: 'Form submitted',
-  needs_mason: 'Needs you', resolved: 'Resolved', wants_changed: 'Wants changed'
+  needs_mason: 'Needs you', resolved: 'Resolved', wants_changed: 'Wants changed',
+  car_dropped: 'Car dropped', car_restored: 'Car put back'
 });
 const STAGES = Object.freeze({
   confirming: 'Confirming search', shortlisted: 'Shortlisted', emailing: 'Emailing dealers', quoted: 'Quotes in', agreed: 'Price agreed', closed: 'Closed'
@@ -217,7 +218,7 @@ const CLOSE_ANSWERS = Object.freeze({
   'close: refunded': 'Refunded', 'close: other': 'Other'
 });
 export const closeOutcome = answer => CLOSE_ANSWERS[String(answer ?? '').trim().replace(/\s+/g, ' ').toLowerCase()] ?? null;
-export const DEAL_EDITS = Object.freeze(['close', 'reopen', 'agreed', 'drop', 'note']);
+export const DEAL_EDITS = Object.freeze(['close', 'reopen', 'agreed', 'drop', 'note', 'drop_car', 'restore_car']);
 
 // "$32,300", "32300" or "32,300.50" to cents; null if it isn't a sensible car price.
 export function dollarsToCents(text) {
@@ -265,10 +266,40 @@ export async function editDeal(sql, onboardingId, form) {
     row.dealer = dealer;
   } else if (edit === 'note' && !note) {
     return { error: 'The note is empty' };
+  } else if (edit === 'drop_car' || edit === 'restore_car') {
+    // One car the buyer doesn't want (the ✕ on its card), or put back. Keyed by
+    // the car's VIN, with no dealer, so the dealer's other cars stay in play.
+    const vin = String(form.vin ?? '').trim().toUpperCase();
+    const [listing] = vin ? await sql`SELECT vin FROM deal_listings WHERE deal_id = ${deal.id} AND upper(vin) = ${vin}` : [];
+    if (!listing) return { error: 'That car is not on this deal' };
+    const marks = await sql`SELECT id, kind, vin, note, actor, occurred_at FROM deal_events
+      WHERE onboarding_id = ${onboardingId} AND kind IN ('car_dropped', 'car_restored')`;
+    const dropping = edit === 'drop_car';
+    // A repeated tap changes nothing.
+    if (droppedCars(marks).has(vin) === dropping) return { ok: true };
+    if (dropping && await pickedCar(sql, onboardingId, vin)) {
+      return { error: 'The buyer picked this car on their Deal Tracker. Clear their pick in the Deal Tracker panel first, then drop it' };
+    }
+    row.kind = dropping ? 'car_dropped' : 'car_restored';
+    row.vin = listing.vin;
+    row.note = dropping ? note : null;
   }
   await sql`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents, note)
     VALUES (${onboardingId}, ${row.kind}, 'mason', ${row.dealer}, ${row.vin}, ${row.otd}, ${row.note})`;
   return { ok: true };
+}
+
+// Whether a Buyer Pick on this car is standing (not cleared). No buyer_picks
+// table (db/013 not applied) means no picks.
+async function pickedCar(sql, onboardingId, vin) {
+  try {
+    const [pick] = await sql`SELECT id FROM buyer_picks WHERE onboarding_id = ${onboardingId} AND kind = 'pick'
+      AND upper(vin) = ${vin} AND cleared_at IS NULL LIMIT 1`;
+    return Boolean(pick);
+  } catch (error) {
+    if (error?.code === '42P01') return false;
+    throw error;
+  }
 }
 
 export const TRACKER_ACTIONS = Object.freeze(['post', 'approve', 'discard', 'retract', 'revoke', 'restore', 'reissue', 'clear_pick']);
@@ -331,6 +362,9 @@ export function summarizeDeal(deal, events, listings, now = Date.now()) {
   let lastActivity = time(deal.shortlisted_at || deal.created_at);
   let lastDealer = null;
   let emailed = false;
+  // A price on a car the buyer doesn't want doesn't count (db/018).
+  const gone = droppedCars(events);
+  const wanted = listings.filter(item => !gone.has(String(item.vin ?? '').trim().toUpperCase()));
   for (const event of events) {
     lastActivity = Math.max(lastActivity, time(event.occurred_at));
     if (event.kind === 'closed') [closed, outcome] = [true, event.note ?? null];
@@ -340,11 +374,12 @@ export function summarizeDeal(deal, events, listings, now = Date.now()) {
     if (!event.dealer_name) continue;
     const key = dealerKey(event.dealer_name);
     const dealer = dealers.get(key) ?? { name: event.dealer_name, quote: null, vin: null, agreed: false, dropped: false };
-    if (['quote', 'agreed'].includes(event.kind) && event.otd_cents != null) {
+    const offCar = gone.has(String(event.vin ?? '').trim().toUpperCase());
+    if (['quote', 'agreed'].includes(event.kind) && event.otd_cents != null && !offCar) {
       dealer.quote = event.otd_cents;
       dealer.vin = event.vin;
     }
-    if (event.kind === 'agreed') dealer.agreed = true;
+    if (event.kind === 'agreed' && !offCar) dealer.agreed = true;
     dealer.dropped = droppedAfter(dealer.dropped, event.kind);
     dealers.set(key, dealer);
   }
@@ -353,14 +388,14 @@ export function summarizeDeal(deal, events, listings, now = Date.now()) {
   const best = quoted[0] ?? null;
   const agreed = live.find(dealer => dealer.agreed) ?? null;
   const pick = agreed ?? best;
-  const listing = (pick?.vin && listings.find(item => item.vin === pick.vin)) || listings[0] || null;
+  const listing = (pick?.vin && wanted.find(item => item.vin === pick.vin)) || wanted[0] || listings[0] || null;
   // A deal opened at paid intake is in Confirming search until its shortlist arrives.
   const stage = closed ? 'closed' : agreed ? 'agreed' : quoted.length ? 'quoted' : !deal.shortlisted_at ? 'confirming'
     : emailed || dealers.size ? 'emailing' : 'shortlisted';
   const quietDays = Math.floor((now - lastActivity) / 86400000);
   return {
     onboarding_id: deal.onboarding_id, name: deal.name, city: deal.city, tier_id: deal.tier_id,
-    car: listing?.title ?? null, cars: listings.length, target_cents: listing?.target_price_cents ?? null,
+    car: listing?.title ?? null, cars: wanted.length, target_cents: listing?.target_price_cents ?? null,
     best_cents: pick?.quote ?? null, best_dealer: pick?.name ?? null,
     dealers: dealers.size, quotes: quoted.length, stage, closed, outcome,
     live_dealers: live.map(dealer => dealer.name),
@@ -554,7 +589,17 @@ form.inline{margin:6px 0 0}
 .cars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start;margin-top:12px}
 .car{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .car[open]{border-color:var(--accent)}
-.car.s-dropped{opacity:.62}
+.car.s-dropped,.car.s-not_wanted{opacity:.62}
+.car-wrap{position:relative;min-width:0}
+.car-x{position:absolute;top:8px;right:8px;z-index:1;width:28px;height:28px;padding:0;border-radius:50%;font-size:13px;line-height:1;background:var(--card);opacity:.85}
+.car-x:hover,.car-x:focus-visible{opacity:1;border-color:var(--warn);color:var(--warn)}
+.car-corner{position:absolute;top:8px;right:8px;z-index:1;margin:0}
+.car-back{background:var(--card);font-size:12px;padding:4px 10px}
+.drop-pop{width:min(340px,calc(100vw - 32px));padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px}
+.drop-pop::backdrop{background:rgba(0,0,0,.25)}
+.drop-pop p{margin:0 0 8px}
+.drop-pop input[type=text]{font:inherit;font-size:13px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:100%;box-sizing:border-box;margin:4px 0 12px}
+.drop-actions{display:flex;justify-content:flex-end;gap:8px}
 .car>summary{display:flex;flex-direction:column;padding:0;color:var(--text);list-style:none;cursor:pointer}
 .car>summary::-webkit-details-marker{display:none}
 .car>summary:hover .car-title{text-decoration:underline}
@@ -768,7 +813,7 @@ function shortNote(text, max = 140) {
 
 function eventLine(event, now, { answer = null, form = null } = {}) {
   return safe`<li><div class="main">
-    <span class="tag ${kindTone(event.kind)}">${KIND_LABELS[event.kind] ?? event.kind}</span>${event.dealer_name ? safe` <span class="muted">${event.dealer_name}</span>` : ''}${event.otd_cents != null ? safe` · <strong>${money(event.otd_cents)}</strong>` : ''}
+    <span class="tag ${kindTone(event.kind)}">${KIND_LABELS[event.kind] ?? event.kind}</span>${event.dealer_name || event.car_title ? safe` <span class="muted">${event.dealer_name || event.car_title}</span>` : ''}${event.otd_cents != null ? safe` · <strong>${money(event.otd_cents)}</strong>` : ''}
     ${shortNote(event.note)}${answer ? safe`<p class="note"><span class="tag good">Answered</span> ${answer.answer ? clip(answer.answer, 200) : 'Done'}</p>` : ''}${form ?? ''}</div>
     <span class="muted nowrap">${event.actor ? `${event.actor} · ` : ''}${when(event.occurred_at, now)}</span></li>`;
 }
@@ -1050,8 +1095,8 @@ function buyerTextsSection(deal, buyerTexts, closed, now) {
 }
 
 const countOf = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
-const STATE_TONES = Object.freeze({ agreed: 'good', quoted: 'good', replied: '', waiting: '', to_approve: 'warn', not_contacted: '', dropped: '' });
-const STATE_ORDER = Object.freeze(['agreed', 'quoted', 'replied', 'waiting', 'to_approve', 'not_contacted', 'dropped']);
+const STATE_TONES = Object.freeze({ agreed: 'good', quoted: 'good', replied: '', waiting: '', to_approve: 'warn', not_contacted: '', dropped: '', not_wanted: '' });
+const STATE_ORDER = Object.freeze(['agreed', 'quoted', 'replied', 'waiting', 'to_approve', 'not_contacted', 'dropped', 'not_wanted']);
 const webUrl = value => (/^https?:\/\//i.test(String(value ?? '')) ? String(value) : null);
 
 // Where a car or dealer stands, in one line: the newest logged event or text.
@@ -1106,7 +1151,7 @@ function carCard(deal, car, wants, now) {
   const facts = DETAIL_FIELDS.map(([key, label]) => [label, details[key]]).filter(([, value]) => value != null && typeof value !== 'object' && String(value).trim());
   const features = Array.isArray(details.features) ? details.features.filter(item => typeof item === 'string' && item.trim()) : [];
   const phone = String(car.dealer_phone ?? '').trim();
-  return safe`<details class="car s-${car.state}">
+  return safe`<div class="car-wrap"><details class="car s-${car.state}">
   <summary>
     <span class="car-photo${hasPhoto ? '' : ' none'}">${hasPhoto ? safe`<img src="/api/ops?deal=${deal.onboarding_id}&amp;photo=${Number(car.rank)}.0" alt="" loading="lazy" decoding="async">` : CAR_ICON}</span>
     <span class="car-main">
@@ -1114,6 +1159,7 @@ function carCard(deal, car, wants, now) {
       <span class="car-line">${color ? safe`<span class="chip sm" style="background:${color.hex}"></span>` : ''}${[car.color, car.mileage != null ? `${Number(car.mileage).toLocaleString('en-US')} mi` : null, car.price_cents != null ? `asking ${money(car.price_cents)}` : null].filter(Boolean).join(' · ') || '—'}</span>
       <span class="car-line muted">${car.dealer_name}${car.dealer_location ? ` · ${car.dealer_location}` : ''}</span>
       <span class="car-state"><span class="tag ${STATE_TONES[car.state]}">${CAR_STATES[car.state]}</span>${car.best_cents != null ? safe` <strong>${money(car.best_cents)}</strong> <span class="muted">out the door</span>` : ''}</span>
+      ${car.dropped ? safe`<span class="car-line muted">Dropped ${when(car.dropped.at, now)}${car.dropped.note ? safe`: ${clip(car.dropped.note, 170)}` : ''}</span>` : ''}
       ${flags.length ? safe`<span class="car-flags">${join(flags, flag => safe`<span class="tag ${flag.tone === 'warn' ? 'warn' : ''}">${flag.text}</span>`)}</span>` : ''}
       ${optionLines(carOptions(car, wants))}
       <span class="car-stand">${standLine(car.latest, now)}</span>
@@ -1128,7 +1174,27 @@ function carCard(deal, car, wants, now) {
     ${features.length ? safe`<h3>Options on file (${features.length})</h3><ul class="features">${join(features, feature => safe`<li>${feature}</li>`)}</ul>` : ''}
     ${carHistory(car, now)}
   </div>
-</details>`;
+</details>${carDrop(deal, car)}</div>`;
+}
+
+// The corner of a car's card: a small ✕ that asks "Drop this car?" in a popover
+// (no script: the page allows none) and adds a car_dropped row, or on a dropped
+// car a "Put back" button. A car with no VIN has neither, since the row is keyed by VIN.
+function carDrop(deal, car) {
+  if (!String(car.vin ?? '').trim()) return '';
+  const fields = edit => safe`<input type="hidden" name="edit" value="${edit}"><input type="hidden" name="deal" value="${deal.onboarding_id}"><input type="hidden" name="vin" value="${car.vin}">`;
+  if (car.dropped) {
+    return safe`<form method="post" action="/api/ops" class="car-corner">${fields('restore_car')}<button type="submit" class="car-back" title="The buyer wants this car again">Put back</button></form>`;
+  }
+  const id = `drop-${Number(car.rank)}`;
+  return safe`<button type="button" class="car-x" popovertarget="${id}" aria-label="Drop #${car.rank} ${car.title}" title="Buyer doesn’t want this car">✕</button>
+<div id="${id}" popover class="drop-pop"><form method="post" action="/api/ops">${fields('drop_car')}
+  <p><strong>Drop this car?</strong></p>
+  <p>#${car.rank} ${car.title}<br><span class="muted">${car.dealer_name}</span></p>
+  <p class="muted">It’s marked as one the buyer doesn’t want, for you and the agents, and leaves the buyer’s page. Its prices stop counting. You can put it back.</p>
+  <input type="text" name="note" maxlength="300" placeholder="Why (optional)" aria-label="Why the buyer doesn’t want it">
+  <div class="drop-actions"><button type="button" popovertarget="${id}" popovertargetaction="hide">Cancel</button><button type="submit" class="primary">Drop car</button></div>
+</form></div>`;
 }
 
 // A dealer in the log with no car on the shortlist: the same card without a car.
@@ -1147,8 +1213,9 @@ function dealerCard(entry, now) {
 
 function carsSection(deal, board, wants, now) {
   const cars = [...board.cars].sort((a, b) => STATE_ORDER.indexOf(a.state) - STATE_ORDER.indexOf(b.state) || a.rank - b.rank);
-  const contacted = cars.filter(car => !['not_contacted', 'to_approve'].includes(car.state)).length;
-  return safe`<h2>Cars (${cars.length})${cars.length ? safe` <span class="muted">· ${contacted} contacted</span>` : ''}</h2>
+  const contacted = cars.filter(car => !['not_contacted', 'to_approve', 'not_wanted'].includes(car.state)).length;
+  const notWanted = cars.filter(car => car.state === 'not_wanted').length;
+  return safe`<h2 id="cars">Cars (${cars.length - notWanted})${cars.length ? safe` <span class="muted">· ${contacted} contacted${notWanted ? ` · ${notWanted} not wanted` : ''}</span>` : ''}</h2>
 ${cars.length ? safe`<div class="cars">${join(cars, car => carCard(deal, car, wants, now))}</div>` : raw('<div class="card"><p class="empty">No cars on the shortlist.</p></div>')}
 ${board.others.length ? safe`<h2>Other dealers in the log (${board.others.length})</h2><div class="cars">${join(board.others, entry => dealerCard(entry, now))}</div>` : ''}
 ${board.loose.length ? safe`<h2>Dealer Texts not tied to a car (${board.loose.length})</h2><div class="card"><ul class="list">${join(board.loose, thread => safe`<li><div class="main">
@@ -1197,6 +1264,7 @@ export function renderDeal(detail, now = Date.now()) {
   const wants = buyerWants(deal, events);
   const board = carBoard(listings, events, { drafts, texts: detail.texts });
   const needs = dealNeeds(detail, summary, events, answers, now);
+  const carTitles = new Map(listings.filter(item => item.vin).map(item => [String(item.vin).trim().toUpperCase(), `#${item.rank} ${item.title}`]));
   const body = safe`
 <p><a href="/api/ops">← All deals</a></p>
 <header><h1>${deal.name}</h1><span class="muted">${deal.city} · ${TIERS[deal.tier_id] ?? deal.tier_id} · <code>${deal.onboarding_id}</code></span></header>
@@ -1231,7 +1299,9 @@ ${drafts.length ? fold(`First emails (${drafts.length})`, safe`<div class="card"
 ${fold(`Log (${shown.length})`, safe`<div class="card">${shown.length ? join([...days], ([label, items]) => safe`<h3 class="day">${label}</h3><ul class="list compact">${join(items, event => {
     const answer = answers.get(String(event.id)) ?? null;
     const open = event.kind === 'needs_mason' && !answer;
-    return eventLine(event, now, { answer, form: open ? needForm(event, deal.onboarding_id) : null });
+    // A car dropped or put back names its car, since the row has no dealer.
+    const car = event.vin && !event.dealer_name ? carTitles.get(String(event.vin).trim().toUpperCase()) : null;
+    return eventLine(car ? { ...event, car_title: car } : event, now, { answer, form: open ? needForm(event, deal.onboarding_id) : null });
   })}</ul>`) : raw('<p class="empty">Nothing logged yet.</p>')}</div>`)}`;
   return page(`${deal.name} · ops`, String(body), { refresh: false });
 }

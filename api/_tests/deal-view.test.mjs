@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agreedOffer, bestPrices, dealerNames, droppedAfter, pickStatus } from '../_lib/deal-view.js';
+import { agreedOffer, bestPrices, dealerNames, droppedAfter, droppedCars, pickStatus } from '../_lib/deal-view.js';
 
 const A = '2T3P1RFV5SW00000A';
 const B = '2T3P1RFV5SW00000B';
@@ -118,4 +118,25 @@ test('a Buyer Pick stands, is flagged when the price moves, and counts as droppe
     'a drop before the pick, with a quote after it, does not count');
   assert.equal(pickStatus(pick, listings, [quote(1, 'Lake Toyota', A, 3350000)]).status, 'price_moved', 'the picked dealer\'s price is gone');
   assert.deepEqual(pickStatus({ kind: 'keep_looking', created_at: at(3) }, listings, [event('dropped', 4, { dealer_name: 'North Toyota' })]), { status: 'standing', current_cents: null });
+});
+
+test('a car the buyer doesn\'t want stays dropped until it is put back, and its prices stop counting', () => {
+  const drop = (hour, vin, note = null) => event('car_dropped', hour, { vin, note, actor: 'mason' });
+  const restore = (hour, vin) => event('car_restored', hour, { vin, actor: 'mason' });
+  const quoted = [quote(1, 'North Toyota', A, 3300000), quote(2, 'South Toyota', B, 3100000)];
+  assert.deepEqual([...droppedCars([...quoted, drop(3, B.toLowerCase(), 'Not the NX')])], [[B, { at: at(3), note: 'Not the NX', actor: 'mason' }]],
+    'keyed by upper-cased VIN');
+
+  // The dealer writing again doesn't bring the car back, unlike a dealer drop.
+  const dropped = [...quoted, drop(3, B), quote(4, 'South Toyota', B, 3000000)];
+  assert.deepEqual(prices(dropped), { [A]: [3300000, 'North Toyota'] });
+  assert.ok(droppedCars(dropped).has(B));
+  assert.deepEqual(prices([...dropped, restore(5, B)]), { [A]: [3300000, 'North Toyota'], [B]: [3000000, 'South Toyota'] },
+    'put back, its latest price counts again');
+  // Only the one car: the dealer's other car keeps its price.
+  assert.deepEqual(prices([quote(1, 'North Toyota', A, 3300000), quote(2, 'North Toyota', B, 3200000), drop(3, A)]), { [B]: [3200000, 'North Toyota'] });
+
+  const agreed = [quote(1, 'South Toyota', B, 3100000, 'agreed'), drop(2, B)];
+  assert.equal(agreedOffer(listings, agreed), null, 'a price agreed on a dropped car no longer stands');
+  assert.equal(agreedOffer(listings, [...agreed, restore(3, B)])?.vin, B);
 });
