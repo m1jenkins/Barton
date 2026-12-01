@@ -3,7 +3,7 @@ import { ConfigError } from './config.js';
 import { DOC_LABELS } from './buyer-documents.js';
 import { clearPick } from './buyer-picks.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
-import { CAR_STATES, buyerWants, carBoard, carColor, carFlags } from './deal-board.js';
+import { CAR_STATES, buyerWants, carBoard, carColor, carFlags, carOptions } from './deal-board.js';
 import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, pickStatus } from './deal-view.js';
 import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
 
@@ -557,6 +557,15 @@ details.note p{color:var(--text);white-space:pre-wrap}
 .car-line{font-size:14px}
 .car-state{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
 .car-flags{display:flex;flex-wrap:wrap;gap:6px}
+.car-opts{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.opt{display:flex;gap:6px;align-items:baseline}
+.opt-mark{flex:none;width:12px;text-align:center;font-weight:700}
+.opt.has .opt-mark{color:var(--good)}
+.opt.not_listed{color:var(--warn)}
+.opt.unknown{color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.car-more .features{columns:2 180px;column-gap:18px;margin:0;padding-left:18px;font-size:13px}
+.car-more .features li{break-inside:avoid;padding:1px 0}
 .car-stand{font-size:14px;padding:8px 10px;border-radius:8px;background:var(--bg);overflow-wrap:anywhere}
 .car-foot{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;font-size:13px}
 .via{display:inline-flex;gap:5px;align-items:center;margin-right:10px}
@@ -1001,6 +1010,23 @@ function carHistory(entry, now) {
     <p class="note">${text.unsent ? '[unsent]' : clip(String(text.body ?? '').replace(/\s+/g, ' ').trim(), 320)}</p></div><span class="muted nowrap">${when(text.sent_at, now)}</span></li>`)}</ul>` : ''}`;
 }
 
+// The options the buyer asked for, one row each against this car's options on
+// file: ✓ it has it, ✕ not among its options, ? nothing on file to tell. Then
+// anything they asked for that names no known option, to check by hand.
+// Nothing when they asked for no options.
+const OPTION_MARKS = {
+  has: ['✓', 'On file for this car'],
+  not_listed: ['✕', 'Not among this car’s options on file: confirm with the dealer, or ask the buyer if it works without'],
+  unknown: ['?', 'No options on file for this car']
+};
+function optionLines({ options, unchecked, on_file: onFile }) {
+  if (!options.length && !unchecked.length) return '';
+  return safe`<span class="car-opts">${join(options, option => {
+    const [mark, meaning] = OPTION_MARKS[option.state];
+    return safe`<span class="opt ${option.state}" title="${meaning}"><span class="opt-mark" aria-hidden="true">${mark}</span><span>${option.label}<span class="visually-hidden"> (${meaning})</span></span></span>`;
+  })}${options.length && !onFile && options.some(option => option.state === 'unknown') ? raw('<span class="opt unknown"><span class="opt-mark"></span><span>No options on file for this car</span></span>') : ''}${unchecked.length ? safe`<span class="opt unknown"><span class="opt-mark" aria-hidden="true">?</span><span>Check by hand: ${unchecked.join(', ')}</span></span>` : ''}</span>`;
+}
+
 // One card per car on the shortlist, cars in play first: photo, the car, its
 // dealer, where it stands, how Mason is talking to the dealer, and a link to
 // the dealer's own page. Opening a card shows its prices, details and history.
@@ -1011,6 +1037,7 @@ function carCard(deal, car, wants, now) {
   const hasPhoto = photoList(car.photo_urls).length > 0;
   const details = car.details && typeof car.details === 'object' && !Array.isArray(car.details) ? car.details : {};
   const facts = DETAIL_FIELDS.map(([key, label]) => [label, details[key]]).filter(([, value]) => value != null && typeof value !== 'object' && String(value).trim());
+  const features = Array.isArray(details.features) ? details.features.filter(item => typeof item === 'string' && item.trim()) : [];
   const phone = String(car.dealer_phone ?? '').trim();
   return safe`<details class="car s-${car.state}">
   <summary>
@@ -1019,18 +1046,19 @@ function carCard(deal, car, wants, now) {
       <span class="car-title"><span class="muted">#${car.rank}</span> ${car.title}</span>
       <span class="car-line">${color ? safe`<span class="chip sm" style="background:${color.hex}"></span>` : ''}${[car.color, car.mileage != null ? `${Number(car.mileage).toLocaleString('en-US')} mi` : null, car.price_cents != null ? `asking ${money(car.price_cents)}` : null].filter(Boolean).join(' · ') || '—'}</span>
       <span class="car-line muted">${car.dealer_name}${car.dealer_location ? ` · ${car.dealer_location}` : ''}</span>
-      <span class="car-state"><span class="tag ${STATE_TONES[car.state]}">${CAR_STATES[car.state]}</span>${car.best_cents != null ? safe` <strong>${money(car.best_cents)}</strong> <span class="muted">out the door</span>${versus(car.best_cents, car.target_price_cents)}` : car.target_price_cents != null ? safe` <span class="muted">Target ${money(car.target_price_cents)}</span>` : ''}</span>
+      <span class="car-state"><span class="tag ${STATE_TONES[car.state]}">${CAR_STATES[car.state]}</span>${car.best_cents != null ? safe` <strong>${money(car.best_cents)}</strong> <span class="muted">out the door</span>` : ''}</span>
       ${flags.length ? safe`<span class="car-flags">${join(flags, flag => safe`<span class="tag ${flag.tone === 'warn' ? 'warn' : ''}">${flag.text}</span>`)}</span>` : ''}
+      ${optionLines(carOptions(car, wants))}
       <span class="car-stand">${standLine(car.latest, now)}</span>
       <span class="car-foot"><span>${channelLine(car.channels, now, car.history.length > 0)}</span>${link ? safe`<a href="${link}" rel="noopener noreferrer" target="_blank">Dealer's page ↗</a>` : ''}<span class="more-cue"></span></span>
     </span>
   </summary>
   <div class="car-more">
-    <dl><div><dt>Asking</dt><dd>${money(car.price_cents)}</dd></div><div><dt>Market</dt><dd>${money(car.market_price_cents)}</dd></div>
-      <div><dt>Target</dt><dd>${money(car.target_price_cents)}</dd></div><div><dt>Walk away</dt><dd>${money(car.walk_away_cents)}</dd></div>
-      <div><dt>Estimated total</dt><dd>${money(car.est_otd_cents)}</dd></div><div><dt>Best so far</dt><dd>${money(car.best_cents)}</dd></div>
-      <div><dt>Days on lot</dt><dd>${car.days_on_lot ?? '—'}</dd></div>${car.vin ? safe`<div><dt>VIN</dt><dd>${car.vin}</dd></div>` : ''}
+    <dl><div><dt>Asking</dt><dd>${money(car.price_cents)}</dd></div><div><dt>Estimated total</dt><dd>${money(car.est_otd_cents)}</dd></div>
+      <div><dt>Best so far</dt><dd>${money(car.best_cents)}</dd></div><div><dt>Days on lot</dt><dd>${car.days_on_lot ?? '—'}</dd></div>
+      ${car.vin ? safe`<div><dt>VIN</dt><dd>${car.vin}</dd></div>` : ''}
       ${phone ? safe`<div><dt>Dealer phone</dt><dd>${phone}</dd></div>` : ''}${join(facts, ([label, value]) => safe`<div><dt>${label}</dt><dd>${clip(String(value), 80)}</dd></div>`)}</dl>
+    ${features.length ? safe`<h3>Options on file (${features.length})</h3><ul class="features">${join(features, feature => safe`<li>${feature}</li>`)}</ul>` : ''}
     ${carHistory(car, now)}
   </div>
 </details>`;

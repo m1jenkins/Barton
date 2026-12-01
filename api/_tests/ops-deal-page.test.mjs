@@ -154,7 +154,10 @@ test('each car card shows its photo, where it stands, the channel and the dealer
   assert.match(rav4, /<b>Text<\/b>[\s\S]*<b>Email<\/b>/, 'both channels, the newest first');
   assert.ok(rav4.includes('<a href="https://dealer.example/stock/1" rel="noopener noreferrer" target="_blank">Dealer\'s page'));
   assert.ok(rav4.includes('White: a color they ruled out'));
-  assert.ok(rav4.includes('$600 over') && rav4.includes('512-555-0199') && rav4.includes(VIN_A));
+  assert.ok(rav4.includes('512-555-0199') && rav4.includes(VIN_A) && rav4.includes('<dt>Best so far</dt>'));
+  // Target, market and walk-away prices stay off the card (Mason, December 1, 2026).
+  for (const gone of ['$36,500', '$600 over', 'Target', 'Market', 'Walk away']) assert.ok(!rav4.includes(gone), gone);
+  assert.ok(!rav4.includes('car-opts'), 'no option rows when the buyer asked for no options');
   assert.ok(!rav4.includes('photos.example'), 'the photo\'s own URL stays on the server');
 
   const crv = card('2023 Honda CR-V EX-L');

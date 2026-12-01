@@ -631,6 +631,76 @@ test('photos are filled in by VIN on cars that have none, after the lock too, an
     cars: [{ vin: VIN_ONE, photos: ['https://photos.example/x.jpg'] }] })).statusCode, 404);
 });
 
+test('a car\'s options are filled in by VIN on cars with none on file, after the lock too, and never replaced', async t => {
+  const pg = await database(t, migrations);
+  const sql = tagged(pg);
+  const api = carSearchHandler({ environment: { ...environment, DEAL_TRACKER_ENABLED: 'true' }, getDatabase: () => sql });
+  const call = async (method, url, body) => {
+    const res = response();
+    await api({ method, url, body, headers: { host: 'www.steermeright.com', authorization: `Bearer ${token}`, 'content-type': 'application/json' } }, res);
+    return res;
+  };
+  const VIN_ONE = '4S4WMAUD7P3412345', VIN_TWO = '4S4WMAUD7P3499999';
+  const cars = shortlist.listings.map(listing => ({ ...listing, est_otd: 39000, color: 'Crimson Red' }));
+  // Car one comes with its trim only; car two already has options from its listing.
+  const open = await addIntake(pg);
+  await call('POST', '/api/car-search', { intake_id: open, shortlist: { ...shortlist, listings: [
+    { ...cars[0], vin: VIN_ONE, details: { trim: 'Premium' } }, { ...cars[1], vin: VIN_TWO, details: { features: ['Moonroof'] } }] } });
+  assert.equal(json(await call('POST', '/api/car-search', { intake_id: open, action: 'handoff' })).ok, true);
+
+  // Every problem at once, and nothing is stored.
+  const bad = await call('POST', '/api/car-search', { intake_id: open, action: 'details',
+    cars: [{ vin: 'short', details: { features: ['Sunroof'], price: 1 } }, { vin: VIN_ONE, details: { trim: 'Limited' } }] });
+  assert.equal(bad.statusCode, 422);
+  assert.deepEqual(json(bad).problems, ['cars[0].vin must be a 17-character VIN',
+    'cars[0].details.price isn\'t a detail the page shows; use trim, body_type, drivetrain, engine, transmission, fuel_type, mpg, interior_color, seats, doors, features',
+    'cars[1].details.features is required: the car\'s options, installed packages first']);
+  assert.equal((await call('POST', '/api/car-search', { intake_id: open, action: 'details', cars: 'nope' })).statusCode, 422);
+
+  // The shortlist is locked, and the options still go in: car one gets them and
+  // keeps its trim, car two keeps its own, and a VIN not on the shortlist is skipped.
+  const fill = await call('POST', '/api/car-search', { intake_id: open, action: 'details', cars: [
+    { vin: VIN_ONE.toLowerCase(), details: { trim: 'Base', drivetrain: 'AWD', features: ['Driver Assistance Package', 'Panorama Sunroof'] } },
+    { vin: VIN_TWO, details: { features: ['Replaced'] } },
+    { vin: '1HGCM82633A004352', details: { features: ['Other car'] } }] });
+  assert.equal(fill.statusCode, 200);
+  assert.deepEqual([json(fill).filled, json(fill).skipped], [[VIN_ONE], [VIN_TWO, '1HGCM82633A004352']]);
+  const stored = (await pg.query(`SELECT l.details, l.target_price_cents FROM deal_listings l JOIN deals d ON d.id = l.deal_id
+    WHERE d.onboarding_id = $1 ORDER BY l.rank`, [open])).rows;
+  assert.deepEqual(stored.map(row => row.details), [
+    { trim: 'Premium', drivetrain: 'AWD', features: ['Driver Assistance Package', 'Panorama Sunroof'] }, { features: ['Moonroof'] }]);
+  assert.equal(stored[0].target_price_cents, 3450000, 'nothing else about the car changes');
+  // Running it again changes nothing.
+  assert.deepEqual(json(await call('POST', '/api/car-search', { intake_id: open, action: 'details',
+    cars: [{ vin: VIN_ONE, details: { features: ['Again'] } }] })).filled, []);
+
+  assert.equal((await call('POST', '/api/car-search', { intake_id: crypto.randomUUID(), action: 'details',
+    cars: [{ vin: VIN_ONE, details: { features: ['Sunroof'] } }] })).statusCode, 404);
+  const off = carSearchHandler({ environment, getDatabase: () => sql });
+  const res = response();
+  await off({ method: 'POST', url: '/api/car-search', body: { intake_id: open, action: 'details', cars: [{ vin: VIN_ONE, details: { features: ['Sunroof'] } }] },
+    headers: { host: 'www.steermeright.com', authorization: `Bearer ${token}`, 'content-type': 'application/json' } }, res);
+  assert.equal(res.statusCode, 404, 'only with the Deal Tracker on');
+});
+
+test('the helper script sends a details file', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'car-search-details-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push({ url, init });
+    return { status: 200, json: async () => ({ ok: true }) };
+  };
+  const env = { CAR_SEARCH_TOKEN: token, CAR_SEARCH_URL: 'http://localhost:3000' };
+  const cars = [{ vin: '4S4WMAUD7P3412345', details: { features: ['Driver Assistance Package'] } }];
+  await writeFile(join(dir, 'details.json'), JSON.stringify(cars));
+  await carSearchRequest(['details', 'abc', join(dir, 'details.json')], { environment: env, fetchImpl });
+  assert.deepEqual([calls[0].url, calls[0].init.method], ['http://localhost:3000/api/car-search', 'POST']);
+  assert.deepEqual(JSON.parse(calls[0].init.body), { intake_id: 'abc', action: 'details', cars });
+  await assert.rejects(carSearchRequest(['details', 'abc'], { environment: env, fetchImpl }), /Usage/);
+  assert.equal(calls.length, 1);
+});
+
 test('the helper script lists cars with no photos and sends a photos file', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'car-search-photos-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

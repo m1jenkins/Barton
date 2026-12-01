@@ -158,6 +158,7 @@ export function buyerWants(row) {
   const minYear = /\b(19|20)\d{2}\b/.exec(years)?.[0];
   return {
     facts,
+    options: optionWants(fields),
     colors: get('colors') ? colorWants(get('colors')) : null,
     notes,
     limits: {
@@ -196,6 +197,173 @@ export function carFlags(car, wants) {
   const miles = Number(/\(about ([\d,]+) mi\)/i.exec(car.dealer_location ?? '')?.[1].replaceAll(',', ''));
   if (limits.radius_miles != null && miles && miles > limits.radius_miles) flags.push({ tone: 'warn', text: `${miles.toLocaleString('en-US')} mi away, past their ${limits.radius_miles.toLocaleString('en-US')}` });
   return flags;
+}
+
+// ---------- Options they asked for ----------
+
+// The options a buyer can ask for that a listing can be checked against. `ask`
+// finds the option in the buyer's own words; `has` finds it in the listing's
+// features, trim, drivetrain and the like; `field` settles it from one listing
+// detail when the words don't (true, false, or null for no answer); `covers`
+// is an option asking for this one makes needless ("panoramic sunroof" is one
+// ask, not two). Keys are the old form's checkbox codes where it had one.
+const seatCount = details => Number(/\d+/.exec(details.seats ?? '')?.[0]) || null;
+// "Panoramic" is a roof unless a camera, monitor or screen follows it
+// ("Panoramic View Monitor" is a 360° camera).
+const PANORAMIC = /\bpanoram(?:a|ic)\b(?![\s-]*(?:view\b\s*)?(?:camera|monitor|display|screen|view)\b)/i;
+const either = (...patterns) => new RegExp(patterns.map(pattern => pattern.source).join('|'), 'i');
+export const OPTIONS = Object.freeze([
+  { key: 'awd', label: 'AWD / 4WD', ask: /\b(?:awd|4wd|4x4|all[- ]wheel|four[- ]wheel)\b/i,
+    has: /\b(?:awd|4wd|4x4|all[- ]wheel|four[- ]wheel|4motion|4matic|xdrive|quattro|sh-awd|e-four)\b/i,
+    field: details => details.drivetrain ? /\b(?:fwd|rwd|2wd|4x2|front[- ]wheel|rear[- ]wheel)\b/i.test(details.drivetrain) ? false : null : null },
+  { key: 'panoramic-roof', label: 'Panoramic roof', ask: PANORAMIC, has: PANORAMIC, covers: 'sunroof' },
+  { key: 'sunroof', label: 'Sunroof', ask: /\b(?:sun|moon)\s?roof\b|\bglass roof\b/i,
+    has: either(/\b(?:sun|moon)\s?roofs?\b|\b(?:glass|sky)\s?roof\b/, PANORAMIC) },
+  { key: 'leather', label: 'Leather seats', ask: /\bleather\b(?![- ]?(?:wrapped|trimmed steering))/i,
+    has: /(?<!(?:synthetic|faux|vegan|simulated)[- ])\bleather\b(?![- ]?(?:wrapped|trimmed steering|steering))|\bnappa\b|\bsemi-aniline\b|\bwindsor\b|\bmerino\b/i },
+  { key: 'heated-seats', label: 'Heated seats', ask: /\bheated\b[^,;.]*\bseats?\b|\bseat heat/i, has: /\bheated\b[^,;.]*\bseats?\b|\bseat heat/i },
+  { key: 'ventilated-seats', label: 'Cooled seats', ask: /\b(?:ventilated|cooled|cooling)\b[^,;.]*\bseats?\b/i, has: /\b(?:ventilated|cooled|cooling|climate)\b[^,;.]*\bseats?\b/i },
+  { key: 'heated-wheel', label: 'Heated steering wheel', ask: /\bheated (?:steering )?wheel\b/i, has: /\bheated (?:steering )?wheel\b/i },
+  { key: 'apple-carplay', label: 'CarPlay / Android Auto', ask: /\bcar\s?play\b|\bandroid auto\b/i, has: /\bcar\s?play\b|\bandroid auto\b/i },
+  { key: '3rd-row', label: 'Third row', ask: /\b(?:third|3rd)[- ]row\b|\b[78][- ]?(?:passenger|seat(?:er)?)s?\b/i,
+    has: /\b(?:third|3rd)[- ]row\b|\b[78][- ]?(?:passenger|seat(?:er)?)s?\b/i,
+    field: details => seatCount(details) == null ? null : seatCount(details) >= 7 },
+  // A tow rating ("2,000-lb towing capacity, additional equipment required") or a
+  // trailer-parking aid is not the towing equipment.
+  { key: 'towing', label: 'Towing package', ask: /\btow(?:ing)?\b|\bhitch\b/i,
+    has: /\btow(?:ing)?[- ](?:package|pkg|hitch|prep(?:aration)?|receiver|group)\b|\btrailer[- ](?:hitch|tow|package|wiring|brake)|\btrailering\b|\bhitch\b/i },
+  { key: 'blind-spot', label: 'Blind-spot monitor', ask: /\bblind[- ]?spot\b/i, has: /\bblind[- ]?spot\b/i },
+  { key: 'adaptive-cruise', label: 'Adaptive cruise', ask: /\badaptive cruise\b|\bradar cruise\b/i, has: /\b(?:adaptive|radar|dynamic radar|intelligent) cruise\b/i },
+  // Driver-assist features in general. A named package ("Driver Assistance
+  // Package") is checked by its name instead: blind-spot and braking aids are
+  // standard on many cars that lack the package.
+  { key: 'safety-suite', label: 'Driver-assist safety', ask: /\bsafety (?:suite|package|tech|features)\b|\bdriver[- ]assist(?:ance)?\b(?!\s+(?:package|pkg)\b)/i,
+    has: /\bblind[- ]?spot\b|\badaptive cruise\b|\blane[- ](?:keep|departure|centering|assist)|\bemergency braking\b|\bcollision\b|\bsafety sense\b|\beyesight\b|\bsensing\b|\bco-?pilot\b|\bdriver[- ]assist/i },
+  { key: 'camera-360', label: '360° camera', ask: /\b360\b|\bsurround[- ]view\b|\bbird'?s[- ]eye\b|\bpanoramic (?:view )?(?:camera|monitor)\b/i,
+    has: /\b360\b|\bsurround[- ]view\b|\bbird'?s[- ]eye\b|\bpanoramic (?:view )?(?:camera|monitor)\b|\b3d (?:surround camera|view)\b/i },
+  { key: 'navigation', label: 'Navigation', ask: /\bnav(?:igation)?\b|\bgps\b/i, has: /\bnav(?:igation)?\b|\bgps\b/i },
+  { key: 'power-liftgate', label: 'Power liftgate', ask: /\bpower (?:lift|tail)gate\b|\bhands[- ]free (?:lift|tail)gate\b/i, has: /\b(?:power|hands[- ]free|gesture)(?: closing| rear)? (?:lift|tail)gate\b|\bpower rear door\b/i },
+  { key: 'premium-audio', label: 'Premium sound', ask: /\b(?:premium|upgraded) (?:audio|sound|stereo|speakers)\b|\bbose\b|\bharman|\bjbl\b|\bmeridian\b|\bburmester\b|\bbang\b|\bmark levinson\b|\bbowers\b/i,
+    has: /\bpremium (?:audio|sound|speakers)\b|\bbose\b|\bharman|\bjbl\b|\bmeridian\b|\bburmester\b|\bbang ?(?:&|and) ?olufsen\b|\bmark levinson\b|\bbowers\b|\bkrell\b|\bsonos\b/i },
+  { key: 'remote-start', label: 'Remote start', ask: /\bremote start/i, has: /\bremote (?:engine )?start/i },
+  { key: 'hud', label: 'Head-up display', ask: /\bhead[- ]?s?[- ]up\b|\bhud\b/i, has: /\bhead[- ]?s?[- ]up\b|\bhud\b/i },
+  { key: 'fuel-efficient', label: 'Good fuel economy', ask: /\bfuel[- ]efficien|\bgood (?:gas|fuel) (?:mileage|economy)\b|\bhybrid\b|\bmpg\b/i,
+    has: /\bhybrid\b|\belectric\b|\bplug-in\b|\bphev\b|\bbev\b/i,
+    field: details => {
+      const mpg = Math.max(-Infinity, ...[...String(details.mpg ?? '').matchAll(/\d+/g)].map(match => Number(match[0])).filter(number => number < 200));
+      return Number.isFinite(mpg) ? mpg >= 30 : null;
+    } }
+]);
+const OPTION_BY_KEY = new Map(OPTIONS.map(option => [option.key, option]));
+// The form's "Other" box and any code no longer offered say nothing on their own.
+const SKIP_CODES = new Set(['other', 'none', '']);
+
+// ---------- Packages they name ----------
+
+// A package the buyer names ("the Driver Assistance Package", "M Sport pkg") is
+// the words before "package", up to four, back to the first of these.
+const PACKAGE_WORD = /^(?:package|pkg|pkge)s?$/i;
+const BEFORE_NAME = new Set(['the', 'a', 'an', 'and', 'or', 'nor', 'both', 'either', 'with', 'w', 'plus', 'includes', 'include', 'including',
+  'included', 'has', 'have', 'having', 'had', 'any', 'my', 'our', 'their', 'its', 'it', 'need', 'needs', 'want', 'wants', 'must', 'should',
+  'also', 'of', 'for', 'in', 'on', 'to', 'that', 'this', 'as', 'is', 'are', 'be', 'if', 'i', 'we', 'would', 'like', 'prefer',
+  'preferably', 'ideally', 'get', 'one', 'build', 'car', 'come', 'comes', 'equipped', 'optional', 'option', 'options', 'add', 'adds', 'added']);
+export function packagesIn(text) {
+  const words = String(text ?? '').split(/\s+/).map(word => word.replace(/^[^\w&+]+|[^\w&+]+$/g, '')).filter(Boolean);
+  const names = [];
+  words.forEach((word, index) => {
+    if (!PACKAGE_WORD.test(word)) return;
+    const name = [];
+    for (let at = index - 1; at >= 0 && name.length < 4 && !BEFORE_NAME.has(words[at].toLowerCase()); at -= 1) name.unshift(words[at]);
+    if (!name.length) return;
+    const label = `${name.join(' ')} ${/^pkg/i.test(word) ? 'Package' : word.replace(/s$/i, '')}`;
+    names.push(label[0].toUpperCase() + label.slice(1));
+  });
+  return names;
+}
+
+// Whether one listing line names that package: it says package, and every word
+// of the name is there ("Driving Assistance Plus Package" names the Driver
+// Assistance Package; "tech" is short for "technology"). "Active Driver Assist"
+// alone is a feature, not the package.
+const nameWords = text => (String(text ?? '').toLowerCase().match(/[a-z0-9]+/g) ?? []).filter(word => !['package', 'packages', 'pkg', 'pack', 'the', 'and'].includes(word));
+const stem = word => word.length > 4 ? word.replace(/(?:ing|er|s)$/, '') : word;
+const sameWord = (a, b) => {
+  const [x, y] = [stem(a), stem(b)];
+  const [short, long] = x.length <= y.length ? [x, y] : [y, x];
+  return short.length >= 4 ? long.startsWith(short) : x === y;
+};
+function packageCheck(label) {
+  const wanted = nameWords(label);
+  return {
+    has: { test: line => {
+      const words = nameWords(line);
+      return wanted.length > 0 && /\b(?:package|pkg|pack)\b/i.test(line) && wanted.every(word => words.some(other => sameWord(word, other)));
+    } }
+  };
+}
+
+// ---------- What they asked for, and what each car has ----------
+
+// The options the buyer asked for, read from what car they want (a trim or
+// package condition is often there), the form's features checkboxes (codes or
+// their own words), the "other features" box, and what the car needs to do and
+// anything else. A clause that says "no", "not" and the like is left out, and
+// dealbreakers aren't read at all. A package they name is an ask of its own,
+// checked by its name, unless it is a known option ("towing package"). A
+// features item or "other" entry that names nothing known is kept in their
+// words, to be checked by hand.
+export function optionWants(fields) {
+  const asked = new Map();
+  const unchecked = [];
+  const ask = option => { if (!asked.has(option.key)) asked.set(option.key, { key: option.key, label: option.label }); };
+  const read = (text, { keep = false } = {}) => {
+    for (const clause of oneLine(text).split(/[,;.!?\n()]|\bbut\b/i)) {
+      const words = lowerWords(clause);
+      if (!words.length || words.some(word => NEGATION.has(word))) continue;
+      const found = OPTIONS.filter(option => option.ask.test(clause));
+      const covered = new Set(found.map(option => option.covers).filter(Boolean));
+      found.filter(option => !covered.has(option.key)).forEach(ask);
+      const packages = packagesIn(clause).filter(name => !OPTIONS.some(option => option.ask.test(name)));
+      packages.forEach(label => ask({ key: `package:${nameWords(label).join(' ')}`, label }));
+      if (keep && !found.length && !packages.length) unchecked.push(oneLine(clause));
+    }
+  };
+  read(display(fields.preferred_makes));
+  const items = Array.isArray(fields.features) ? fields.features : String(fields.features ?? '').split(',');
+  for (const item of items.map(oneLine)) {
+    if (SKIP_CODES.has(item.toLowerCase())) continue;
+    if (OPTION_BY_KEY.has(item)) ask(OPTION_BY_KEY.get(item));
+    else read(item, { keep: true });
+  }
+  read(display(fields.features_other), { keep: true });
+  for (const key of ['needs', 'primary_use', 'notes']) read(display(fields[key]));
+  return { asked: [...asked.values()], unchecked: [...new Set(unchecked)] };
+}
+
+// How one car measures up to each option the buyer asked for, in the order
+// they asked, as { key, label, state }:
+//   has: named in its options on file, or settled by a detail (4MATIC is AWD).
+//   not_listed: it has options on file (or a detail that rules it out, such as
+//     FWD or five seats) and the option isn't among them. A VIN decode or a
+//     dealer's list can still miss something, so this is "not on file", for
+//     Mason to confirm with the buyer or dealer.
+//   unknown: nothing on file to check against.
+// `on_file` says whether the car carries an options list at all.
+export function carOptions(car, wants) {
+  const asked = wants.options?.asked ?? [];
+  const details = car.details && typeof car.details === 'object' && !Array.isArray(car.details) ? car.details : {};
+  const features = Array.isArray(details.features) ? details.features.map(oneLine).filter(Boolean) : [];
+  const lines = [...features, ...['trim', 'drivetrain', 'engine', 'fuel_type', 'interior_color', 'seats', 'body_type'].map(key => oneLine(details[key])), oneLine(car.title)]
+    .filter(Boolean);
+  const onFile = features.length > 0;
+  const options = asked.map(want => {
+    const check = OPTION_BY_KEY.get(want.key) ?? packageCheck(want.label);
+    const field = check.field ? check.field(details) : null;
+    const state = lines.some(line => check.has.test(line)) || field === true ? 'has'
+      : field === false || onFile ? 'not_listed' : 'unknown';
+    return { key: want.key, label: want.label, state };
+  });
+  return { options, unchecked: wants.options?.unchecked ?? [], on_file: onFile };
 }
 
 // ---------- Where each car stands ----------

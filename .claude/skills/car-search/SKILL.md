@@ -42,7 +42,7 @@ Use the MarketCheck connector's tools.
 ## 4. Check and price the best candidates
 
 For the strongest 10 to 15:
-- `decode_vin_neovin` to confirm must-have features, trim and colors. Note any must-have the decode does not show; it needs the window sticker.
+- `decode_vin_neovin` to confirm must-have features, trim and colors. Note any must-have the decode does not show; it needs the window sticker. Keep each car's `installed_options_details` names ("Driver Assistance Package", "Panorama Sunroof") for its `details.features`.
 - `get_car_history` when price cuts or moves between dealers matter.
 - `predict_price_with_comparables` with the VIN, the miles and the car's ZIP, for its market value.
 - Days on lot is `dos_active`.
@@ -103,9 +103,9 @@ Two fields per car are for the buyer's Deal Tracker page. They are required once
 - `est_otd`: our estimate of the out-the-door total in whole dollars: asking price plus the buyer's state and local sales tax, title and registration, and that dealer's usual doc fee. It is what the buyer sees until the dealer quotes in writing.
 - `color`: exterior color as the listing gives it.
 
-Two more show on the buyer's page from the shortlist on (adr/0003) and on Mason's deal page. Send `photos` for every car whose listing has any; `details` is optional:
+Two more show on the buyer's page from the shortlist on (adr/0003) and on Mason's deal page. Send `photos` for every car whose listing has any, and `details.features` for every car with a VIN:
 - `photos`: the listing's photo URLs (MarketCheck `media.photo_links`), https only, in the listing's order, up to 20. The MarketCheck connector returns one photo per listing unless the search sets `fetch_all_photos: true`, so set it when pulling the cars you keep. A car saved with no photos shows a grey box, and the submit answer lists those ranks under `no_photos`. The page serves them through the buyer's own link, so the photo host never shows. Leave `photos` out for CarMax listings (`img2.carmax.com`): that host never answers Vercel's servers, so each photo times out and shows broken (checked November 25, 2026; dealer.com, HomeNet and Jazel photos load fine).
-- `details`: the listing's facts under these keys only: `trim`, `body_type`, `drivetrain`, `engine`, `transmission`, `fuel_type`, `mpg`, `interior_color`, `seats`, `doors`, each one line, plus `features`, up to 40 short lines from the listing's features or options. Leave out dealer marketing text, phone numbers and anything that names the dealer: before Quotes in the buyer doesn't see the dealer.
+- `details`: the listing's facts under these keys only: `trim`, `body_type`, `drivetrain`, `engine`, `transmission`, `fuel_type`, `mpg`, `interior_color`, `seats`, `doors`, each one line, plus `features`, up to 40 short lines: the decode's installed options and packages first (leave out dealer accessories marked `(PIO)`, like floor mats), then the `high_value_features` lines for roof, seats, driver aids, audio, towing and the like, or the listing's own features. Mason's deal page ticks or crosses each option the buyer asked for against this list, so a car without it shows every option as unknown. Leave out dealer marketing text, phone numbers and anything that names the dealer: before Quotes in the buyer doesn't see the dealer.
 
 Then run `node scripts/car-search.mjs submit <intake ID> .car-searches/<intake ID>.json`.
 - If it returns `problems`, fix every one and submit again.

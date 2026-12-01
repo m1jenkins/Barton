@@ -194,6 +194,43 @@ export async function fillPhotos(sql, onboardingId, cars) {
   return { filled, skipped };
 }
 
+// Listing details for cars already on a shortlist, by VIN: [{ vin, details }],
+// each checked like a submitted car's details. Mostly for the options a VIN
+// decode shows (details.features), which the ops page checks the buyer's asks
+// against. Throws ShortlistError with every problem.
+export function parseDetailsFill(input) {
+  const problems = [];
+  if (!Array.isArray(input) || !input.length || input.length > 20) throw new ShortlistError(['cars must be a list of 1 to 20 cars, each { vin, details }']);
+  const cars = input.map((item, index) => {
+    const car = item && typeof item === 'object' && !Array.isArray(item) ? item : {};
+    const vin = typeof car.vin === 'string' ? car.vin.trim().toUpperCase() : '';
+    if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(vin)) problems.push(`cars[${index}].vin must be a 17-character VIN`);
+    const parsed = details(car.details, `cars[${index}].details`, problems);
+    if (!parsed.features?.length) problems.push(`cars[${index}].details.features is required: the car's options, installed packages first`);
+    return { vin, details: parsed };
+  });
+  if (problems.length) throw new ShortlistError(problems);
+  return cars;
+}
+
+// Stores those details on the deal's cars that have no options on file yet.
+// A detail a car already has (its trim, say) is kept; a car that already has
+// options keeps them, and a VIN that isn't on the shortlist is skipped, so this
+// can run again, and after the shortlist is locked: it changes no price, dealer
+// or email. Returns { filled, skipped } as lists of VINs, or null with no deal.
+export async function fillDetails(sql, onboardingId, cars) {
+  const [deal] = await sql`SELECT id FROM deals WHERE onboarding_id = ${onboardingId}`;
+  if (!deal) return null;
+  const filled = [], skipped = [];
+  for (const car of cars) {
+    // ::text first: see saveShortlist. In `new || old` the old keys win.
+    const rows = await sql`UPDATE deal_listings SET details = ${JSON.stringify(car.details)}::text::jsonb || details
+      WHERE deal_id = ${deal.id} AND upper(vin) = ${car.vin} AND details -> 'features' IS NULL RETURNING rank`;
+    (rows.length ? filled : skipped).push(car.vin);
+  }
+  return { filled, skipped };
+}
+
 // Every car with no photos on a deal that is still open, grouped by deal: the
 // intake ID and, per car, its rank, VIN and title. Nothing about the buyer.
 export async function listMissingPhotos(sql) {

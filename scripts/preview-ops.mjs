@@ -55,14 +55,24 @@ async function buyer(pg, name, city, fields, { paidHoursAgo, shortlistedHoursAgo
   return { id, dealId };
 }
 
+// Each sample car's options, the way a VIN decode lists them (installed
+// packages first), so its card shows options it has, options it doesn't, and
+// (car 5) a car with no options on file.
+const OPTION_LISTS = {
+  1: ['Technology Package', 'Panoramic Glass Roof', 'Heated front seats', 'Apple CarPlay', 'Blind-spot monitor', 'Power liftgate'],
+  2: ['Heated front seats', 'Moonroof', 'Apple CarPlay / Android Auto', 'Blind Spot Information System'],
+  3: ['Premium Plus Package', 'Blind spot monitoring', 'Android Auto'],
+  4: ['Technology Package', 'Panoramic Moonroof', 'Heated and ventilated front seats', 'Apple CarPlay', 'Blind-spot monitor', 'JBL premium audio']
+};
+
 async function seed(pg) {
   const sam = await buyer(pg, 'Sam Sample', '78701', {
     // Stored the way the chat intake sends it: option codes for the choices (buying/intake.js formValues).
-    preferred_makes: 'Toyota RAV4 or Honda CR-V', vehicle_type: 'suv', condition: 'used', model_years: '2022 or newer', year_min: '2022',
+    preferred_makes: 'Toyota RAV4 or Honda CR-V, any trim as long as it has the Technology Package and a panoramic roof', vehicle_type: 'suv', condition: 'used', model_years: '2022 or newer', year_min: '2022',
     max_mileage: '40000', budget: '$38,000', payment_method: 'finance', financing_status: 'Yes, I’m pre-approved', trade_in: 'yes',
     trade_vehicle: '2018 Honda Civic, about 70,000 miles', trade_mileage: '70000', timeline: '1-month', search_radius: 'Within 100 miles',
     colors: 'White or silver, but not black. Gray interior if possible', dealbreakers: 'No accident history. No third row.',
-    needs: 'Two car seats and a big dog in the back. Mostly highway.', features: ['Heated seats', 'Apple CarPlay', 'Blind-spot monitor'],
+    needs: 'Two car seats and a big dog in the back. Mostly highway.', features: ['Heated seats', 'Apple CarPlay', 'Blind-spot monitor', 'Massage seats'],
     notes: 'Looked at an XLE at a dealer last month and liked it.'
   }, { paidHoursAgo: 240, shortlistedHoursAgo: 200, id: SAMPLE_DEAL });
   const car = (rank, title, vin, dealer, location, color, mileage, [asking, market, target, walk, estimate], photos = []) => pg.query(
@@ -71,7 +81,7 @@ async function seed(pg) {
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, '512-555-0199', $16, $17::jsonb, $18::jsonb)`,
     [crypto.randomUUID(), sam.dealId, rank, title, asking * 100, market * 100, target * 100, walk * 100, estimate * 100, mileage, 12 + rank * 9, vin,
       `https://dealer.example/inventory/sample-${rank}`, dealer, location, color, JSON.stringify(photos.map(name => `${PHOTO_HOST}${name}.webp`)),
-      JSON.stringify({ trim: title.split(' ').slice(3).join(' '), drivetrain: 'AWD', interior_color: 'Gray fabric' })]);
+      JSON.stringify({ trim: title.split(' ').slice(3).join(' '), drivetrain: 'AWD', interior_color: 'Gray fabric', ...(OPTION_LISTS[rank] ? { features: OPTION_LISTS[rank] } : {}) })]);
   await car(1, '2024 Toyota RAV4 XLE', '2T3P1RFV8RW000001', 'Example Motors of Springfield', 'Springfield (about 12 mi)', 'Ice Cap White', 12345, [34500, 34900, 36600, 37400, 37777], ['vehicle-toyota-rav4-xle-premium']);
   await car(2, '2023 Honda CR-V EX-L', '5J6RS4H70PL000002', 'Sample Honda', 'Shelbyville (about 34 mi)', 'Crystal Black Pearl', 23456, [33900, 34300, 36100, 36900, 37150], ['vehicle-honda-cr-v-hybrid-sport']);
   await car(3, '2024 Mazda CX-5 Select', 'JM3KFBCM1R0000003', 'Placeholder Mazda', 'Capital City (about 58 mi)', 'Soul Red Crystal', 44100, [31200, 31500, 33400, 34100, 34480], ['vehicle-mazda-cx-5-front']);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buyerWants, carBoard, carColor, carFlags, colorWants } from '../_lib/deal-board.js';
+import { buyerWants, carBoard, carColor, carFlags, carOptions, colorWants, optionWants, packagesIn } from '../_lib/deal-board.js';
 
 // What a deal's page on the ops dashboard leads with (api/_lib/deal-board.js):
 // the buyer's intake answers, their colors read into swatches, the checks that
@@ -212,4 +212,78 @@ test('agreed, dropped and a second car at one dealer', () => {
   // A note acknowledging Mason's answer carries the page's own marker, not an email.
   const acked = carBoard(two, [event('note', 'Gone Motors', 2, { note: 'Told them no', source_message_id: 'answer:41' })]).cars[2];
   assert.deepEqual([acked.state, acked.channels], ['waiting', []]);
+});
+
+test('the options they asked for come from what car they want, form codes, their own words and what the car needs to do, never a "no" clause', () => {
+  const keys = fields => optionWants(fields).asked.map(option => option.key);
+  assert.deepEqual(keys({ features: ['awd', 'sunroof', 'other'], features_other: 'Heated and ventilated seats, a hitch' }),
+    ['awd', 'sunroof', 'heated-seats', 'ventilated-seats', 'towing']);
+  assert.deepEqual(keys({ features: ['Heated seats', 'Apple CarPlay', 'Blind-spot monitor'] }), ['heated-seats', 'apple-carplay', 'blind-spot']);
+  assert.deepEqual(keys({ needs: 'Needs a third row for the kids and Apple CarPlay. No sunroof, it leaks.', dealbreakers: 'No leather' }), ['apple-carplay', '3rd-row']);
+  assert.deepEqual(keys({ features: 'awd, leather' }), ['awd', 'leather']);
+  assert.deepEqual(optionWants({ features: ['Massage seats'], features_other: 'Ambient lighting' }).unchecked, ['Massage seats', 'Ambient lighting']);
+  assert.deepEqual(optionWants({}), { asked: [], unchecked: [] });
+
+  // A trim or package condition in the car answer: a named package is its own
+  // ask, in their words, and a panoramic roof is one ask, not a sunroof too.
+  const car = optionWants({ preferred_makes: 'A 2027 Mercedes GLC 350e, any trim, so long as it has the Driver Assistance Package and a panoramic sunroof' });
+  assert.deepEqual(car.asked, [{ key: 'panoramic-roof', label: 'Panoramic roof' }, { key: 'package:driver assistance', label: 'Driver Assistance Package' }]);
+  // A package that is a known option is that option; "not" rules a package out too.
+  assert.deepEqual(keys({ features_other: 'Towing package, the M Sport pkg', notes: "Don't need the cold weather package" }), ['towing', 'package:m sport']);
+  assert.deepEqual(optionWants({ features_other: 'Night Package' }).unchecked, []);
+  assert.deepEqual(packagesIn('as long as the build includes both the Driver Assistance Package and the tech package'), ['Driver Assistance Package', 'Tech package']);
+  // Driver-assist features in general are the safety suite; the named package is not.
+  assert.deepEqual(keys({ needs: 'Good driver assist features' }), ['safety-suite']);
+});
+
+test('each option they asked for is a row: on file, not among the car\'s options, or nothing on file to tell', () => {
+  const wants = { options: optionWants({ features: ['awd', 'sunroof', 'leather', 'heated-seats', '3rd-row', 'towing', 'fuel-efficient'] }) };
+  const car = details => carOptions({ title: '2026 Range Rover Sport P460e Dynamic SE', details }, wants);
+  const states = result => Object.fromEntries(result.options.map(option => [option.label, option.state]));
+  const full = car({ drivetrain: '4WD', seats: '5', fuel_type: 'Plug-in hybrid', interior_color: 'Ebony Windsor leather',
+    features: ['Panoramic roof', 'Heated and cooled front seats', 'Meridian sound'] });
+  assert.deepEqual(states(full), { 'AWD / 4WD': 'has', Sunroof: 'has', 'Leather seats': 'has', 'Heated seats': 'has', 'Third row': 'not_listed',
+    'Towing package': 'not_listed', 'Good fuel economy': 'has' });
+  assert.equal(full.on_file, true);
+  assert.deepEqual(full.options.map(option => option.label), wants.options.asked.map(option => option.label), 'in the order they asked');
+
+  // Nothing on file: only what the title or a detail settles.
+  const bare = car({});
+  assert.equal(bare.on_file, false);
+  assert.deepEqual(Object.values(states(bare)), Array(7).fill('unknown'));
+  assert.deepEqual(Object.entries(states(car({ seats: '5 seats', drivetrain: 'FWD' }))).filter(([, state]) => state === 'not_listed').map(([label]) => label),
+    ['AWD / 4WD', 'Third row']);
+
+  // Near misses that are not the option.
+  const near = car({ drivetrain: 'AWD', features: ['Leather-wrapped steering wheel', 'Leatherette seats', 'Heated steering wheel', 'Heated mirrors', 'Tow hooks', 'Panoramic View Monitor'] });
+  assert.deepEqual(Object.entries(states(near)).filter(([, state]) => state === 'has').map(([label]) => label), ['AWD / 4WD']);
+});
+
+test('a named package and a panoramic roof tick only when the car\'s options name them', () => {
+  const wants = { options: optionWants({ preferred_makes: 'GLC 350e with the Driver Assistance Package and a panoramic roof' }) };
+  const check = features => Object.fromEntries(carOptions({ title: '2027 Mercedes-Benz GLC 350e 4MATIC', details: { features } }, wants).options
+    .map(option => [option.label, option.state]));
+  // Blind-spot and braking aids are standard on cars without the package, and a
+  // plain sunroof or a panoramic camera is not a panoramic roof.
+  assert.deepEqual(check(['Blind Spot System', 'Anti Collision System', 'Lane Keep Assist', 'Sunroof', 'Panoramic View Monitor']),
+    { 'Panoramic roof': 'not_listed', 'Driver Assistance Package': 'not_listed' });
+  // As a VIN decode names them.
+  assert.deepEqual(check(['Driver Assistance Package', 'Exclusive Trim', 'Panorama Sunroof']),
+    { 'Panoramic roof': 'has', 'Driver Assistance Package': 'has' });
+  // Close enough to be the same package; a line that doesn't say package is a feature, not the package.
+  assert.equal(check(['Driving Assistance Plus Package'])['Driver Assistance Package'], 'has');
+  for (const line of ['Driver Assist Features', 'Active Driver Assist', 'Driver Attention Assist']) {
+    assert.equal(check([line])['Driver Assistance Package'], 'not_listed', line);
+  }
+  const night = { options: optionWants({ features_other: 'Night Package' }) };
+  assert.deepEqual(['Night Package', 'Night vision'].map(line => carOptions({ title: 'Car', details: { features: [line] } }, night).options[0].state), ['has', 'not_listed']);
+});
+
+test('the option checks read a VIN decode\'s wording, and a tow rating or parking aid is no towing package', () => {
+  const wants = { options: optionWants({ features: ['towing', 'power-liftgate', 'premium-audio', 'camera-360'] }) };
+  const state = features => Object.fromEntries(carOptions({ title: 'Car', details: { features } }, wants).options.map(option => [option.key, option.state]));
+  assert.deepEqual(state(['Towing Package - 2000 Lbs', 'Power Closing Liftgate', 'Premium Speakers', '3D View Parking Device']),
+    { towing: 'has', 'power-liftgate': 'has', 'premium-audio': 'has', 'camera-360': 'has' });
+  assert.equal(state(['2,000-Lb Towing Capacity, Additional Equipment Required.', 'Trailer Assist', 'Tow hooks'])['towing'], 'not_listed');
+  assert.equal(state(['Trailer Hitch'])['towing'], 'has');
 });
