@@ -366,11 +366,12 @@ test('a dropped car leaves the first emails at handoff, and the buyer can\'t pic
   const { pg, sql } = await database(t);
   const id = await deal(pg);
   const dealId = (await pg.query('SELECT id FROM deals WHERE onboarding_id = $1', [id])).rows[0].id;
-  const draft = (dealer, ranks) => pg.query(`INSERT INTO dealer_email_drafts (id, deal_id, dealer_name, listing_ranks, to_email, subject, body)
-    VALUES ($1, $2, $3, $4, 'sales@dealer.example', 'Price', 'Hello')`, [crypto.randomUUID(), dealId, dealer, ranks]);
-  await draft('Zzyzx Motors', [1]);
-  await draft('Two Car Motors', [1, 2]);
-  await draft('Sample Honda', [2]);
+  // Each saved a minute apart: handoff lists them by when they were saved, and ids are random.
+  const draft = (dealer, ranks, hoursAgo) => pg.query(`INSERT INTO dealer_email_drafts (id, deal_id, dealer_name, listing_ranks, to_email, subject, body, created_at)
+    VALUES ($1, $2, $3, $4, 'sales@dealer.example', 'Price', 'Hello', $5)`, [crypto.randomUUID(), dealId, dealer, ranks, at(hoursAgo)]);
+  await draft('Zzyzx Motors', [1], 1.05);
+  await draft('Two Car Motors', [1, 2], 1.03);
+  await draft('Sample Honda', [2], 1.01);
   // A second written price, so the deal stays in Quotes in once the RAV4 goes.
   await pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents) VALUES ($1, 'quote', 'duet-deals', 'Sample Honda', $2, 3500000)`, [id, VIN_B]);
   await pg.query(`INSERT INTO buyer_updates (onboarding_id, actor, status, body, ready_for_pick, posted_at) VALUES ($1, 'mason', 'posted', 'Pick one', true, now())`, [id]);
