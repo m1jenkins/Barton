@@ -126,6 +126,8 @@ Failures store only the SMTP error code (`Intake email failed (EAUTH)`), never t
 
 Until now no email reached a buyer automatically. Mason decided on November 13, 2026 that fixed lifecycle emails go out on their own. Each one is a template personalized with the buyer's own answers. Deal-specific updates (prices, dealers) are still sent by hand.
 
+The welcome email's "What you asked for" and the Deal Tracker's search details repeat the buyer's answers back. The intake stores a choice as the form's option value (`finance`, `1-month`, `30k-45k`), so `answerText` and `ANSWER_LABELS` in `api/_lib/intake-email.js` turn each into words ("Financing", "Within a month") before a buyer sees it (November 30, 2026). The ops dashboard uses the same words; the paid-intake email to Mason still shows answers as stored. A new option value on the intake form needs its words added there.
+
 | Template | Queued | Sent |
 | --- | --- | --- |
 | `welcome` | By `POST /api/onboarding`, in the intake transaction | Right after commit |

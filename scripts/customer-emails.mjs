@@ -37,6 +37,17 @@ export const SAMPLE_BUYERS = Object.freeze({
       }
     }
   },
+  stored: {
+    // The choices as the intake stores them: the form's option values (buying/intake.js formValues).
+    label: '$395 plan, answers as the intake stores them',
+    row: {
+      tier_id: 'full_service', name: 'Dana Whitfield', city: '78701',
+      fields: {
+        preferred_makes: 'Mazda CX-5', vehicle_type: 'suv', condition: 'new', budget: '$36,000', payment_method: 'finance',
+        trade_in: 'yes', timeline: '1-month', search_radius: 'Within 250 miles'
+      }
+    }
+  },
   pro: {
     label: 'Pro plan',
     row: {

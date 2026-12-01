@@ -1,4 +1,4 @@
-import { SEARCH_FIELDS, display, oneLine } from '../intake-email.js';
+import { SEARCH_FIELDS, answerText, display, oneLine } from '../intake-email.js';
 import * as welcome from './welcome.js';
 import * as whatToExpect from './what-to-expect.js';
 import * as dealDone from './deal-done.js';
@@ -54,7 +54,8 @@ export function buyerFromRow(row) {
     tradeInYes: /^yes/i.test(display(fields.trade_in)),
     paying: payingFrom(display(fields.payment_method)),
     recap: [
-      ...RECAP_KEYS.map(key => [LABELS.get(key), short(fields[key])]),
+      // A choice stored as an option code ("finance", "1-month") is shown in words.
+      ...RECAP_KEYS.map(key => [LABELS.get(key), short(answerText(key, fields[key]))]),
       ['Where you are', short(row.city, 80)]
     ].filter(([, value]) => value)
   };

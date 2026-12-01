@@ -88,6 +88,24 @@ test('plans get their own copy', () => {
   assert.match(cash.html, /&#10005;/);
 });
 
+test('choices stored as the form\'s option codes are repeated back in words', () => {
+  const buyer = buyerFromRow(SAMPLE_BUYERS.stored.row);
+  assert.deepEqual(buyer.recap, [
+    ['Car', 'Mazda CX-5'], ['Vehicle type', 'SUV or crossover'], ['New or used', 'New'], ['All-in budget', '$36,000'],
+    ['Paying', 'Financing'], ['Trade-in', 'Yes'], ['Timing', 'Within a month'], ['How far', 'Within 250 miles'], ['Where you are', '78701']
+  ]);
+  const welcome = renderCustomerEmail('welcome', buyer);
+  for (const code of ['finance\n', '1-month', ': suv', ': new\n', ': yes\n']) assert.ok(!welcome.text.includes(code), code);
+  assert.match(welcome.text, /Paying: Financing/);
+  // The codes still steer the email: a loan tip, and the trade-in note for a firm yes.
+  assert.deepEqual([buyer.paying, buyer.hasTradeIn, buyer.tradeInYes], ['finance', true, true]);
+  // An older form's budget range, "other", and an answer in the buyer's own words.
+  const recap = fields => Object.fromEntries(buyerFromRow({ tier_id: 'concierge', name: 'Sam', city: '', fields }).recap);
+  assert.deepEqual(recap({ budget: '30k-45k', payment_method: 'undecided', trade_in: 'no', timeline: 'flexible', condition: 'cpo' }),
+    { 'All-in budget': '$30,000 to $45,000', Paying: 'Not sure yet', 'Trade-in': 'No', Timing: 'No rush', 'New or used': 'Certified pre-owned' });
+  assert.deepEqual(recap({ budget: 'other', timeline: 'Before school starts', payment_method: 'Cash' }), { Timing: 'Before school starts', Paying: 'Cash' });
+});
+
 test('buyer text is escaped and private answers never reach the email', () => {
   const awkward = renderCustomerEmail('welcome', buyerFromRow(SAMPLE_BUYERS.awkward.row));
   assert.doesNotMatch(awkward.html, /<script>|<b>O/);
@@ -384,7 +402,8 @@ const TODAY = Object.freeze({
 function snapshot(template, options) {
   const hash = createHash('sha256');
   for (const [key, sample] of Object.entries(SAMPLE_BUYERS)) {
-    if (key === 'privateClient') continue;
+    // Samples added since the snapshot was taken have their own tests.
+    if (key === 'privateClient' || key === 'stored') continue;
     const { subject, preheader, text, html } = renderCustomerEmail(template, buyerFromRow(sample.row), { reviewUrl: SAMPLE_REVIEW_URL, ...options });
     hash.update(JSON.stringify([subject, preheader, text, html]));
   }

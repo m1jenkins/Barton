@@ -3,7 +3,7 @@
 // where each car stands with its dealer, worked out from the deal's log, first
 // emails and Dealer Texts. Pure functions: no database, no HTML.
 
-import { display, oneLine } from './intake-email.js';
+import { answerText, display, oneLine } from './intake-email.js';
 import { agreedOffer, bestPrices, dealerKey, droppedAfter } from './deal-view.js';
 
 const time = value => new Date(value).getTime();
@@ -114,28 +114,10 @@ function budgetCents(text) {
   return amounts.length ? Math.round(Math.max(...amounts) * 100) : null;
 }
 
-// The intake stores a choice as the form's own option value ("finance",
-// "1-month", "30k-45k"), from the chat and the older form alike. These are the
-// words shown for each; an answer that isn't one of them is shown as written.
-export const ANSWER_LABELS = Object.freeze({
-  condition: { new: 'New', used: 'Used', cpo: 'Certified pre-owned', open: 'New or used' },
-  payment_method: { finance: 'Financing', cash: 'Cash', lease: 'Lease', undecided: 'Not sure yet' },
-  trade_in: { yes: 'Yes', no: 'No trade-in', maybe: 'Maybe' },
-  timeline: { asap: 'As soon as possible', '2-weeks': 'Within 2 weeks', '1-month': 'Within a month', flexible: 'No rush' },
-  vehicle_type: { sedan: 'Sedan', suv: 'SUV', truck: 'Truck', coupe: 'Coupe', minivan: 'Minivan', wagon: 'Wagon or hatchback', ev: 'Electric', luxury: 'Luxury', unsure: 'Not sure of the type' },
-  primary_use: { daily: 'Daily commute', family: 'Family vehicle', weekend: 'Weekend car', work: 'Work or hauling', 'first-car': 'First car', multiple: 'Several uses' },
-  budget: {
-    'under-20k': 'Under $20,000', '20k-30k': '$20,000 to $30,000', '30k-45k': '$30,000 to $45,000', '45k-60k': '$45,000 to $60,000',
-    '60k-80k': '$60,000 to $80,000', '80k-100k': '$80,000 to $100,000', '100k-150k': '$100,000 to $150,000', '150k-plus': '$150,000 or more', other: ''
-  }
-});
+// One answer in words (answerText), plus the form's mileage box, which holds bare digits.
 function answer(fields, key) {
-  const text = oneLine(display(fields[key]));
-  const labels = ANSWER_LABELS[key];
-  if (labels && Object.hasOwn(labels, text.toLowerCase())) return labels[text.toLowerCase()];
-  // The form's mileage box holds bare digits.
-  if (key === 'max_mileage' && /^\d{4,7}$/.test(text)) return `Under ${Number(text).toLocaleString('en-US')} mi`;
-  return text;
+  const text = answerText(key, fields[key]);
+  return key === 'max_mileage' && /^\d{4,7}$/.test(text) ? `Under ${Number(text).toLocaleString('en-US')} mi` : text;
 }
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 
@@ -157,7 +139,7 @@ export function buyerWants(row) {
   const radius = /(\d[\d,]*)\s*(?:mi\b|miles?\b)/i.exec(get('search_radius'))?.[1];
   const maxMiles = /flexible|any/i.test(get('max_mileage')) ? null : amount(get('max_mileage'));
   const facts = [
-    ['Car', joined(get('preferred_makes'), get('vehicle_type'))],
+    ['Car', joined(get('preferred_makes'), /^unsure$/i.test(oneLine(display(fields.vehicle_type))) ? '' : get('vehicle_type'))],
     ['New or used', get('condition')],
     ['Model years', years],
     ['Max mileage', get('max_mileage')],

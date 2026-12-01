@@ -43,6 +43,28 @@ export const SEARCH_FIELDS = Object.freeze([
   ['consultation_questions', 'Consultation questions'],
   ['notes', 'Anything else']
 ]);
+// The intake stores a choice as the form's own option value ("finance",
+// "1-month", "30k-45k"), from the chat and the older form alike. These are the
+// words shown for each, to the buyer (welcome email, Deal Tracker) and on the ops
+// dashboard. The paid-intake email to Mason shows the answers exactly as stored.
+export const ANSWER_LABELS = Object.freeze({
+  condition: { new: 'New', used: 'Used', cpo: 'Certified pre-owned', open: 'New or used' },
+  payment_method: { finance: 'Financing', cash: 'Cash', lease: 'Lease', undecided: 'Not sure yet' },
+  trade_in: { yes: 'Yes', no: 'No', maybe: 'Maybe' },
+  timeline: { asap: 'As soon as possible', '2-weeks': 'Within 2 weeks', '1-month': 'Within a month', flexible: 'No rush' },
+  vehicle_type: {
+    sedan: 'Sedan', suv: 'SUV or crossover', truck: 'Truck', coupe: 'Coupe or sports car', minivan: 'Minivan',
+    wagon: 'Wagon or hatchback', ev: 'Electric', luxury: 'Luxury', unsure: 'Not sure yet'
+  },
+  primary_use: { daily: 'Daily commute', family: 'Family vehicle', weekend: 'Weekend car', work: 'Work or hauling', 'first-car': 'First car', multiple: 'Several uses' },
+  budget: {
+    'under-20k': 'Under $20,000', '20k-30k': '$20,000 to $30,000', '30k-45k': '$30,000 to $45,000', '45k-60k': '$45,000 to $60,000',
+    '60k-80k': '$60,000 to $80,000', '80k-100k': '$80,000 to $100,000', '100k-150k': '$100,000 to $150,000', '150k-plus': '$150,000 or more',
+    // "Other" sends the buyer's own words in budget_other.
+    other: ''
+  }
+});
+
 const KNOWN_FIELDS = new Set([...SEARCH_FIELDS.map(([key]) => key), 'contact_preference']);
 
 export function intakeEmailSettings(environment = process.env) {
@@ -72,6 +94,14 @@ export const escapeHtml = value => String(value).replace(/[&<>"']/g, character =
 ));
 export const oneLine = value => String(value ?? '').replace(/\s+/g, ' ').trim();
 export const display = value => Array.isArray(value) ? value.join(', ') : String(value ?? '').trim();
+
+// One intake answer in words: an option code, exactly as the form sends it,
+// becomes its label; anything else stays as the buyer wrote it.
+export function answerText(key, value) {
+  const text = oneLine(display(value));
+  const labels = ANSWER_LABELS[key];
+  return labels && Object.hasOwn(labels, text) ? labels[text] : text;
+}
 
 export function centralTime(value) {
   if (!value) return '';

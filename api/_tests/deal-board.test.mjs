@@ -77,13 +77,13 @@ test('answers stored as the form\'s option codes are shown in words and still se
     primary_use: 'family', search_radius: 'Within 250 miles'
   }));
   assert.deepEqual(Object.fromEntries(wants.facts.map(fact => [fact.label, fact.value])), {
-    Car: 'Mazda CX-5 · SUV', 'New or used': 'New', 'Model years': '2023 or newer', 'Max mileage': 'Under 60,000 mi',
+    Car: 'Mazda CX-5 · SUV or crossover', 'New or used': 'New', 'Model years': '2023 or newer', 'Max mileage': 'Under 60,000 mi',
     'All-in budget': '$30,000 to $45,000', 'How far': 'Within 250 miles · from 78701', Timing: 'Within a month', Paying: 'Financing',
     'Trade-in': 'Maybe · 2018 Honda Civic · 70,000 mi'
   });
   assert.deepEqual(wants.notes, [{ label: 'What it needs to do', value: 'Family vehicle' }]);
   assert.deepEqual(wants.limits, { max_mileage: 60000, budget_cents: 4500000, min_year: 2023, radius_miles: 250 });
-  assert.equal(buyerWants(intake({ trade_in: 'no', trade_vehicle: 'ignored' })).facts[1].value, 'No trade-in');
+  assert.equal(buyerWants(intake({ trade_in: 'no', trade_vehicle: 'ignored', vehicle_type: 'unsure' })).facts[1].value, 'No');
   assert.equal(buyerWants(intake({ budget: '150k-plus' })).limits.budget_cents, null, '"or more" is no cap');
   // Without units there is no limit to flag a car against.
   assert.deepEqual(buyerWants(intake({ search_radius: '2 hours', max_mileage: '60' })).limits, { max_mileage: null, budget_cents: null, min_year: null, radius_miles: null });
