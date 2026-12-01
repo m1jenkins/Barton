@@ -157,6 +157,38 @@ What was done or checked the day after the pull:
 - **Unused verification token.** It is a DNS TXT token held by the Google Workspace account, and the record is still in DNS. It is probably the Workspace domain verification. Leave it: removing it gains nothing. The property itself stays verified by the record named in the [brand search doc](2026-11-07-brand-search-visibility.md).
 - **Roundup outreach.** Targets and pitch templates are in [2026-11-28-roundup-outreach.md](2026-11-28-roundup-outreach.md). Nothing was sent.
 
+## Check, November 30, 2026
+
+Read in the same browser on November 30 (data through Nov 29). Read only: nothing was requested, validated or changed.
+
+**Clicks keep rising.** Nov 23–29: 36 clicks, 5,150 impressions. Nov 29 had 9 clicks, the best day so far. The service and competitor pages carry it: homepage 11 clicks (position 20.9), `compare-car-buying-services.html` 7 (7.0), `delivrd-review.html` 3 (8.1), `caredge-alternatives.html` 1 (6.4). [OBSERVED]
+
+**The price guides lost their positions on November 23.** US only, price-guide pages:
+
+| Query | Nov 16–22 | Nov 23–29 |
+|---|---|---|
+| All price-guide queries | 2,120 impressions @ 33.3 | 1,620 @ 78.2 |
+| toyota corolla prices | 227 @ 11.2 | 4 @ 76.8 |
+| mazda cx-5 price | 106 @ 9.3 | 6 @ 81.2 |
+| toyota rav4 price | 184 @ 21.0 | 55 @ 90.7 |
+| kia sportage price | 158 @ 22.1 | 39 @ 87.1 |
+| toyota camry price | 69 @ 19.1 | 44 @ 94.9 |
+
+[OBSERVED] Daily, all countries, the guides went from position 19–33 (Nov 17–20) to a spike of 815–920 impressions at about 24 (Nov 21–22), then 260–415 at 55–65 from Nov 23. The car-vs-car pages fell the same day (171 @ 48 → 65 @ 74) and were back at 48–53 by Nov 27–29. The Overview's "517% more impressions" notice for the Corolla guide is the Nov 21–22 spike (187 and 274 impressions at 12–15), not a recovery: it has run 20–40 a day at about 80 since.
+
+**The November 22–23 redesign did not cause it.** URL Inspection gives the last crawl of the Corolla, CX-5 and RAV4 guides as November 20, before `351e63b` (text cut, Nov 22) and `6da9b19` (dashboard, Nov 23) deployed. Google is still ranking the earlier pages. The vs pages also dropped without a content change. [OBSERVED] The likely causes overlap and can't be separated yet [HYPOTHESIS]: the [November 2026 core update](https://searchengineland.com/google-november-2026-core-update-rollout-is-now-complete-502268) (Nov 10–24) finishing, and the trial rankings new pages get in their first week ending. The guides launched on Nov 15–16, inside the rollout, so there is no clean baseline. Google's advice is to wait a full week after an update completes, so compare from December 1 on.
+
+The redesign hasn't been judged yet; Google sees it at its next crawl. At the re-measure, re-inspect those three guides and note the new crawl date, so changes after it can be told apart from the update.
+
+The November 28 card figure for "toyota corolla prices" (220 impressions at 9.3) came from an earlier window. The decision not to change titles still stands, for a different reason now: the guide isn't ranking high enough for its title to matter.
+
+**Other changes:**
+
+- `honda-civic-price.html` earned 3 clicks from Nov 16–21, then dropped to 1 impression after Nov 22. It is still indexed.
+- **Page indexing** (report updated Nov 26): 102 indexed, 43 not. "Crawled – currently not indexed" is 11: ten problems pages crawled Nov 28, plus `/new-braunfels`. "Discovered – currently not indexed" is 11: LA, Seattle, `cheapest-new-pickup-trucks.html`, five problems pages (Model Y, Camry, Corolla, Tacoma, Tundra), the two blog posts and `policy.html`. URL Inspection shows two of the ten crawled problems pages (Civic, Ram 1500) already indexed, so the report lags; the other eight weren't checked. Internal links to the indexed and unindexed problems pages are the same (their price guide and `blog.html`).
+- **LA and Seattle** are still uncrawled after the Nov 28 requests. Today LA reads "URL is unknown to Google" and Seattle "Discovered – currently not indexed" with the sitemap as referrer, the reverse of the Nov 28 reading. Don't request again.
+- **"caredge alternatives"** impressions fell 100% (Overview notice). The automated source has stopped, which fits the noise reading above.
+
 ## Re-measure
 
 On or after **December 27, 2026**, pull the same views: Pages (unfiltered, for clicks), US queries, the comparison page's US queries, and the Generative AI report. Set aside the automated CarEdge query and the persona prompts before comparing.
