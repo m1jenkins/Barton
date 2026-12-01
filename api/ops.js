@@ -1,4 +1,5 @@
 import { blobStore, documentSettings, readDocument, sendDocument } from './_lib/buyer-documents.js';
+import { askClaude, claudeTaskSettings, retryRequest } from './_lib/claude-requests.js';
 import { database } from './_lib/db.js';
 import { HttpError, header, readRawBody, requestUrl, withApiErrors } from './_lib/http.js';
 import { dealTrackerSettings, linkUrl } from './_lib/deal-tracker.js';
@@ -24,6 +25,9 @@ import {
 // With the Deal Tracker on, POST with tracker=<post|approve|discard|retract|revoke|restore|reissue|clear_pick>,
 // deal=<intake ID> and, per update, update=<id> works its panel on the deal page.
 // clear_pick takes pick=<id>. GET ?document=<id> downloads a Buyer Document (any deal's).
+// With Tell Claude on (CLAUDE_TASK_URL and CLAUDE_TASK_TOKEN), POST with claude=ask,
+// deal=<intake ID> and words saves a Claude request and starts the cloud task for it;
+// claude=retry with request=<id> starts it again (docs/implementation-operations.md, "Tell Claude").
 // GET ?deal=<intake ID>&photo=<rank>.<n> passes through one of a car's listing photos
 // (n from 0), fetched from the URL car search stored, for the cards on the deal's page.
 export const config = { maxDuration: 20 };
@@ -65,7 +69,7 @@ const DOCUMENT_ERRORS = Object.freeze({
 
 // documentStore: the Blob store, for tests; by default built from documentSettings.
 // createTransport: SMTP transport factory, for tests; by default smtpTransport.
-// fetchImpl: fetch for listing photos, for tests.
+// fetchImpl: fetch for listing photos and for starting the Tell Claude task, for tests.
 export function opsHandler({
   environment = process.env, getDatabase = database, now = () => Date.now(),
   documentStore = null, createTransport = smtpTransport, fetchImpl = fetch
@@ -152,6 +156,17 @@ export function opsHandler({
       if (!authed) return signInPage(401, { dealId: normalizeDealId(form.get('deal')) });
 
       const sql = getDatabase();
+      if (form.has('claude')) {
+        const dealId = (form.get('deal') || '').toLowerCase();
+        if (!UUID.test(dealId)) throw new HttpError(400, 'invalid_deal', 'deal must be an intake ID');
+        const options = { settings: claudeTaskSettings(environment), fetchImpl, now: currentNow };
+        const action = form.get('claude');
+        const result = action === 'ask' ? await askClaude(sql, dealId, form.get('words'), options)
+          : action === 'retry' ? await retryRequest(sql, dealId, Number(form.get('request')), options)
+            : { error: 'Unknown request' };
+        if (result.error) return send(res, 400, renderMessage('Not sent', `${result.error}. Go back and try again.`));
+        return send(res, 303, null, { Location: `/api/ops?deal=${dealId}#claude` });
+      }
       if (form.has('tracker')) {
         if (!tracker) return send(res, 404, renderMessage('Not found', 'The Deal Tracker is off.'));
         const dealId = form.get('deal') || '';
@@ -213,8 +228,11 @@ export function opsHandler({
     }
     if (dealId != null) {
       if (!UUID.test(dealId)) return send(res, 404, renderMessage('No such deal', 'That link does not match a deal.'));
-      const detail = await loadDeal(sql, dealId.toLowerCase(), { tracker: Boolean(tracker) });
+      // Tell Claude set up wrong shows the reason on the page; its table isn't read.
+      const claude = claudeTaskSettings(environment);
+      const detail = await loadDeal(sql, dealId.toLowerCase(), { tracker: Boolean(tracker), claude: Boolean(claude && !claude.error) });
       if (!detail) return send(res, 404, renderMessage('No such deal', 'That link does not match a deal.'));
+      if (claude?.error) detail.claude = { error: claude.error };
       if (detail.tracker?.link) detail.tracker.url = linkUrl(tracker, detail.deal.onboarding_id, detail.tracker.link.version);
       return send(res, 200, renderDeal(detail, currentNow));
     }

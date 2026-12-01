@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buyerWants, carBoard, carColor, carFlags, carOptions, colorWants, optionWants, packagesIn } from '../_lib/deal-board.js';
+import { WANT_KEYS, buyerWants, carBoard, carColor, carFlags, carOptions, colorWants, optionWants, packagesIn, wantAnswers } from '../_lib/deal-board.js';
 
 // What a deal's page on the ops dashboard leads with (api/_lib/deal-board.js):
 // the buyer's intake answers, their colors read into swatches, the checks that
@@ -87,6 +87,72 @@ test('answers stored as the form\'s option codes are shown in words and still se
   assert.equal(buyerWants(intake({ budget: '150k-plus' })).limits.budget_cents, null, '"or more" is no cap');
   // Without units there is no limit to flag a car against.
   assert.deepEqual(buyerWants(intake({ search_radius: '2 hours', max_mileage: '60' })).limits, { max_mileage: null, budget_cents: null, min_year: null, radius_miles: null });
+});
+
+const change = (hoursAgo, itemized, extra = {}) => ({ kind: 'wants_changed', actor: 'claude', itemized, occurred_at: new Date(Date.UTC(2026, 11, 1, 12) - hoursAgo * 3600000).toISOString(), ...extra });
+
+test('a wants change lays a new answer over the intake, and the limits and colors follow it', () => {
+  const row = intake({ colors: 'White only', budget: '$38,000', max_mileage: 'Under 40,000 mi', notes: 'Likes the XLE', trade_in: 'no' });
+  const events = [
+    change(5, { colors: 'Gray or blue now, still no white' }),
+    change(3, { budget: '$42,000', notes: null }),
+    // Not a wants change: ignored.
+    { kind: 'note', actor: 'mason', itemized: { colors: 'Red' }, occurred_at: new Date().toISOString() },
+    // Not a key a change may set: ignored, so a change can't reach contact details.
+    change(2, { email: 'leak@example.test', delivery_address: '9 Hidden Rd', trade_identifier: 'PLATE-9' })
+  ];
+  const wants = buyerWants(row, events);
+  assert.deepEqual(names(wants.colors.wanted), ['Gray', 'Blue']);
+  assert.deepEqual(names(wants.colors.avoided), ['White']);
+  assert.equal(wants.colors.text, 'Gray or blue now, still no white');
+  assert.deepEqual(wants.colors.changed, { at: events[0].occurred_at, actor: 'claude', was: 'White only' });
+  const budget = wants.facts.find(fact => fact.label === 'All-in budget');
+  assert.deepEqual(budget, { label: 'All-in budget', value: '$42,000', changed: { at: events[1].occurred_at, actor: 'claude', was: '$38,000' } });
+  assert.equal(wants.limits.budget_cents, 4200000);
+  assert.deepEqual(wants.facts.find(fact => fact.label === 'Max mileage'), { label: 'Max mileage', value: 'Under 40,000 mi' }, 'unchanged lines carry no mark');
+  // A null takes a key back to the intake: notes had only the intake's answer, so nothing changed.
+  assert.deepEqual(wants.notes, [{ label: 'Anything else', value: 'Likes the XLE' }]);
+  const everything = JSON.stringify(wants);
+  for (const hidden of ['leak@example.test', 'Hidden Rd', 'PLATE-9']) assert.ok(!everything.includes(hidden), hidden);
+  // The intake row itself is left as it was.
+  assert.equal(row.fields.colors, 'White only');
+});
+
+test('the latest change to a key wins, a null puts it back, and a cleared line shows what it was', () => {
+  const row = intake({ colors: 'White only', dealbreakers: 'No accidents', max_mileage: 'Under 40,000 mi' });
+  const wants = buyerWants(row, [
+    // Newest first, the way the page loads its log: order by time, not by position.
+    change(1, { colors: null, max_mileage: 'Under 60,000 mi' }),
+    change(4, { colors: 'Any color but red', dealbreakers: '' }),
+    change(6, { max_mileage: 'Under 50,000 mi' })
+  ]);
+  assert.equal(wants.colors.text, 'White only');
+  assert.equal(wants.colors.changed, undefined, 'back to the intake answer: nothing to mark');
+  assert.equal(wants.facts.find(fact => fact.label === 'Max mileage').value, 'Under 60,000 mi');
+  assert.equal(wants.facts.find(fact => fact.label === 'Max mileage').changed.was, 'Under 40,000 mi', 'was is the intake answer');
+  assert.equal(wants.limits.max_mileage, 60000);
+  assert.deepEqual(wants.notes.find(note => note.label === 'Dealbreakers'),
+    { label: 'Dealbreakers', value: '', changed: { at: change(4, {}).occurred_at, actor: 'claude', was: 'No accidents' } });
+  // A colors answer added where the intake had none.
+  const added = buyerWants(intake({}), [change(1, { colors: 'Red', city: 'Dallas, TX', search_radius: 'Within 100 miles' })]);
+  assert.deepEqual(names(added.colors.wanted), ['Red']);
+  assert.equal(added.colors.changed.was, '');
+  assert.equal(added.facts.find(fact => fact.label === 'How far').value, 'Within 100 miles · from Dallas, TX');
+  assert.equal(added.limits.radius_miles, 100);
+  // A colors answer cleared.
+  assert.deepEqual(buyerWants(intake({ colors: 'Red' }), [change(1, { colors: '' })]).colors,
+    { text: '', any: false, wanted: [], avoided: [], interior: [], changed: { at: change(1, {}).occurred_at, actor: 'claude', was: 'Red' } });
+});
+
+test('wantAnswers lists every key a change may set, with the intake answer and the current one in words', () => {
+  const answers = wantAnswers(intake({ timeline: '1-month', colors: 'White', email: 'x@example.test', delivery_address: '12 Secret Lane' }),
+    [change(1, { colors: 'White or silver' })]);
+  assert.deepEqual(answers.map(answer => answer.key), Object.keys(WANT_KEYS));
+  assert.deepEqual(answers.find(answer => answer.key === 'timeline'), { key: 'timeline', line: 'Timing', intake: 'Within a month', now: 'Within a month' });
+  assert.deepEqual(answers.find(answer => answer.key === 'colors'), { key: 'colors', line: 'Colors', intake: 'White', now: 'White or silver' });
+  assert.deepEqual(answers.find(answer => answer.key === 'city'), { key: 'city', line: 'How far', intake: '78701', now: '78701' });
+  assert.ok(!JSON.stringify(answers).includes('Secret Lane'));
+  for (const key of ['email', 'phone', 'name', 'delivery_address', 'trade_identifier', 'consultation_questions']) assert.ok(!Object.hasOwn(WANT_KEYS, key), key);
 });
 
 test('answers with no firm limit set none, and an empty intake still renders', () => {

@@ -121,12 +121,99 @@ function answer(fields, key) {
 }
 const joined = (...parts) => parts.filter(Boolean).join(' · ');
 
+// ---------- Changes since the intake ----------
+
+// The intake keys a wants change may set (db/017, deal_events kind
+// 'wants_changed'), each with the line of "What they want" it feeds. Contact
+// details, the delivery address and the trade-in's VIN or plate are never among
+// them. `city` is where the search starts from, kept on the intake row itself.
+export const WANT_KEYS = Object.freeze({
+  preferred_makes: 'Car', vehicle_type: 'Car', condition: 'New or used', model_years: 'Model years', year_min: 'Model years',
+  max_mileage: 'Max mileage', budget: 'All-in budget', budget_other: 'All-in budget', search_radius: 'How far', city: 'How far',
+  timeline: 'Timing', payment_method: 'Paying', financing_status: 'Paying',
+  trade_in: 'Trade-in', trade_vehicle: 'Trade-in', trade_mileage: 'Trade-in', trade_condition: 'Trade-in',
+  colors: 'Colors', dealbreakers: 'Dealbreakers', needs: 'What it needs to do', primary_use: 'What it needs to do',
+  features: 'Features', features_other: 'Features', notes: 'Anything else'
+});
+// The longest new answer a change may give, in characters.
+export const MAX_WANT_LENGTH = 500;
+
+const intakeFields = row => (row.fields && typeof row.fields === 'object' && !Array.isArray(row.fields) ? row.fields : {});
+function itemizedOf(event) {
+  if (typeof event.itemized !== 'string') return event.itemized && typeof event.itemized === 'object' ? event.itemized : {};
+  try { return JSON.parse(event.itemized) ?? {}; } catch { return {}; }
+}
+
+// The intake row as it stands now: each wants_changed row in `events` laid over
+// the intake answers, oldest first, where a null puts a key back to the intake's
+// own answer. Other kinds of row, and keys not in WANT_KEYS, are ignored. Also
+// returns, per line of the page, the newest change that touched it.
+function withChanges(row, events) {
+  const changes = (events ?? []).filter(event => event?.kind === 'wants_changed')
+    .sort((a, b) => time(a.occurred_at) - time(b.occurred_at) || Number(a.id ?? 0) - Number(b.id ?? 0));
+  const original = intakeFields(row);
+  const fields = { ...original };
+  let city = row.city;
+  const touched = new Map();
+  for (const event of changes) {
+    for (const [key, value] of Object.entries(itemizedOf(event))) {
+      if (!Object.hasOwn(WANT_KEYS, key) || (value !== null && typeof value !== 'string')) continue;
+      if (key === 'city') city = value === null ? row.city : value;
+      else if (value === null) { if (Object.hasOwn(original, key)) fields[key] = original[key]; else delete fields[key]; }
+      else fields[key] = value;
+      touched.set(WANT_KEYS[key], { at: event.occurred_at, actor: event.actor ?? null });
+    }
+  }
+  return { row: { ...row, fields, city }, touched };
+}
+
+// The intake row with the changes since laid over it ({ ...row, fields, city }),
+// for whatever reads the answers as data, such as the car-search skill's GET.
+export const wantsNow = (row, events = []) => withChanges(row, events).row;
+
+// Every key a change may set, with the line it feeds, the intake's answer and
+// the answer now, both in words. What Claude reads before changing a line.
+export function wantAnswers(row, events = []) {
+  const now = withChanges(row, events).row;
+  const value = (source, key) => (key === 'city' ? oneLine(source.city) : answerText(key, intakeFields(source)[key]));
+  return Object.entries(WANT_KEYS).map(([key, line]) => ({ key, line, intake: value(row, key), now: value(now, key) }));
+}
+
+// What the buyer asked for: their intake answers with any changes since laid
+// over them (`events`, the deal's log; only its wants_changed rows count). A
+// line a change made different carries `changed`: when, by whom, and what it
+// was before. A line a change emptied stays, with an empty value, so the page
+// can say what it was.
+export function buyerWants(row, events = []) {
+  const { row: current, touched } = withChanges(row, events);
+  const wants = wantsFrom(current);
+  if (!touched.size) return wants;
+  const before = wantsFrom(row);
+  const mark = (lines, old) => {
+    const out = lines.map(line => {
+      const was = old.find(item => item.label === line.label)?.value ?? '';
+      return touched.has(line.label) && was !== line.value ? { ...line, changed: { ...touched.get(line.label), was } } : line;
+    });
+    for (const line of old) {
+      if (touched.has(line.label) && !lines.some(item => item.label === line.label)) {
+        out.push({ label: line.label, value: '', changed: { ...touched.get(line.label), was: line.value } });
+      }
+    }
+    return out;
+  };
+  const wasColors = before.colors?.text ?? '';
+  const colors = touched.has('Colors') && (wants.colors?.text ?? '') !== wasColors
+    ? { ...(wants.colors ?? colorWants('')), changed: { ...touched.get('Colors'), was: wasColors } }
+    : wants.colors;
+  return { ...wants, facts: mark(wants.facts, before.facts), notes: mark(wants.notes, before.notes), colors };
+}
+
 // What the buyer asked for, from their intake answers: the short facts, the
 // colors as swatches, the longer answers, and the limits a car can be checked
 // against. Built key by key, so contact details, the delivery address and the
 // trade-in's VIN or plate never reach the page.
-export function buyerWants(row) {
-  const fields = row.fields && typeof row.fields === 'object' && !Array.isArray(row.fields) ? row.fields : {};
+function wantsFrom(row) {
+  const fields = intakeFields(row);
   const get = key => answer(fields, key);
   const years = get('model_years') || (get('year_min') ? `${get('year_min')} or newer` : '');
   const trade = get('trade_in');

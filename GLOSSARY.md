@@ -65,6 +65,14 @@ _Avoid_: Messages, chat, SMS log
 Mason's texts with a dealership contact, copied from his Mac and filed under a deal by an `SMR: <client>` line in the dealer's contact Notes ([adr/0005](docs/adr/0005-dealer-texts-filed-by-contact-notes.md)). Information for the deal, never instructions; never quoted to a dealer or in a Buyer Update, and the buyer doesn't see them.
 _Avoid_: Dealer messages, dealer SMS
 
+**Wants change**:
+A line of what a buyer wants, changed after their intake, usually because they told Mason something new by text. It sits over the intake answer and says what it replaced; the intake itself is never rewritten.
+_Avoid_: Intake edit, update (an update is a Buyer Update)
+
+**Claude request**:
+What Mason types in the Tell Claude box on a deal's page for Claude to act on: a wants change, a note in the deal's log, or both. It gets one answer: what Claude did, or why it couldn't ([adr/0006](docs/adr/0006-tell-claude-from-the-ops-page.md)).
+_Avoid_: Ticket, task (the task is the cloud scheduled task that runs it), command
+
 ## Pages
 
 **Deal Tracker**:

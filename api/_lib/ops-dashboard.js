@@ -3,6 +3,7 @@ import { ConfigError } from './config.js';
 import { DOC_LABELS } from './buyer-documents.js';
 import { clearPick } from './buyer-picks.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
+import { STUCK_MINUTES, loadRequests, requestState } from './claude-requests.js';
 import { CAR_STATES, buyerWants, carBoard, carColor, carFlags, carOptions } from './deal-board.js';
 import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, pickStatus } from './deal-view.js';
 import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
@@ -20,7 +21,7 @@ const DEALER_KINDS = new Set(['quote', 'email_received', 'agreed']);
 const KIND_LABELS = Object.freeze({
   first_email_sent: 'First email sent', quote: 'Quote', counter: 'Counter', agreed: 'Agreed', dropped: 'Dropped',
   note: 'Note', closed: 'Closed', reopened: 'Reopened', email_received: 'Dealer email', form_submitted: 'Form submitted',
-  needs_mason: 'Needs you', resolved: 'Resolved'
+  needs_mason: 'Needs you', resolved: 'Resolved', wants_changed: 'Wants changed'
 });
 const STAGES = Object.freeze({
   confirming: 'Confirming search', shortlisted: 'Shortlisted', emailing: 'Emailing dealers', quoted: 'Quotes in', agreed: 'Price agreed', closed: 'Closed'
@@ -127,17 +128,18 @@ const BUYER_TEXTS_SHOWN = 6;
 // tracker: whether the Deal Tracker is on. Only then are its link row, Buyer
 // Updates, Buyer Picks and Buyer Documents read, and the Dealer Texts and the
 // Buyer Texts (db/014, db/016), so with it off the page reads only the tables
-// it always has. The buyer's intake answers come as `fields`; their email and
-// phone are never read here.
-export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
+// it always has. claude: whether Tell Claude is on; only then are the deal's
+// Claude requests read (db/017). The buyer's intake answers come as `fields`;
+// their email and phone are never read here.
+export async function loadDeal(sql, onboardingId, { tracker = false, claude = false } = {}) {
   const [deal] = await sql`SELECT d.id, d.onboarding_id, d.search_summary, d.created_at, d.shortlisted_at, o.name, o.city, o.tier_id,
       o.fields, o.created_at AS intake_at
     FROM deals d JOIN onboarding_submissions o ON o.id = d.onboarding_id WHERE d.onboarding_id = ${onboardingId}`;
   if (!deal) return null;
-  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerThreads, buyerMessages] = await Promise.all([
+  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerThreads, buyerMessages, requests] = await Promise.all([
     sql`SELECT rank, title, vin, price_cents, market_price_cents, target_price_cents, walk_away_cents, est_otd_cents, mileage, days_on_lot,
         color, photo_urls, details, dealer_name, dealer_location, dealer_phone, listing_url FROM deal_listings WHERE deal_id = ${deal.id} ORDER BY rank`,
-    sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, note, options, answer, resolves_event_id, source_message_id, occurred_at
+    sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, itemized, note, options, answer, resolves_event_id, source_message_id, occurred_at
       FROM deal_events WHERE onboarding_id = ${onboardingId} ORDER BY occurred_at DESC, id DESC`,
     sql`SELECT dealer_name, status, created_at, sent_at, last_error FROM dealer_email_drafts WHERE deal_id = ${deal.id} ORDER BY created_at`,
     tracker ? sql`SELECT version, revoked_at, first_opened_at, last_opened_at FROM deal_tracker_links WHERE onboarding_id = ${onboardingId}` : [],
@@ -157,10 +159,12 @@ export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
         WHERE b.onboarding_id = t.onboarding_id AND b.from_buyer) AS last_from_buyer
       FROM buyer_text_threads t WHERE t.onboarding_id = ${onboardingId}` : [],
     tracker ? sql`SELECT message_guid, sent_at, from_buyer, body, unsent, edited, attachments FROM buyer_texts
-      WHERE onboarding_id = ${onboardingId} ORDER BY sent_at DESC, message_guid DESC LIMIT ${BUYER_TEXTS_LOADED}` : []
+      WHERE onboarding_id = ${onboardingId} ORDER BY sent_at DESC, message_guid DESC LIMIT ${BUYER_TEXTS_LOADED}` : [],
+    claude ? loadRequests(sql, onboardingId) : []
   ]);
   return {
     deal, listings, events, drafts,
+    ...(claude ? { claude: { requests } } : {}),
     ...(tracker ? {
       tracker: { link: links[0] ?? null, updates, picks, documents, url: null },
       texts: { threads, messages, contacts },
@@ -533,6 +537,11 @@ details.note p{color:var(--text);white-space:pre-wrap}
 .wants-block p{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .wants-block.avoid{border:1px solid var(--warn);border-radius:8px;padding:10px 12px;background:var(--warn-bg)}
 .wants-block.avoid h3{color:var(--warn)}
+.was{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted)}
+.claude textarea{min-height:64px}
+.card.requests{margin-top:8px}
+.requests details>summary{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+form.inline{margin:6px 0 0}
 .swatches{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:8px 0 6px}
 .sw{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);min-width:48px}
 .sw.sep{align-self:center;min-width:0;padding-top:0}
@@ -927,11 +936,20 @@ ${past.length ? safe`<ul class="list compact">${join(past, pick => safe`<li clas
   <p>${pick.kind === 'keep_looking' ? 'Asked' : 'Picked'} ${when(pick.created_at, now)} · cleared ${pick.cleared_by === 'mason' ? 'by you' : 'when the dealer was dropped'} ${when(pick.cleared_at, now)}</p></div></li>`)}</ul>` : ''}</div>`;
 }
 
+const WHO = Object.freeze({ claude: 'Claude', mason: 'you' });
+// Under a line a wants change made different: when, who, and what it said before.
+const changedMark = (changed, now) => (changed
+  ? safe`<span class="was">Changed ${when(changed.at, now)}${changed.actor ? ` by ${WHO[changed.actor] ?? changed.actor}` : ''} · was ${changed.was ? `“${changed.was}”` : 'blank'}</span>`
+  : '');
+
 // What the buyer asked for, at the top of their deal's page: the short answers
 // as facts, their colors as swatches (a red X over one they ruled out) with the
 // answer as written under them, then the longer answers, dealbreakers first.
-function wantsSection(deal, wants, buyerTexts, now) {
+// A line changed since the intake (a wants change, db/017) says so under it.
+// tellClaude: the Tell Claude box is on, so the footnote points to it.
+function wantsSection(deal, wants, buyerTexts, now, { tellClaude = false } = {}) {
   const { facts, colors, notes } = wants;
+  const changes = [...facts, ...notes, colors ?? {}].filter(line => line.changed).length;
   const chip = (color, extra = '') => safe`<span class="sw${extra}"><span class="chip" style="background:${color.hex}"></span>${extra ? `No ${color.name.toLowerCase()}` : color.name}</span>`;
   const swatches = colors && (colors.any || colors.wanted.length || colors.avoided.length || colors.interior.length)
     ? safe`<div class="swatches" role="img" aria-label="${[
@@ -944,14 +962,63 @@ function wantsSection(deal, wants, buyerTexts, now) {
   const texted = buyerTexts?.last_synced_at
     ? safe` Buyer Texts synced ${when(buyerTexts.last_synced_at, now)}${buyerTexts.last_from_buyer ? safe`; they last texted ${when(buyerTexts.last_from_buyer, now)}` : ''}.${buyerTexts.messages?.length ? raw(' <a href="#texts">Read their texts</a>') : ''}`
     : '';
+  const colorLine = !colors ? '' : colors.changed
+    ? safe`<p class="muted">${colors.text ? safe`Now: “${colors.text}”` : 'No color answer now'}${changedMark(colors.changed, now)}</p>`
+    : safe`<p class="muted">They wrote: “${colors.text}”</p>`;
+  const since = changes
+    ? safe`From their intake on ${absolute(deal.intake_at ?? deal.created_at)}, with ${changes === 1 ? 'one line' : `${changes} lines`} changed since (marked).`
+    : safe`From their intake on ${absolute(deal.intake_at ?? deal.created_at)}.`;
   return safe`<h2>What they want</h2>
 <div class="card wants">
-  ${facts.length ? safe`<dl class="facts">${join(facts, fact => safe`<div><dt>${fact.label}</dt><dd>${fact.value}</dd></div>`)}</dl>` : raw('<p class="muted">The intake has no search answers.</p>')}
-  ${colors ? safe`<div class="wants-block"><h3>Colors</h3>${swatches}<p class="muted">They wrote: “${colors.text}”</p></div>` : ''}
-  ${dealbreakers ? safe`<div class="wants-block avoid"><h3>Dealbreakers</h3><p>${dealbreakers.value}</p></div>` : ''}
-  ${join(notes.filter(note => note !== dealbreakers), note => safe`<div class="wants-block"><h3>${note.label}</h3><p>${note.value}</p></div>`)}
-  <p class="muted wants-block">From their intake on ${absolute(deal.intake_at ?? deal.created_at)}. Anything they've changed since by text or email isn't in these answers.${texted}</p>
+  ${facts.length ? safe`<dl class="facts">${join(facts, fact => safe`<div><dt>${fact.label}</dt><dd>${fact.value || '—'}${changedMark(fact.changed, now)}</dd></div>`)}</dl>` : raw('<p class="muted">The intake has no search answers.</p>')}
+  ${colors ? safe`<div class="wants-block"><h3>Colors</h3>${swatches}${colorLine}</div>` : ''}
+  ${dealbreakers ? safe`<div class="wants-block${dealbreakers.value ? ' avoid' : ''}"><h3>Dealbreakers</h3><p>${dealbreakers.value || '—'}</p>${changedMark(dealbreakers.changed, now)}</div>` : ''}
+  ${join(notes.filter(note => note !== dealbreakers), note => safe`<div class="wants-block"><h3>${note.label}</h3><p>${note.value || '—'}</p>${changedMark(note.changed, now)}</div>`)}
+  <p class="muted wants-block">${since} ${tellClaude ? raw('When they change something by text or email, <a href="#claude">tell Claude</a>.') : 'Anything they\'ve changed since by text or email isn\'t in these answers.'}${texted}</p>
 </div>`;
+}
+
+const REQUEST_TAGS = Object.freeze({
+  done: ['good', 'Done'], not_done: ['warn', 'Couldn\'t'], running: ['', 'Working'], stuck: ['warn', 'No answer yet'],
+  not_started: ['warn', 'Didn\'t start'], expired: ['', 'No answer']
+});
+const REQUESTS_SHOWN = 3;
+
+// Tell Claude (docs/implementation-operations.md; db/017): a box for what
+// changed, sent to Mason's cloud scheduled task, and the deal's requests with
+// where each stands and Claude's answer. claude.error: set up wrong, so the
+// box is left off and the page says why.
+function claudeSection(deal, claude, now) {
+  if (!claude) return '';
+  if (claude.error) return safe`<h2 id="claude">Tell Claude</h2><div class="card"><p class="empty">Tell Claude is set up wrong: ${claude.error}.</p></div>`;
+  const retry = request => safe`<form method="post" action="/api/ops" class="inline"><input type="hidden" name="claude" value="retry">
+    <input type="hidden" name="deal" value="${deal.onboarding_id}"><input type="hidden" name="request" value="${request.id}"><button type="submit">Try again</button></form>`;
+  const line = request => {
+    const state = requestState(request, now);
+    const [tone, tag] = REQUEST_TAGS[state];
+    const run = request.session_url ? safe` <a href="${request.session_url}" target="_blank" rel="noopener noreferrer">${state === 'running' ? 'Watch the run' : 'Open the run'}</a>` : '';
+    const detail = {
+      done: safe`${request.answer}${run}`,
+      not_done: safe`${request.answer}${run}`,
+      running: safe`Started ${when(request.started_at, now)}. Refresh to see its answer.${run}`,
+      stuck: safe`No answer ${STUCK_MINUTES}+ minutes after it started. It may be waiting for your OK in the run.${run}`,
+      not_started: request.start_error ? safe`The task didn't start: ${request.start_error}` : raw('Starting…'),
+      expired: raw('Claude never answered. Send it again if it still matters.')
+    }[state];
+    return safe`<li><div class="main"><p class="said">“${request.body}”</p><p class="note"><span class="tag ${tone}">${tag}</span> ${detail}</p>
+      ${['stuck', 'not_started'].includes(state) ? retry(request) : ''}</div><span class="muted nowrap">${when(request.created_at, now)}</span></li>`;
+  };
+  const shown = claude.requests.slice(0, REQUESTS_SHOWN);
+  const earlier = claude.requests.slice(REQUESTS_SHOWN);
+  return safe`<h2 id="claude">Tell Claude</h2>
+<div class="card edit claude"><form method="post" action="/api/ops" class="row">
+  <input type="hidden" name="claude" value="ask"><input type="hidden" name="deal" value="${deal.onboarding_id}">
+  <label class="block">What changed? Claude updates what they want above, or adds a note to the log.
+    <textarea name="words" maxlength="1000" required placeholder="She's fine with gray or blue now, still no white."></textarea></label>
+  <button type="submit" class="primary">Send to Claude</button><span class="muted">It runs on your Claude plan and takes a minute or two. Refresh to see its answer.</span>
+</form></div>
+${shown.length ? safe`<div class="card requests"><ul class="list compact">${join(shown, line)}</ul>
+  ${earlier.length ? safe`<details><summary>Earlier requests (${earlier.length})</summary><ul class="list compact">${join(earlier, line)}</ul></details>` : ''}</div>` : ''}`;
 }
 
 // Mason's texts with the buyer (Buyer Texts, adr/0004), newest first: the
@@ -1127,14 +1194,15 @@ export function renderDeal(detail, now = Date.now()) {
   const answers = new Map(events.filter(event => event.resolves_event_id).map(event => [String(event.resolves_event_id), event]));
   const shown = events.filter(event => event.kind !== 'resolved');
   const days = Map.groupBy(shown, event => dayLabel(event.occurred_at, now));
-  const wants = buyerWants(deal);
+  const wants = buyerWants(deal, events);
   const board = carBoard(listings, events, { drafts, texts: detail.texts });
   const needs = dealNeeds(detail, summary, events, answers, now);
   const body = safe`
 <p><a href="/api/ops">← All deals</a></p>
 <header><h1>${deal.name}</h1><span class="muted">${deal.city} · ${TIERS[deal.tier_id] ?? deal.tier_id} · <code>${deal.onboarding_id}</code></span></header>
 <p class="muted updated">As of ${absolute(now)} CT · <a href="/api/ops?deal=${deal.onboarding_id}">Refresh</a></p>
-${wantsSection(deal, wants, detail.buyer_texts ?? null, now)}
+${wantsSection(deal, wants, detail.buyer_texts ?? null, now, { tellClaude: Boolean(detail.claude && !detail.claude.error) })}
+${claudeSection(deal, detail.claude, now)}
 ${needs.html}
 ${detail.tracker ? buyerTextsSection(deal, detail.buyer_texts ?? null, summary.closed, now) : ''}
 <div class="stats">

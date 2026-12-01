@@ -4,7 +4,9 @@
 // database built from db/*.sql and filled with made-up buyers and dealers: no
 // Neon, no secrets, no real names. The preview signs itself in, so every form
 // works and saves into that throwaway database. Car photos are the site's own
-// vehicle images, served through the page's real ?photo= route.
+// vehicle images, served through the page's real ?photo= route. Tell Claude is
+// on with a made-up task: Send saves a request into the throwaway database and
+// starts nothing, since every fetch stays inside this script.
 // npm run ops:preview, then open http://127.0.0.1:4182
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -17,7 +19,9 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PASSWORD = 'ops-preview-password-not-a-secret';
 const MIGRATIONS = ['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql', '003_checkout_offer_snapshot.sql',
   '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql', '007_deal_events.sql', '008_deal_events_per_car.sql',
-  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql'];
+  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql', '017_claude_requests.sql'];
+// A made-up Tell Claude task. fetchImpl answers it; nothing reaches Anthropic.
+const TASK_URL = 'https://api.anthropic.com/v1/claude_code/routines/trig_PREVIEW000/fire';
 // The made-up photo host, mapped to the site's own car photos.
 const PHOTO_HOST = 'https://photos.example/';
 const HOUR = 3600000;
@@ -126,6 +130,16 @@ async function seed(pg) {
   await buyerText('B-7', 7, true, 'Also we can pick up Saturday morning if that helps.');
   await pg.query(`INSERT INTO buyer_updates (onboarding_id, body, status, actor) VALUES ($1, $2, 'draft', 'car-negotiation')`,
     [sam.id, 'Two written prices are in. The RAV4 is the best so far at $36,400 out the door. Nothing to do on your side yet.']);
+  // Tell Claude: one request done (with the wants change it made), one it couldn't do, one still running.
+  const request = (body, hoursAgo, answer = null, done = null) => pg.query(`INSERT INTO claude_requests
+    (onboarding_id, body, created_at, started_at, session_url, answered_at, done, answer) VALUES ($1, $2, $3, $3, $4, $5, $6, $7)`,
+  [sam.id, body, at(hoursAgo), `https://claude.ai/code/session_preview${Math.round(hoursAgo * 100)}`, answer ? at(hoursAgo - 0.03) : null, done, answer]);
+  await request('Sam texted that gray is fine too if blue is hard to find', 38, 'Colors: white, silver or gray now, still no black. Kept the gray interior.', true);
+  await pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, itemized, note, source_message_id, occurred_at) VALUES ($1, 'wants_changed', 'claude', $2::jsonb, $3, 'claude-request:1', $4)`,
+    [sam.id, JSON.stringify({ colors: 'White, silver or gray, but not black. Gray interior if possible' }),
+      'Colors: “White, silver or gray, but not black. Gray interior if possible”', at(37.97)]);
+  await request('Drop Sample Honda, they won\'t give numbers', 6, 'I can only change what Sam wants or add a note. Drop the dealer under Update deal → Drop dealer.', false);
+  await request('They\'d go up to $40,000 for a Limited', 0.02);
 
   // A buyer whose search hasn't run, and a closed deal, so the front page has all three.
   await buyer(pg, 'Riley Example', '75201', {
@@ -145,6 +159,7 @@ export async function createOpsPreview() {
   const sql = tagged(pg);
   // A listing photo: the made-up host answers with one of the site's own car photos.
   const fetchImpl = async url => {
+    if (String(url) === TASK_URL) return new Response(JSON.stringify({ type: 'routine_fire' }), { status: 200 });
     const name = String(url).startsWith(PHOTO_HOST) ? /^[\w-]+(?=\.webp$)/.exec(String(url).slice(PHOTO_HOST.length))?.[0] : null;
     if (!name) return new Response(null, { status: 404 });
     return new Response(await readFile(resolve(root, `assets/external/optimized/${name}-640.webp`)), { status: 200, headers: { 'content-type': 'image/webp' } });
@@ -154,7 +169,7 @@ export async function createOpsPreview() {
     const handler = opsHandler({
       environment: {
         OPS_PASSWORD: PASSWORD, DEAL_TRACKER_ENABLED: 'true', DEAL_TRACKER_SECRET: 'ops-preview-tracker-secret-not-a-secret',
-        APP_ORIGIN: `http://${req.headers.host}`
+        APP_ORIGIN: `http://${req.headers.host}`, CLAUDE_TASK_URL: TASK_URL, CLAUDE_TASK_TOKEN: 'preview-task-token-not-a-secret'
       },
       getDatabase: () => sql, fetchImpl
     });

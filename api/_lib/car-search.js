@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { ConfigError } from './config.js';
+import { wantsNow } from './deal-board.js';
 import { SEARCH_FIELDS, display, oneLine } from './intake-email.js';
 import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoUrl } from './listing-media.js';
 
@@ -26,7 +27,12 @@ export async function loadSearch(sql, onboardingId) {
     WHERE o.id = ${onboardingId}
   `;
   if (!intake) return null;
-  const fields = intake.fields && typeof intake.fields === 'object' && !Array.isArray(intake.fields) ? intake.fields : {};
+  // Lines of what the buyer wants changed since the intake (Tell Claude, db/017),
+  // laid over its answers, so a new search works from what they want now.
+  const changes = intake.deal_id ? await sql`SELECT kind, actor, itemized, occurred_at FROM deal_events
+    WHERE onboarding_id = ${intake.id} AND kind = 'wants_changed' ORDER BY occurred_at, id` : [];
+  const current = wantsNow({ city: intake.city, fields: intake.fields }, changes);
+  const fields = current.fields;
   const search = Object.fromEntries(SEARCH_FIELDS
     .filter(([key]) => !PRIVATE_FIELDS.has(key))
     .map(([key, label]) => [label, display(fields[key])])
@@ -37,10 +43,11 @@ export async function loadSearch(sql, onboardingId) {
   return {
     intake_id: intake.id,
     buyer: intake.name,
-    lives_in: intake.city,
+    lives_in: current.city,
     plan: PLAN_NAMES[intake.tier_id] || intake.tier_id,
     intake_sent: new Date(intake.created_at).toISOString(),
     search,
+    ...(changes.length ? { changed_since_intake: changes.map(change => ({ at: new Date(change.occurred_at).toISOString(), by: change.actor, set: change.itemized })) } : {}),
     shortlist: intake.shortlisted_at ? {
       submitted: new Date(intake.shortlisted_at).toISOString(),
       cars: intake.cars,
