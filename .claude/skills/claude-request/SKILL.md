@@ -22,7 +22,7 @@ node scripts/claude-request.mjs get <number>
 
 It prints Mason's words (`request.words`), the buyer's first name, and `what_they_want`: every line you can change, each with its `key`, the `line` of the page it feeds, the intake's answer (`intake`) and the answer now (`now`). `changes_so_far` and `earlier_requests` give the history, for requests like "undo that".
 
-If it answers 404, 409 or 410, the request is gone, answered or too old: stop there, with nothing to send. A 401 means the token isn't reaching the site: stop and say so in your last message.
+If it answers 404, 409 or 410, the request is gone, answered or too old: stop there, with nothing to send. When the site can't be reached or answers 401 (the token isn't arriving), stop and end the run with the error as your last message: the request stays open on Mason's page, and the run's transcript tells him why.
 
 Done when you know what Mason asked for and which lines it touches.
 

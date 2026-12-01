@@ -43,7 +43,8 @@ export async function loadSearch(sql, onboardingId) {
   return {
     intake_id: intake.id,
     buyer: intake.name,
-    lives_in: current.city,
+    lives_in: intake.city,
+    ...(current.city !== intake.city ? { search_starts_from: current.city } : {}),
     plan: PLAN_NAMES[intake.tier_id] || intake.tier_id,
     intake_sent: new Date(intake.created_at).toISOString(),
     search,

@@ -5,7 +5,9 @@ import { PGlite } from '@electric-sql/pglite';
 import { claudeRequestHandler } from '../claude-request.js';
 import { FIRE_BETA, askClaude, claudeRequestToken, claudeTaskSettings, fireTask, requestState, retryRequest } from '../_lib/claude-requests.js';
 import { loadSearch } from '../_lib/car-search.js';
-import { main as claudeRequestScript } from '../../scripts/claude-request.mjs';
+import { curlFetch, main as claudeRequestScript } from '../../scripts/claude-request.mjs';
+import { createServer } from 'node:http';
+import { summarizeDeal } from '../_lib/ops-dashboard.js';
 
 // Claude requests (docs/implementation-operations.md, "Tell Claude"; db/017).
 // The run's token opens one thing: a Claude request that is unanswered and
@@ -272,7 +274,47 @@ test('the car-search skill\'s read of the intake works from what the buyer wants
   await answer(sql, number, { done: true, answer: 'Done.', changes: { colors: 'Gray or white', city: 'Dallas, TX' } });
   const after = await loadSearch(sql, id);
   assert.equal(after.search.Colors, 'Gray or white');
-  assert.equal(after.lives_in, 'Dallas, TX');
+  assert.equal(after.lives_in, 'Austin', 'where they live stays the intake\'s');
+  assert.equal(after.search_starts_from, 'Dallas, TX');
   assert.deepEqual(after.changed_since_intake.map(change => [change.by, change.set]), [['claude', { colors: 'Gray or white', city: 'Dallas, TX' }]]);
   for (const hidden of [BUYER.address, BUYER.plate]) assert.ok(!JSON.stringify(after).includes(hidden), hidden);
+});
+
+test('behind a proxy the script talks through curl, which reads the status and body like fetch', async t => {
+  const seen = [];
+  const server = createServer((req, res) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      seen.push({ method: req.method, url: req.url, type: req.headers['content-type'], body });
+      res.writeHead(req.method === 'GET' ? 404 : 200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: req.method !== 'GET', message: 'No Claude request has that number.' }));
+    });
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const missing = await curlFetch(`${base}/api/claude-request?id=5`, { headers: {} });
+  assert.equal(missing.status, 404);
+  assert.equal((await missing.json()).message, 'No Claude request has that number.');
+  const posted = await curlFetch(`${base}/api/claude-request`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"id":5,"answer":"it’s done"}' });
+  assert.equal(posted.status, 200);
+  assert.deepEqual(seen.at(-1), { method: 'POST', url: '/api/claude-request', type: 'application/json', body: '{"id":5,"answer":"it’s done"}' });
+  // The script picks curl when a proxy is set, and says so plainly when it can't connect.
+  await assert.rejects(claudeRequestScript(['get', '5'], { environment: { HTTPS_PROXY: 'http://proxy.invalid', CLAUDE_REQUEST_URL: base }, out: () => {} }),
+    /^Error: 404: No Claude request has that number\.$/);
+  await assert.rejects(claudeRequestScript(['get', '5'], { environment: { HTTPS_PROXY: 'http://proxy.invalid', CLAUDE_REQUEST_URL: 'http://127.0.0.1:9' }, out: () => {} }),
+    /Couldn't reach 127\.0\.0\.1:9: .*Stop: the request stays open/);
+});
+
+test('a wants change or a note from Claude doesn\'t move a deal\'s stage', () => {
+  const deal = { onboarding_id: 'x', shortlisted_at: new Date(Date.now() - 5 * 3600000), created_at: new Date(Date.now() - 9 * 3600000) };
+  const events = [
+    { kind: 'wants_changed', actor: 'claude', itemized: { colors: 'Gray' }, dealer_name: null, occurred_at: new Date() },
+    { kind: 'note', actor: 'claude', note: 'Away until the 12th', dealer_name: null, occurred_at: new Date() }
+  ];
+  const summary = summarizeDeal(deal, events, []);
+  assert.equal(summary.stage, 'shortlisted');
+  assert.equal(summary.dealers, 0);
+  assert.equal(summarizeDeal({ ...deal, shortlisted_at: null }, events, []).stage, 'confirming');
 });
