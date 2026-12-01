@@ -120,17 +120,21 @@ export function agentStatus(runs, logged, now = Date.now()) {
   }).sort((a, b) => Number(b.overdue) - Number(a.overdue) || a.actor.localeCompare(b.actor));
 }
 
+// The newest Buyer Texts a deal's page reads, and how many show before "Earlier texts".
+const BUYER_TEXTS_LOADED = 300;
+const BUYER_TEXTS_SHOWN = 6;
+
 // tracker: whether the Deal Tracker is on. Only then are its link row, Buyer
 // Updates, Buyer Picks and Buyer Documents read, and the Dealer Texts and the
-// Buyer Texts' sync time (db/014, db/016), so with it off the page reads only
-// the tables it always has. The buyer's intake answers come as `fields`; their
-// email and phone are never read here.
+// Buyer Texts (db/014, db/016), so with it off the page reads only the tables
+// it always has. The buyer's intake answers come as `fields`; their email and
+// phone are never read here.
 export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
   const [deal] = await sql`SELECT d.id, d.onboarding_id, d.search_summary, d.created_at, d.shortlisted_at, o.name, o.city, o.tier_id,
       o.fields, o.created_at AS intake_at
     FROM deals d JOIN onboarding_submissions o ON o.id = d.onboarding_id WHERE d.onboarding_id = ${onboardingId}`;
   if (!deal) return null;
-  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerTexts] = await Promise.all([
+  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerThreads, buyerMessages] = await Promise.all([
     sql`SELECT rank, title, vin, price_cents, market_price_cents, target_price_cents, walk_away_cents, est_otd_cents, mileage, days_on_lot,
         color, photo_urls, details, dealer_name, dealer_location, dealer_phone, listing_url FROM deal_listings WHERE deal_id = ${deal.id} ORDER BY rank`,
     sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, note, options, answer, resolves_event_id, source_message_id, occurred_at
@@ -151,13 +155,16 @@ export async function loadDeal(sql, onboardingId, { tracker = false } = {}) {
     tracker ? sql`SELECT phone_key, dealer_name FROM dealer_text_contacts WHERE onboarding_id = ${onboardingId} ORDER BY id` : [],
     tracker ? sql`SELECT t.last_synced_at, (SELECT max(b.sent_at) FROM buyer_texts b
         WHERE b.onboarding_id = t.onboarding_id AND b.from_buyer) AS last_from_buyer
-      FROM buyer_text_threads t WHERE t.onboarding_id = ${onboardingId}` : []
+      FROM buyer_text_threads t WHERE t.onboarding_id = ${onboardingId}` : [],
+    tracker ? sql`SELECT message_guid, sent_at, from_buyer, body, unsent, edited, attachments FROM buyer_texts
+      WHERE onboarding_id = ${onboardingId} ORDER BY sent_at DESC, message_guid DESC LIMIT ${BUYER_TEXTS_LOADED}` : []
   ]);
   return {
     deal, listings, events, drafts,
     ...(tracker ? {
       tracker: { link: links[0] ?? null, updates, picks, documents, url: null },
-      texts: { threads, messages, contacts }, buyer_texts: buyerTexts[0] ?? null
+      texts: { threads, messages, contacts },
+      buyer_texts: buyerThreads[0] || buyerMessages.length ? { ...(buyerThreads[0] ?? { last_synced_at: null, last_from_buyer: null }), messages: buyerMessages } : null
     } : {})
   };
 }
@@ -483,6 +490,11 @@ h3.day:first-child{border-top:0}
 .note{margin:4px 0 0;font-size:14px;color:var(--muted)}
 details.note summary{padding:0;color:var(--muted)}
 details.note p{color:var(--text);white-space:pre-wrap}
+.texts .list li{align-items:flex-start}
+.texts .list li.mine{background:var(--bg)}
+.said{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.texts details>summary{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;cursor:pointer}
+.texts .sync{margin:0;padding:10px 14px;border-top:1px solid var(--line);font-size:13px}
 .edit{padding:4px 14px}
 .edit form.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .edit form.row:first-child{border-top:0}
@@ -920,8 +932,8 @@ function wantsSection(deal, wants, buyerTexts, now) {
       ${!colors.wanted.length && (colors.any || colors.avoided.length) ? raw('<span class="sw"><span class="chip any"></span>Any color</span>') : ''}${join(colors.wanted, color => chip(color))}${join(colors.avoided, color => chip(color, ' no'))}${colors.interior.length ? safe`<span class="sw sep">Interior</span>${join(colors.interior, color => chip(color))}` : ''}</div>`
     : '';
   const dealbreakers = notes.find(note => note.label === 'Dealbreakers');
-  const texted = buyerTexts
-    ? safe` Buyer Texts synced ${when(buyerTexts.last_synced_at, now)}${buyerTexts.last_from_buyer ? safe`; they last texted ${when(buyerTexts.last_from_buyer, now)}` : ''}.`
+  const texted = buyerTexts?.last_synced_at
+    ? safe` Buyer Texts synced ${when(buyerTexts.last_synced_at, now)}${buyerTexts.last_from_buyer ? safe`; they last texted ${when(buyerTexts.last_from_buyer, now)}` : ''}.${buyerTexts.messages?.length ? raw(' <a href="#texts">Read their texts</a>') : ''}`
     : '';
   return safe`<h2>What they want</h2>
 <div class="card wants">
@@ -929,7 +941,35 @@ function wantsSection(deal, wants, buyerTexts, now) {
   ${colors ? safe`<div class="wants-block"><h3>Colors</h3>${swatches}<p class="muted">They wrote: “${colors.text}”</p></div>` : ''}
   ${dealbreakers ? safe`<div class="wants-block avoid"><h3>Dealbreakers</h3><p>${dealbreakers.value}</p></div>` : ''}
   ${join(notes.filter(note => note !== dealbreakers), note => safe`<div class="wants-block"><h3>${note.label}</h3><p>${note.value}</p></div>`)}
-  <p class="muted wants-block">From their intake on ${absolute(deal.intake_at ?? deal.created_at)}. Anything they've changed since by text or email isn't on this page yet.${texted}</p>
+  <p class="muted wants-block">From their intake on ${absolute(deal.intake_at ?? deal.created_at)}. Anything they've changed since by text or email isn't in these answers.${texted}</p>
+</div>`;
+}
+
+// Mason's texts with the buyer (Buyer Texts, adr/0004), newest first: the
+// latest few, the rest folded under "Earlier texts". Copied from his Mac, so
+// it says when the Mac last synced. Photos and files stay on the Mac; only
+// their names came across. Shown only with the Deal Tracker on (db/014).
+function buyerTextsSection(deal, buyerTexts, closed, now) {
+  const first = String(deal.name ?? '').trim().split(/\s+/)[0] || 'the buyer';
+  const messages = buyerTexts?.messages ?? [];
+  if (!messages.length && closed) return '';
+  const line = text => {
+    const files = (Array.isArray(text.attachments) ? text.attachments : []).map(file => file?.name || file?.mime || 'a file');
+    return safe`<li${text.from_buyer ? '' : raw(' class="mine"')}><div class="main"><strong>${text.from_buyer ? first : 'You'}</strong>${text.edited && !text.unsent ? raw(' <span class="muted">· edited</span>') : ''}
+    ${text.unsent ? raw('<p class="said muted">[unsent]</p>') : String(text.body ?? '').trim() ? safe`<p class="said">${clip(String(text.body).trim(), 2000)}</p>` : ''}
+    ${files.length ? safe`<p class="note">On your Mac: ${files.join(', ')}</p>` : ''}</div><span class="muted nowrap">${when(text.sent_at, now)}</span></li>`;
+  };
+  const shown = messages.slice(0, BUYER_TEXTS_SHOWN);
+  const earlier = messages.slice(BUYER_TEXTS_SHOWN);
+  const count = messages.length >= BUYER_TEXTS_LOADED ? `latest ${messages.length}` : messages.length;
+  const sync = buyerTexts?.last_synced_at
+    ? safe`Synced from your Mac ${when(buyerTexts.last_synced_at, now)}. Anything newer, or from a number or email not on their intake, isn't here.`
+    : raw('Your Mac hasn\'t synced texts for this deal yet. They come from the number and email on the intake, every 10 minutes while the Mac is awake.');
+  return safe`<h2 id="texts">Texts with ${first}${messages.length ? ` (${count})` : ''}</h2>
+<div class="card texts">
+  ${messages.length ? safe`<ul class="list compact">${join(shown, line)}</ul>` : raw('<p class="empty">No texts with them yet.</p>')}
+  ${earlier.length ? safe`<details><summary>Earlier texts (${earlier.length})</summary><ul class="list compact">${join(earlier, line)}</ul></details>` : ''}
+  <p class="muted sync">${sync}</p>
 </div>`;
 }
 
@@ -1047,8 +1087,8 @@ function dealNeeds(detail, summary, events, answers, now) {
 
 const fold = (title, content, { open = false, id = null } = {}) => safe`<details class="fold"${id ? safe` id="${id}"` : ''}${open ? raw(' open') : ''}><summary>${title}</summary>${content}</details>`;
 
-// A deal's page: what the buyer wants, then a card per car with where it stands,
-// then everything else folded away (docs/implementation-operations.md, "Ops
+// A deal's page: what the buyer wants, what needs Mason, his texts with the
+// buyer, then a card per car with where it stands, then everything else folded away (docs/implementation-operations.md, "Ops
 // dashboard"). It doesn't refresh itself, so an open card or a half-typed
 // update isn't lost.
 export function renderDeal(detail, now = Date.now()) {
@@ -1068,6 +1108,7 @@ export function renderDeal(detail, now = Date.now()) {
 <p class="muted updated">As of ${absolute(now)} CT · <a href="/api/ops?deal=${deal.onboarding_id}">Refresh</a></p>
 ${wantsSection(deal, wants, detail.buyer_texts ?? null, now)}
 ${needs.html}
+${detail.tracker ? buyerTextsSection(deal, detail.buyer_texts ?? null, summary.closed, now) : ''}
 <div class="stats">
   <div class="stat"><b>${STAGES[summary.stage]}</b><span class="muted">Stage${summary.closed && summary.outcome ? `: ${clip(summary.outcome, 60)}` : ''}</span></div>
   <div class="stat"><b>${money(summary.best_cents)}</b><span class="muted">${summary.best_dealer ?? 'Best out-the-door'}</span></div>

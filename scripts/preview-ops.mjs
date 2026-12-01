@@ -105,7 +105,15 @@ async function seed(pg) {
   await text('G-900', '5125550109', 'Jo · Loaner Lot Toyota', 20, true, 'We have a white 24 XLE landing Friday, 35,900 out the door if you want first look.');
   await text('G-700', '5125550177', 'Alex · Somewhere Auto', 9, true, 'Saw you were looking for a RAV4. Still in the market?');
   await pg.query('INSERT INTO buyer_text_threads (onboarding_id, last_synced_at) VALUES ($1, $2)', [sam.id, at(0.1)]);
-  await pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body) VALUES ('B-1', $1, $2, true, 'Sample text')`, [sam.id, at(7)]);
+  const buyerText = (guid, hoursAgo, fromBuyer, body, attachments = []) => pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body, attachments)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb)`, [guid, sam.id, at(hoursAgo), fromBuyer, body, JSON.stringify(attachments)]);
+  await buyerText('B-1', 40, true, 'Hi! Just paid. Is gray OK if blue is hard to find?');
+  await buyerText('B-2', 39, false, 'Gray works. I\'ll start with blue and gray and send you the shortlist tomorrow.');
+  await buyerText('B-3', 30, true, 'Sounds good. This one? https://dealer.example/inventory/2025-toyota-rav4-limited-awd-suv-jtmd1rfv0sd000001-blue-crush-metallic/');
+  await buyerText('B-4', 12, true, 'My wife likes the Limited more than the XLE. Is it worth the extra?');
+  await buyerText('B-5', 11, false, 'It adds the bigger screen, leather and the JBL stereo, about $3,500 more. Want me to price both?');
+  await buyerText('B-6', 10, true, 'Yes please. Here\'s my insurance card for later.', [{ name: 'IMG_4410.heic', mime: 'image/heic' }]);
+  await buyerText('B-7', 7, true, 'Also we can pick up Saturday morning if that helps.');
   await pg.query(`INSERT INTO buyer_updates (onboarding_id, body, status, actor) VALUES ($1, $2, 'draft', 'car-negotiation')`,
     [sam.id, 'Two written prices are in. The RAV4 is the best so far at $36,400 out the door. Nothing to do on your side yet.']);
 

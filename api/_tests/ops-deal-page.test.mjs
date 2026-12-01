@@ -114,7 +114,7 @@ test('the deal page leads with what the buyer wants, colors as swatches, then a 
   const html = String(page.body);
 
   // What they want, needs you, cars, then the rest folded away, in that order.
-  const order = ['<h2>What they want', '<h2>Needs you (1)', '<h2>Cars (3)', '<summary>Update deal', '<summary>Deal Tracker', '<summary>Log ('].map(mark => html.indexOf(mark));
+  const order = ['<h2>What they want', '<h2>Needs you (1)', '<h2 id="texts">Texts with Sample', '<h2>Cars (3)', '<summary>Update deal', '<summary>Deal Tracker', '<summary>Log ('].map(mark => html.indexOf(mark));
   assert.ok(order.every(index => index > 0), `every section is there: ${order}`);
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.ok(between(html, '<h2>Needs you', '<h2>Cars').includes('OPEN-QUESTION'));
@@ -179,7 +179,7 @@ test('with the Deal Tracker off the page reads no text tables and still shows wa
   assert.equal(page.statusCode, 200);
   const html = String(page.body);
   assert.ok(html.includes('<h2>What they want') && html.includes('<h2>Cars (3)') && html.includes('Price in'));
-  assert.ok(!html.includes('Buyer Texts synced') && !html.includes('<summary>Deal Tracker'));
+  assert.ok(!html.includes('Buyer Texts synced') && !html.includes('<summary>Deal Tracker') && !html.includes('id="texts"'));
 });
 
 test('a closed deal asks nothing at the top of its page', async (t) => {
@@ -189,6 +189,47 @@ test('a closed deal asks nothing at the top of its page', async (t) => {
   const html = String((await get(sql, `/api/ops?deal=${id}`)).body);
   assert.ok(!html.includes('<h2>Needs you'));
   assert.ok(html.includes('Stage: Bought'));
+  assert.ok(!html.includes('id="texts"') && !html.includes('href="#texts"'), 'a closed deal with no texts has no texts section and no link to one');
+});
+
+test('Mason\'s texts with the buyer show under Needs you, newest first, the rest folded away', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  const text = (guid, hoursAgo, fromBuyer, body, extra = {}) => pg.query(`INSERT INTO buyer_texts
+      (message_guid, onboarding_id, sent_at, from_buyer, body, unsent, edited, attachments) VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb)`,
+  [guid, id, at(hoursAgo), fromBuyer, body, extra.unsent ?? false, extra.edited ?? false, JSON.stringify(extra.attachments ?? [])]);
+  await text('B-1', 30, true, 'OLDEST-TEXT can you find one in blue?');
+  for (let n = 2; n <= 7; n += 1) await text(`B-${n}`, 30 - n, n % 2 === 0, `MIDDLE-TEXT ${n}`);
+  await text('B-8', 3, false, '', { unsent: true });
+  await text('B-9', 2, true, 'Actually <b>black</b> is fine too', { edited: true, attachments: [{ name: 'IMG_0001.heic', mime: 'image/heic' }] });
+  await pg.query('UPDATE buyer_text_threads SET last_synced_at = $2 WHERE onboarding_id = $1', [id, at(0.1)]);
+
+  const html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  const order = ['<h2>Needs you', '<h2 id="texts">Texts with Sample (9)</h2>', '<h2>Cars (3)'].map(mark => html.indexOf(mark));
+  assert.ok(order.every(index => index > 0) && order[0] < order[1] && order[1] < order[2], `in order: ${order}`);
+  assert.ok(between(html, '<h2>What they want', '<h2>Needs you').includes('<a href="#texts">Read their texts</a>'));
+
+  const section = between(html, '<h2 id="texts">', '<div class="stats">');
+  const shown = section.slice(0, section.indexOf('<details>'));
+  const earlier = section.slice(section.indexOf('<details>'));
+  // The newest six, newest first: the buyer by first name, Mason as "You".
+  assert.ok(shown.indexOf('black') < shown.indexOf('[unsent]') && shown.indexOf('[unsent]') < shown.indexOf('MIDDLE-TEXT 7'));
+  assert.ok(shown.includes('Actually &lt;b&gt;black&lt;/b&gt; is fine too'), 'a text is text, never markup');
+  assert.ok(shown.includes('<strong>Sample</strong> <span class="muted">· edited</span>'));
+  assert.ok(shown.includes('On your Mac: IMG_0001.heic'));
+  assert.ok(shown.includes('<li class="mine"><div class="main"><strong>You</strong>'));
+  assert.ok(shown.includes('MIDDLE-TEXT 4') && !shown.includes('MIDDLE-TEXT 3') && !shown.includes('OLDEST-TEXT'));
+  assert.ok(earlier.includes('<summary>Earlier texts (3)</summary>'));
+  assert.ok(earlier.includes('OLDEST-TEXT') && earlier.includes('MIDDLE-TEXT 2'));
+  assert.ok(section.includes('Synced from your Mac'));
+  for (const hidden of [BUYER.email, BUYER.phone]) assert.ok(!html.includes(hidden), hidden);
+
+  // A deal the Mac hasn't synced yet says so, rather than showing nothing.
+  await pg.query('DELETE FROM buyer_texts WHERE onboarding_id = $1', [id]);
+  await pg.query('DELETE FROM buyer_text_threads WHERE onboarding_id = $1', [id]);
+  const unsynced = between(String((await get(sql, `/api/ops?deal=${id}`)).body), '<h2 id="texts">', '<div class="stats">');
+  assert.ok(unsynced.includes('Texts with Sample</h2>') && unsynced.includes('No texts with them yet.'));
+  assert.ok(unsynced.includes("Your Mac hasn't synced texts for this deal yet"));
 });
 
 test('a car photo is passed through only for Mason, only from the stored https URL', async (t) => {
