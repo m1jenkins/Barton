@@ -1216,15 +1216,15 @@ ${fold('Update deal', editPanel(deal, summary, listings))}
 ${detail.tracker ? fold('Deal Tracker', trackerPanel(deal, summary, detail.tracker, listings, oldestFirst, now), { open: needs.trackerOpen, id: 'tracker' }) : ''}
 ${deal.search_summary ? fold('Search notes', safe`<div class="card"><p class="empty" style="color:inherit">${deal.search_summary}</p></div>`) : ''}
 ${listings.length ? fold(`Price table (${listings.length})`, safe`<div class="card scroll"><table>
-  <thead><tr><th>#</th><th>Car</th><th>Dealer</th><th class="num">Asking</th><th class="num">Market</th><th class="num">Target</th><th class="num">Best so far</th><th class="num hide-sm">Walk away</th><th class="num hide-sm">Days on lot</th></tr></thead>
+  <thead><tr><th>#</th><th>Car</th><th>Dealer</th><th class="num">Asking</th><th class="num">Best so far</th><th class="num hide-sm">Days on lot</th></tr></thead>
   <tbody>${join(listings, item => {
     const price = item.vin ? best.get(item.vin.trim().toUpperCase()) : null;
     return safe`<tr><td>${item.rank}</td>
     <td class="wide"><a href="${webUrl(item.listing_url) ?? '#'}" rel="noopener noreferrer" target="_blank">${item.title}</a>${item.vin ? safe`<br><span class="muted">${item.vin}</span>` : ''}</td>
     <td class="wide">${item.dealer_name}${item.dealer_location ? safe`<br><span class="muted">${item.dealer_location}</span>` : ''}</td>
-    <td class="num">${money(item.price_cents)}</td><td class="num">${money(item.market_price_cents)}</td><td class="num">${money(item.target_price_cents)}</td>
+    <td class="num">${money(item.price_cents)}</td>
     <td class="num">${price ? safe`${money(price.otd_cents)}<br><span class="muted">${price.dealer_name}</span>` : '—'}</td>
-    <td class="num hide-sm">${money(item.walk_away_cents)}</td><td class="num hide-sm">${item.days_on_lot ?? '—'}</td></tr>`;
+    <td class="num hide-sm">${item.days_on_lot ?? '—'}</td></tr>`;
   })}</tbody></table></div>`) : ''}
 ${drafts.length ? fold(`First emails (${drafts.length})`, safe`<div class="card"><ul class="list compact">${join(drafts, draft => safe`<li><div class="main"><strong>${draft.dealer_name}</strong>${draft.last_error ? safe`<p class="muted">${draft.last_error}</p>` : ''}</div>
   <span class="muted nowrap">${draft.status} · ${when(draft.sent_at || draft.created_at, now)}</span></li>`)}</ul></div>`) : ''}

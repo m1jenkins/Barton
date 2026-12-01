@@ -157,6 +157,9 @@ test('each car card shows its photo, where it stands, the channel and the dealer
   assert.ok(rav4.includes('512-555-0199') && rav4.includes(VIN_A) && rav4.includes('<dt>Best so far</dt>'));
   // Target, market and walk-away prices stay off the card (Mason, December 1, 2026).
   for (const gone of ['$36,500', '$600 over', 'Target', 'Market', 'Walk away']) assert.ok(!rav4.includes(gone), gone);
+  const prices = between(html, 'Price table (3)', '</table>');
+  assert.ok(prices.includes('<th class="num">Asking</th>') && prices.includes('<th class="num">Best so far</th>'));
+  for (const gone of ['$36,500', 'Target', 'Market', 'Walk away']) assert.ok(!prices.includes(gone), `price table: ${gone}`);
   assert.ok(!rav4.includes('car-opts'), 'no option rows when the buyer asked for no options');
   assert.ok(!rav4.includes('photos.example'), 'the photo\'s own URL stays on the server');
 
