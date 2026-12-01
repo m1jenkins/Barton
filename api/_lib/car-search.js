@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { ConfigError } from './config.js';
 import { wantsNow } from './deal-board.js';
-import { droppedCars } from './deal-view.js';
+import { carKey, droppedCars } from './deal-view.js';
 import { SEARCH_FIELDS, display, oneLine } from './intake-email.js';
 import { DETAIL_FIELDS, MAX_FEATURES, MAX_PHOTOS, photoUrl } from './listing-media.js';
 
@@ -32,11 +32,12 @@ export async function loadSearch(sql, onboardingId) {
   // laid over its answers, so a new search works from what they want now.
   const changes = intake.deal_id ? await sql`SELECT kind, actor, itemized, occurred_at FROM deal_events
     WHERE onboarding_id = ${intake.id} AND kind = 'wants_changed' ORDER BY occurred_at, id` : [];
-  // Cars the buyer doesn't want (db/018), by VIN with the car's title, so a redo leaves them out.
+  // Cars the buyer doesn't want (db/018), by VIN (or, for a car with no VIN, its
+  // stand-in key: carKey) with the car's title, so a redo leaves them out.
   const marks = intake.deal_id ? await sql`SELECT kind, vin, note, actor, occurred_at, id FROM deal_events
     WHERE onboarding_id = ${intake.id} AND kind IN ('car_dropped', 'car_restored')` : [];
   const gone = droppedCars(marks);
-  const titles = gone.size ? await sql`SELECT vin, title FROM deal_listings WHERE deal_id = ${intake.deal_id}` : [];
+  const titles = gone.size ? await sql`SELECT rank, vin, title FROM deal_listings WHERE deal_id = ${intake.deal_id}` : [];
   const current = wantsNow({ city: intake.city, fields: intake.fields }, changes);
   const fields = current.fields;
   const search = Object.fromEntries(SEARCH_FIELDS
@@ -59,7 +60,7 @@ export async function loadSearch(sql, onboardingId) {
       submitted: new Date(intake.shortlisted_at).toISOString(),
       cars: intake.cars,
       ...(gone.size ? { not_wanted: [...gone].map(([vin, drop]) => ({
-        vin, car: titles.find(row => String(row.vin ?? '').trim().toUpperCase() === vin)?.title ?? null, why: drop.note
+        vin, car: titles.find(row => carKey(row) === vin)?.title ?? null, why: drop.note
       })) } : {}),
       dealer_emails: emails.map(row => ({ dealer: row.dealer_name, to: row.to_email, status: row.status }))
     } : null
@@ -98,7 +99,7 @@ export async function loadDeal(sql, deal) {
   // A car the buyer doesn't want (Mason's ✕ on the ops page, db/018) says so on
   // its listing: when, why if Mason said, and who. Don't quote or chase it.
   const gone = droppedCars(events);
-  const cars = listings.map(item => ({ ...item, not_wanted: gone.get(String(item.vin ?? '').trim().toUpperCase()) ?? null }));
+  const cars = listings.map(item => ({ ...item, not_wanted: gone.get(carKey(item)) ?? null }));
   return { intake_id: deal.onboarding_id, summary: deal.search_summary, shortlisted_at: deal.shortlisted_at, listings: cars, events, updates };
 }
 
@@ -440,7 +441,7 @@ export async function handOffDeal(sql, onboardingId) {
       WHERE onboarding_id = ${onboardingId} AND kind IN ('car_dropped', 'car_restored')`;
     const gone = droppedCars(marks);
     const listings = await tx`SELECT rank, title, vin FROM deal_listings WHERE deal_id = ${deal.id}`;
-    const dropped = new Map(listings.filter(item => gone.has(String(item.vin ?? '').trim().toUpperCase())).map(item => [Number(item.rank), item.title]));
+    const dropped = new Map(listings.filter(item => gone.has(carKey(item))).map(item => [Number(item.rank), item.title]));
     const open = await tx`SELECT id, dealer_name, listing_ranks FROM dealer_email_drafts
       WHERE deal_id = ${deal.id} AND status IN ('pending', 'failed') ORDER BY created_at, id`;
     const skipped = [];

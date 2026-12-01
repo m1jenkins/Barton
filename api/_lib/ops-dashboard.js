@@ -5,7 +5,7 @@ import { clearPick } from './buyer-picks.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
 import { STUCK_MINUTES, loadRequests, requestState } from './claude-requests.js';
 import { CAR_STATES, buyerWants, carBoard, carColor, carFlags, carOptions } from './deal-board.js';
-import { bestPrices, dealerKey, dealerNames as namedDealers, droppedAfter, droppedCars, pickStatus } from './deal-view.js';
+import { bestPrices, carKey, dealerKey, dealerNames as namedDealers, droppedAfter, droppedCars, pickStatus } from './deal-view.js';
 import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
 
 // Mason's private deal dashboard at /api/ops (docs/implementation-operations.md,
@@ -268,20 +268,24 @@ export async function editDeal(sql, onboardingId, form) {
     return { error: 'The note is empty' };
   } else if (edit === 'drop_car' || edit === 'restore_car') {
     // One car the buyer doesn't want (the ✕ on its card), or put back. Keyed by
-    // the car's VIN, with no dealer, so the dealer's other cars stay in play.
-    const vin = String(form.vin ?? '').trim().toUpperCase();
-    const [listing] = vin ? await sql`SELECT vin FROM deal_listings WHERE deal_id = ${deal.id} AND upper(vin) = ${vin}` : [];
+    // the car (carKey: its VIN, or with no VIN its rank and title), with no
+    // dealer, so the dealer's other cars stay in play. "vin" is the field's name
+    // on a page loaded before December 1, 2026.
+    const key = String(form.car ?? form.vin ?? '').trim().toUpperCase();
+    const listings = key ? await sql`SELECT rank, title, vin FROM deal_listings WHERE deal_id = ${deal.id}` : [];
+    const listing = listings.find(item => carKey(item) === key);
     if (!listing) return { error: 'That car is not on this deal' };
     const marks = await sql`SELECT id, kind, vin, note, actor, occurred_at FROM deal_events
       WHERE onboarding_id = ${onboardingId} AND kind IN ('car_dropped', 'car_restored')`;
     const dropping = edit === 'drop_car';
     // A repeated tap changes nothing.
-    if (droppedCars(marks).has(vin) === dropping) return { ok: true };
-    if (dropping && await pickedCar(sql, onboardingId, vin)) {
+    if (droppedCars(marks).has(key) === dropping) return { ok: true };
+    // A Buyer Pick names a VIN, so a car with none can't have one.
+    if (dropping && listing.vin && await pickedCar(sql, onboardingId, key)) {
       return { error: 'The buyer picked this car on their Deal Tracker. Clear their pick in the Deal Tracker panel first, then drop it' };
     }
     row.kind = dropping ? 'car_dropped' : 'car_restored';
-    row.vin = listing.vin;
+    row.vin = key;
     row.note = dropping ? note : null;
   }
   await sql`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents, note)
@@ -364,7 +368,7 @@ export function summarizeDeal(deal, events, listings, now = Date.now()) {
   let emailed = false;
   // A price on a car the buyer doesn't want doesn't count (db/018).
   const gone = droppedCars(events);
-  const wanted = listings.filter(item => !gone.has(String(item.vin ?? '').trim().toUpperCase()));
+  const wanted = listings.filter(item => !gone.has(carKey(item)));
   for (const event of events) {
     lastActivity = Math.max(lastActivity, time(event.occurred_at));
     if (event.kind === 'closed') [closed, outcome] = [true, event.note ?? null];
@@ -603,7 +607,8 @@ form.inline{margin:6px 0 0}
 .car>summary{display:flex;flex-direction:column;padding:0;color:var(--text);list-style:none;cursor:pointer}
 .car>summary::-webkit-details-marker{display:none}
 .car>summary:hover .car-title{text-decoration:underline}
-.car-photo{display:grid;place-items:center;aspect-ratio:16/10;background:var(--chip);color:var(--muted);overflow:hidden}
+.car-photo{position:relative;display:grid;place-items:center;aspect-ratio:16/10;background:var(--chip);color:var(--muted);overflow:hidden}
+.like-note{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.66);color:#fff;font-size:12px;font-weight:600}
 .car-photo img{width:100%;height:100%;object-fit:cover;display:block}
 .car-photo.none{aspect-ratio:auto;height:64px}
 .car-main{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px}
@@ -1142,18 +1147,22 @@ function optionLines({ options, unchecked, on_file: onFile }) {
 // One card per car on the shortlist, cars in play first: photo, the car, its
 // dealer, where it stands, how Mason is talking to the dealer, and a link to
 // the dealer's own page. Opening a card shows its prices, details and history.
-function carCard(deal, car, wants, now) {
+// like: for a car with no photos, the car whose photo stands in for it (lookalikes).
+function carCard(deal, car, wants, now, like = null) {
   const color = carColor(car.color);
   const flags = carFlags(car, wants);
   const link = webUrl(car.listing_url);
   const hasPhoto = photoList(car.photo_urls).length > 0;
+  const photo = hasPhoto ? safe`<span class="car-photo"><img src="/api/ops?deal=${deal.onboarding_id}&amp;photo=${Number(car.rank)}.0" alt="" loading="lazy" decoding="async"></span>`
+    : like ? safe`<span class="car-photo"><img src="/api/ops?deal=${deal.onboarding_id}&amp;photo=${Number(like.rank)}.0" alt="" loading="lazy" decoding="async"><span class="like-note">Similar car · photo of #${like.rank}</span></span>`
+    : safe`<span class="car-photo none">${CAR_ICON}</span>`;
   const details = car.details && typeof car.details === 'object' && !Array.isArray(car.details) ? car.details : {};
   const facts = DETAIL_FIELDS.map(([key, label]) => [label, details[key]]).filter(([, value]) => value != null && typeof value !== 'object' && String(value).trim());
   const features = Array.isArray(details.features) ? details.features.filter(item => typeof item === 'string' && item.trim()) : [];
   const phone = String(car.dealer_phone ?? '').trim();
   return safe`<div class="car-wrap"><details class="car s-${car.state}">
   <summary>
-    <span class="car-photo${hasPhoto ? '' : ' none'}">${hasPhoto ? safe`<img src="/api/ops?deal=${deal.onboarding_id}&amp;photo=${Number(car.rank)}.0" alt="" loading="lazy" decoding="async">` : CAR_ICON}</span>
+    ${photo}
     <span class="car-main">
       <span class="car-title"><span class="muted">#${car.rank}</span> ${car.title}</span>
       <span class="car-line">${color ? safe`<span class="chip sm" style="background:${color.hex}"></span>` : ''}${[car.color, car.mileage != null ? `${Number(car.mileage).toLocaleString('en-US')} mi` : null, car.price_cents != null ? `asking ${money(car.price_cents)}` : null].filter(Boolean).join(' · ') || '—'}</span>
@@ -1179,10 +1188,10 @@ function carCard(deal, car, wants, now) {
 
 // The corner of a car's card: a small ✕ that asks "Drop this car?" in a popover
 // (no script: the page allows none) and adds a car_dropped row, or on a dropped
-// car a "Put back" button. A car with no VIN has neither, since the row is keyed by VIN.
+// car a "Put back" button. Every car has one, with or without a VIN or a photo:
+// the row is keyed by carKey.
 function carDrop(deal, car) {
-  if (!String(car.vin ?? '').trim()) return '';
-  const fields = edit => safe`<input type="hidden" name="edit" value="${edit}"><input type="hidden" name="deal" value="${deal.onboarding_id}"><input type="hidden" name="vin" value="${car.vin}">`;
+  const fields = edit => safe`<input type="hidden" name="edit" value="${edit}"><input type="hidden" name="deal" value="${deal.onboarding_id}"><input type="hidden" name="car" value="${carKey(car)}">`;
   if (car.dropped) {
     return safe`<form method="post" action="/api/ops" class="car-corner">${fields('restore_car')}<button type="submit" class="car-back" title="The buyer wants this car again">Put back</button></form>`;
   }
@@ -1195,6 +1204,40 @@ function carDrop(deal, car) {
   <input type="text" name="note" maxlength="300" placeholder="Why (optional)" aria-label="Why the buyer doesn’t want it">
   <div class="drop-actions"><button type="button" popovertarget="${id}" popovertargetaction="hide">Cancel</button><button type="submit" class="primary">Drop car</button></div>
 </form></div>`;
+}
+
+// For each car on the shortlist with no photos, the car with photos most like
+// it, so its card shows something close rather than a blank (Mason, December 1,
+// 2026): the same make and model (the title's first two words after a leading
+// year, and the next one too while the last is a word like "Model" or "Grand",
+// so a Model 3 never stands in for a Model Y), then the most title words in
+// common, the same color, the same year and the nearest rank. Labeled on the
+// card as a similar car. Ops page only: the buyer's Deal Tracker shows a car's
+// own photos or none. Map of rank → car.
+const JOINERS = new Set(['model', 'grand', 'land', 'range', 'rover', 'alfa', 'romeo', 'aston', 'martin']);
+export function lookalikes(cars) {
+  const words = car => String(car.title ?? '').replace(/\([^)]*\)/g, ' ').toLowerCase().split(/\s+/).filter(Boolean);
+  const shape = car => {
+    const list = words(car);
+    return /^(19|20)\d\d$/.test(list[0] ?? '') ? { year: list[0], name: list.slice(1) } : { year: null, name: list };
+  };
+  const common = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; };
+  const same = (a, b) => Boolean(a) && String(a).trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
+  const pictured = cars.filter(car => photoList(car.photo_urls).length > 0).map(car => ({ car, ...shape(car) }));
+  const found = new Map();
+  for (const car of cars) {
+    if (photoList(car.photo_urls).length) continue;
+    const mine = shape(car);
+    let needed = 2;
+    while (JOINERS.has(mine.name[needed - 1])) needed++;
+    const scored = pictured.map(other => ({ other, words: common(mine.name, other.name) })).filter(entry => entry.words >= needed);
+    scored.sort((a, b) => b.words - a.words
+      || Number(same(b.other.car.color, car.color)) - Number(same(a.other.car.color, car.color))
+      || Number(Boolean(mine.year) && b.other.year === mine.year) - Number(Boolean(mine.year) && a.other.year === mine.year)
+      || Math.abs(a.other.car.rank - car.rank) - Math.abs(b.other.car.rank - car.rank) || a.other.car.rank - b.other.car.rank);
+    if (scored.length) found.set(Number(car.rank), scored[0].other.car);
+  }
+  return found;
 }
 
 // A dealer in the log with no car on the shortlist: the same card without a car.
@@ -1215,8 +1258,9 @@ function carsSection(deal, board, wants, now) {
   const cars = [...board.cars].sort((a, b) => STATE_ORDER.indexOf(a.state) - STATE_ORDER.indexOf(b.state) || a.rank - b.rank);
   const contacted = cars.filter(car => !['not_contacted', 'to_approve', 'not_wanted'].includes(car.state)).length;
   const notWanted = cars.filter(car => car.state === 'not_wanted').length;
+  const likes = lookalikes(cars);
   return safe`<h2 id="cars">Cars (${cars.length - notWanted})${cars.length ? safe` <span class="muted">· ${contacted} contacted${notWanted ? ` · ${notWanted} not wanted` : ''}</span>` : ''}</h2>
-${cars.length ? safe`<div class="cars">${join(cars, car => carCard(deal, car, wants, now))}</div>` : raw('<div class="card"><p class="empty">No cars on the shortlist.</p></div>')}
+${cars.length ? safe`<div class="cars">${join(cars, car => carCard(deal, car, wants, now, likes.get(Number(car.rank))))}</div>` : raw('<div class="card"><p class="empty">No cars on the shortlist.</p></div>')}
 ${board.others.length ? safe`<h2>Other dealers in the log (${board.others.length})</h2><div class="cars">${join(board.others, entry => dealerCard(entry, now))}</div>` : ''}
 ${board.loose.length ? safe`<h2>Dealer Texts not tied to a car (${board.loose.length})</h2><div class="card"><ul class="list">${join(board.loose, thread => safe`<li><div class="main">
   <strong>${thread.contact_name ?? 'Unnamed contact'}</strong> <span class="muted">· ${countOf(thread.count, 'text')}</span>
@@ -1264,7 +1308,7 @@ export function renderDeal(detail, now = Date.now()) {
   const wants = buyerWants(deal, events);
   const board = carBoard(listings, events, { drafts, texts: detail.texts });
   const needs = dealNeeds(detail, summary, events, answers, now);
-  const carTitles = new Map(listings.filter(item => item.vin).map(item => [String(item.vin).trim().toUpperCase(), `#${item.rank} ${item.title}`]));
+  const carTitles = new Map(listings.map(item => [carKey(item), `#${item.rank} ${item.title}`]));
   const body = safe`
 <p><a href="/api/ops">← All deals</a></p>
 <header><h1>${deal.name}</h1><span class="muted">${deal.city} · ${TIERS[deal.tier_id] ?? deal.tier_id} · <code>${deal.onboarding_id}</code></span></header>

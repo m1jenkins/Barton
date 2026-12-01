@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { agreedOffer, bestPrices, dealerNames, droppedAfter, droppedCars, pickStatus } from '../_lib/deal-view.js';
+import { agreedOffer, bestPrices, carKey, dealerNames, droppedAfter, droppedCars, pickStatus } from '../_lib/deal-view.js';
 
 const A = '2T3P1RFV5SW00000A';
 const B = '2T3P1RFV5SW00000B';
@@ -139,4 +139,19 @@ test('a car the buyer doesn\'t want stays dropped until it is put back, and its 
   const agreed = [quote(1, 'South Toyota', B, 3100000, 'agreed'), drop(2, B)];
   assert.equal(agreedOffer(listings, agreed), null, 'a price agreed on a dropped car no longer stands');
   assert.equal(agreedOffer(listings, [...agreed, restore(3, B)])?.vin, B);
+});
+
+test('a car is filed under its VIN, or with no VIN under its rank and title, never another car\'s', () => {
+  assert.equal(carKey({ rank: 1, title: 'RAV4', vin: ` ${A.toLowerCase()} ` }), A);
+  const noVin = { rank: 3, title: '2026 Lexus NX 450h+ Luxury AWD (VIN ending 8343)', vin: null };
+  const key = carKey(noVin);
+  assert.match(key, /^#3-[0-9A-F]{8}$/);
+  assert.ok(key.length <= 17, 'fits deal_events.vin');
+  assert.equal(carKey({ ...noVin, vin: '  ', title: ` ${noVin.title} ` }), key, 'a blank VIN and padding don\'t change it');
+  // A redo that puts another car at that rank, or the same car at another rank, doesn't inherit the drop.
+  assert.notEqual(carKey({ ...noVin, title: '2026 Lexus NX 450h+ Luxury AWD (VIN ending 9541)' }), key);
+  assert.notEqual(carKey({ ...noVin, rank: 7 }), key);
+  const drop = event('car_dropped', 1, { vin: key.toLowerCase(), actor: 'mason' });
+  assert.ok(droppedCars([drop]).has(carKey(noVin)));
+  assert.deepEqual(prices([quote(1, 'North Toyota', A, 3300000), drop]), { [A]: [3300000, 'North Toyota'] }, 'the other cars keep their prices');
 });

@@ -2,6 +2,7 @@
 // the ops dashboard and the buyer's Deal Tracker so both agree on the Best price
 // so far (docs/deal-tracker-build-plan-2026-11-21.md, "Best price so far").
 // Pure functions: no database, no HTML.
+import { createHash } from 'node:crypto';
 
 const PRICED = new Set(['quote', 'agreed']);
 // A dealer we hear from or write to again is back in the deal after a drop.
@@ -10,6 +11,19 @@ const UNDROPS = new Set(['quote', 'agreed', 'first_email_sent', 'email_received'
 export const dealerKey = name => String(name ?? '').trim().toLowerCase();
 const vinKey = vin => String(vin ?? '').trim().toUpperCase();
 const time = value => new Date(value).getTime();
+
+// What a car's drop (car_dropped / car_restored, db/018) is filed under in
+// deal_events.vin: the car's VIN, upper-cased, or for a car saved with no VIN
+// "#<rank>-" and the first 8 hex characters of its title's SHA-256, upper-cased
+// (say "#3-1A2B3C4D"). That fits the 17-character column, is never a VIN, and a
+// shortlist redo that puts another car at that rank doesn't inherit the drop.
+// listing: { rank, title, vin }.
+export function carKey(listing) {
+  const vin = vinKey(listing?.vin);
+  if (vin) return vin;
+  const title = createHash('sha256').update(String(listing?.title ?? '').trim()).digest('hex').slice(0, 8);
+  return `#${Number(listing?.rank)}-${title}`.toUpperCase();
+}
 
 // Whether a dealer is dropped after one more of their events. summarizeDeal
 // uses this too, so the dashboard and the buyer's page drop the same dealers.
@@ -38,9 +52,10 @@ function replay(events) {
 
 const shortlistVins = listings => new Set(listings.map(item => vinKey(item.vin)).filter(Boolean));
 
-// The cars the buyer doesn't want, keyed by upper-cased VIN: each VIN whose
-// latest car_dropped or car_restored is a drop (db/018). Unlike a dealer drop,
-// it sticks: nothing but car_restored brings the car back.
+// The cars the buyer doesn't want, keyed by carKey (a car's upper-cased VIN, or
+// its stand-in with no VIN): each key whose latest car_dropped or car_restored
+// is a drop (db/018). Unlike a dealer drop, it sticks: nothing but car_restored
+// brings the car back. Look a listing up with gone.get(carKey(listing)).
 //   { at, note, actor } of the drop.
 export function droppedCars(events) {
   const dropped = new Map();

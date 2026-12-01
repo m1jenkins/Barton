@@ -91,6 +91,8 @@ async function seed(pg) {
   await car(3, '2024 Mazda CX-5 Select', 'JM3KFBCM1R0000003', 'Placeholder Mazda', 'Capital City (about 58 mi)', 'Soul Red Crystal', 44100, [31200, 31500, 33400, 34100, 34480], ['vehicle-mazda-cx-5-front']);
   await car(4, '2022 Toyota RAV4 Limited', '2T3N1RFV4NW000004', 'Demo Toyota of Ogdenville', 'Ogdenville (about 140 mi)', 'Silver Sky Metallic', 31800, [35900, 35600, 37900, 38700, 39300]);
   await car(5, '2023 Honda CR-V Sport', '7FARS6H50PE000005', 'Trial Auto Group', 'North Haverbrook (about 71 mi)', 'Lunar Rock', 28900, [32400, 32700, 34500, 35200, 35600]);
+  // No VIN, no photo and nothing like it on the shortlist: the car icon, and still a ✕.
+  await car(6, '2024 Kia Sportage EX (VIN ending 0006)', null, 'Sample Kia', 'Springfield (about 15 mi)', 'Snow White Pearl', 9800, [30900, 31200, 32800, 33500, 33900]);
   const log = (kind, dealer, hoursAgo, extra = {}) => pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents, note, options, source_message_id, occurred_at)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10)`, [sam.id, kind, extra.actor ?? 'sample-agent', dealer, extra.vin ?? null, extra.otd ?? null,
     extra.note ?? null, extra.options ? JSON.stringify(extra.options) : null, extra.source ?? null, at(hoursAgo)]);

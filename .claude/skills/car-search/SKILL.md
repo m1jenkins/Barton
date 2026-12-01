@@ -14,7 +14,7 @@ Intake: $ARGUMENTS
 
 Run `node scripts/car-search.mjs get <intake ID>`. The intake ID is the "Intake ID" line in the Paid intake email. If Mason pasted the email instead of the ID, take the ID from it; if there is no ID at all, ask for it. If the script says `CAR_SEARCH_TOKEN` is not set, stop and point Mason to "Car search" in `docs/implementation-operations.md`.
 
-The result has the buyer's name, where they live, the plan and every search answer. If `shortlist` is not null, a search was already submitted: say what is there and ask whether to redo it before going on. `shortlist.not_wanted` lists the cars the buyer doesn't want (Mason dropped them on the ops page): leave those VINs out of a redo, and treat `why` as a hint about what else to avoid.
+The result has the buyer's name, where they live, the plan and every search answer. If `shortlist` is not null, a search was already submitted: say what is there and ask whether to redo it before going on. `shortlist.not_wanted` lists the cars the buyer doesn't want (Mason dropped them on the ops page): leave those cars out of a redo (by VIN; one saved with no VIN shows a `#<rank>-…` key, so go by its `car` title), and treat `why` as a hint about what else to avoid.
 
 ## 2. Plan the search
 

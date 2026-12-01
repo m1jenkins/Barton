@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { PGlite } from '@electric-sql/pglite';
 import { opsHandler } from '../ops.js';
+import { lookalikes } from '../_lib/ops-dashboard.js';
 import { handOffDeal, loadDeal, loadSearch } from '../_lib/car-search.js';
+import { carKey } from '../_lib/deal-view.js';
 import { makePick } from '../_lib/buyer-picks.js';
 import { loadBuyerView } from '../_lib/deal-tracker.js';
 
@@ -297,12 +299,13 @@ test('the ✕ on a car drops it from the deal: logged for the agents, last on th
   const { pg, sql } = await database(t);
   const id = await deal(pg);
   let html = String((await get(sql, `/api/ops?deal=${id}`)).body);
-  // A small ✕ per car with a VIN, opening an "are you sure" popover with the drop form.
+  // A small ✕ on every car, opening an "are you sure" popover with the drop form.
   assert.ok(html.includes('<button type="button" class="car-x" popovertarget="drop-1" aria-label="Drop #1 2024 Toyota RAV4 XLE"'));
   const popover = between(html, '<div id="drop-1" popover', '</div></div>');
-  assert.ok(popover.includes('Drop this car?') && popover.includes('name="edit" value="drop_car"') && popover.includes(`name="vin" value="${VIN_A}"`));
+  assert.ok(popover.includes('Drop this car?') && popover.includes('name="edit" value="drop_car"') && popover.includes(`name="car" value="${VIN_A}"`));
   assert.ok(popover.includes('popovertargetaction="hide"'), 'Cancel closes it');
-  assert.ok(!html.includes('popovertarget="drop-3"'), 'a car with no VIN has no ✕');
+  assert.ok(html.includes('<button type="button" class="car-x" popovertarget="drop-3" aria-label="Drop #3 2024 Mazda CX-5"'),
+    'a car with no VIN or photo has one too');
   assert.ok(!/<script/i.test(html), 'no script: the popover is plain HTML');
   assert.ok(html.includes('<b>Quotes in</b>'));
 
@@ -342,6 +345,85 @@ test('the ✕ on a car drops it from the deal: logged for the agents, last on th
   assert.ok(html.includes('<h2 id="cars">Cars (3)') && html.includes('popovertarget="drop-1"'));
   assert.deepEqual((await loadBuyerView(sql, id)).cars.map(car => car.rank), [1, 2, 3]);
   assert.equal((await loadSearch(sql, id)).shortlist.not_wanted, undefined);
+});
+
+test('a car with no VIN drops and comes back by its rank and title, like any other', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  const key = carKey({ rank: 3, title: '2024 Mazda CX-5', vin: null });
+  let html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  assert.ok(between(html, '<div id="drop-3" popover', '</div></div>').includes(`name="car" value="${key}"`));
+
+  const dropped = await post(sql, { edit: 'drop_car', deal: id, car: key, note: 'Not the Mazda' });
+  assert.equal(dropped.statusCode, 303);
+  assert.deepEqual(await carMarks(pg, id), [{ kind: 'car_dropped', actor: 'mason', dealer_name: null, vin: key, note: 'Not the Mazda' }]);
+  await post(sql, { edit: 'drop_car', deal: id, car: key.toLowerCase() });
+  assert.equal((await carMarks(pg, id)).length, 1, 'a repeated tap adds nothing');
+
+  html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  const mazda = between(html, '<h2 id="cars">', '<h2>Dealer Texts not tied').split('<div class="car-wrap">').slice(1).at(-1);
+  assert.ok(mazda.includes('2024 Mazda CX-5') && mazda.includes('class="car s-not_wanted"') && mazda.includes('Put back'));
+  assert.ok(html.includes('Car dropped</span> <span class="muted">#3 2024 Mazda CX-5</span>'), 'the log names the car');
+
+  const dealId = (await pg.query('SELECT id FROM deals WHERE onboarding_id = $1', [id])).rows[0].id;
+  assert.equal((await loadDeal(sql, { id: dealId, onboarding_id: id })).listings.find(item => item.rank === 3).not_wanted.note, 'Not the Mazda');
+  assert.deepEqual((await loadSearch(sql, id)).shortlist.not_wanted, [{ vin: key, car: '2024 Mazda CX-5', why: 'Not the Mazda' }]);
+  assert.deepEqual((await loadBuyerView(sql, id)).cars.map(car => car.rank), [1, 2], 'off the buyer\'s page');
+
+  // Another car at rank 3 (a redo before the lock) doesn't inherit the drop.
+  await pg.query("UPDATE deal_listings SET title = '2024 Mazda CX-50' WHERE deal_id = $1 AND rank = 3", [dealId]);
+  assert.deepEqual((await loadBuyerView(sql, id)).cars.map(car => car.rank), [1, 2, 3]);
+  await pg.query("UPDATE deal_listings SET title = '2024 Mazda CX-5' WHERE deal_id = $1 AND rank = 3", [dealId]);
+
+  assert.equal((await post(sql, { edit: 'restore_car', deal: id, car: key })).statusCode, 303);
+  assert.deepEqual((await carMarks(pg, id)).map(mark => mark.kind), ['car_dropped', 'car_restored']);
+  assert.deepEqual((await loadBuyerView(sql, id)).cars.map(car => car.rank), [1, 2, 3]);
+  // A page loaded before the field was renamed still posts vin=.
+  assert.equal((await post(sql, { edit: 'drop_car', deal: id, vin: VIN_B })).statusCode, 303);
+  assert.equal((await carMarks(pg, id)).at(-1).vin, VIN_B);
+});
+
+test('a car with no photos shows a similar car\'s photo on the ops page, labeled, and none on the buyer\'s page', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  const dealId = (await pg.query('SELECT id FROM deals WHERE onboarding_id = $1', [id])).rows[0].id;
+  await pg.query(`INSERT INTO deal_listings (id, deal_id, rank, title, price_cents, target_price_cents, listing_url, dealer_name, dealer_location, mileage, color, photo_urls)
+    VALUES ($1, $2, 4, '2024 Toyota RAV4 XLE Premium (VIN ending 4411)', 3550000, 3650000, 'https://dealer.example/stock/4', 'Other Toyota', 'Austin',
+      18000, 'Blueprint', '[]'::jsonb)`, [crypto.randomUUID(), dealId]);
+  const html = String((await get(sql, `/api/ops?deal=${id}`)).body);
+  const cards = between(html, '<h2 id="cars">', '<h2>Dealer Texts not tied').split('<div class="car-wrap">').slice(1);
+  const card = title => cards.find(item => item.includes(title));
+
+  const twin = card('2024 Toyota RAV4 XLE Premium');
+  assert.ok(twin.includes(`<img src="/api/ops?deal=${id}&amp;photo=1.0"`), 'the RAV4 on the shortlist stands in');
+  assert.ok(twin.includes('Similar car · photo of #1'));
+  assert.ok(twin.includes('popovertarget="drop-4"'));
+  assert.ok(!card('2024 Toyota RAV4 XLE</span>').includes('Similar car'), 'a car with its own photo shows it, unlabeled');
+  // Another make or model is not similar: the icon, with the ✕.
+  for (const other of ['2023 Honda CR-V EX-L', '2024 Mazda CX-5']) {
+    assert.ok(card(other).includes('<span class="car-photo none">') && !card(other).includes('<img'), other);
+  }
+  const buyer = (await loadBuyerView(sql, id)).cars.find(car => car.rank === 4);
+  assert.equal(buyer.photo_count, 0, 'the buyer\'s page never borrows a photo');
+});
+
+test('a similar car is the same make and model, not just the same first two words', () => {
+  const shot = ['https://photos.example/x.jpg'];
+  const picks = cars => Object.fromEntries([...lookalikes(cars)].map(([rank, car]) => [rank, car.rank]));
+  assert.deepEqual(picks([
+    { rank: 1, title: '2025 Tesla Model Y Long Range', photo_urls: shot }, { rank: 2, title: '2025 Tesla Model 3 Long Range', photo_urls: [] },
+    { rank: 3, title: '2024 Jeep Grand Wagoneer Series II', photo_urls: shot }, { rank: 4, title: '2024 Jeep Grand Cherokee Limited', photo_urls: [] },
+    { rank: 5, title: '2026 Range Rover Velar S', photo_urls: shot }, { rank: 6, title: '2026 Range Rover Sport P460e Dynamic SE', photo_urls: [] },
+    { rank: 7, title: '2026 Land Rover Range Rover Velar', photo_urls: shot }, { rank: 8, title: '2026 Land Rover Range Rover Sport SE', photo_urls: [] },
+    { rank: 9, title: '2026 Lexus RX 450h+ Premium AWD', photo_urls: shot }, { rank: 10, title: '2026 Lexus NX 450h+ Luxury AWD (VIN ending 8343)', photo_urls: [] }
+  ]), {}, 'none of these is the same model');
+  assert.deepEqual(picks([
+    { rank: 1, title: '2026 Lexus NX 450h+ Luxury AWD', color: 'Caviar', photo_urls: shot },
+    { rank: 6, title: '2026 Lexus NX 450h+ Luxury AWD', color: 'Eminent White Pearl', photo_urls: shot },
+    { rank: 3, title: '2026 Lexus NX 450h+ Luxury AWD (VIN ending 8343)', color: 'eminent white pearl', photo_urls: [] },
+    { rank: 7, title: '2025 Lexus NX 350h Premium (VIN ending 9541)', color: 'Iridium', photo_urls: [] },
+    { rank: 9, title: '2025 Jeep Grand Cherokee L', photo_urls: shot }, { rank: 11, title: '2024 Jeep Grand Cherokee Limited', photo_urls: [] }
+  ]), { 3: 6, 7: 6, 11: 9 }, 'the same model: the same color first, then the nearest rank');
 });
 
 test('only a car on this deal can be dropped, and not one the buyer has picked', async (t) => {

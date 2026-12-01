@@ -22,7 +22,7 @@ import {
 // POST with resolve=<event id> answers a needs_mason item (answer or reply) or marks it done,
 // and closes the deal when the answer is one of its "Close: …" option buttons;
 // POST with edit=<close|reopen|agreed|drop|note|drop_car|restore_car> and deal=<intake ID> updates a deal (back=all returns
-// to the front page); drop_car and restore_car take the car's vin.
+// to the front page); drop_car and restore_car take car=<the car's key: its VIN, or carKey's stand-in with none>.
 // With the Deal Tracker on, POST with tracker=<post|approve|discard|retract|revoke|restore|reissue|clear_pick>,
 // deal=<intake ID> and, per update, update=<id> works its panel on the deal page.
 // clear_pick takes pick=<id>. GET ?document=<id> downloads a Buyer Document (any deal's).

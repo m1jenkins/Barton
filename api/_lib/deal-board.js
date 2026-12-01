@@ -4,7 +4,7 @@
 // emails and Dealer Texts. Pure functions: no database, no HTML.
 
 import { answerText, display, oneLine } from './intake-email.js';
-import { agreedOffer, bestPrices, dealerKey, droppedAfter, droppedCars } from './deal-view.js';
+import { agreedOffer, bestPrices, carKey, dealerKey, droppedAfter, droppedCars } from './deal-view.js';
 
 const time = value => new Date(value).getTime();
 const vinKey = vin => String(vin ?? '').trim().toUpperCase();
@@ -551,7 +551,7 @@ export function carBoard(listings, events, { drafts = [], texts = {} } = {}) {
   const cars = listings.map(item => {
     const key = dealerKey(item.dealer_name);
     const entry = { ...item, ...standing(key, vinKey(item.vin) || null, { onlyCar: (carsAt.get(key) ?? []).length === 1 }) };
-    const dropped = gone.get(vinKey(item.vin)) ?? null;
+    const dropped = gone.get(carKey(item)) ?? null;
     return dropped ? { ...entry, state: 'not_wanted', best_cents: null, dropped } : { ...entry, dropped: null };
   });
   const listed = new Set(listings.map(item => dealerKey(item.dealer_name)));
