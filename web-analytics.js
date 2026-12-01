@@ -11,7 +11,7 @@ const publicPaths = new Set(['/', '/index.html', '/about.html', '/how-it-works.h
   '/blog-used-car-inspection-checklist.html',
   '/compare-car-buying-services.html', '/caredge-alternatives.html', '/delivrd-alternatives.html',
   '/delivrd-review.html', '/is-caredge-concierge-worth-it.html', '/used-car-buying-service.html',
-  '/car-negotiation-service.html', '/car-buying-concierge.html', '/car-finder-service.html',
+  '/car-negotiation-service.html', '/car-buyers-advocate.html', '/car-buying-concierge.html', '/car-finder-service.html',
   '/new-car-buying-service.html', '/car-buying-help.html',
   '/cars-selling-below-msrp.html', '/new-car-deals-this-month.html', '/best-compact-suvs.html',
   '/best-hybrid-suvs-under-35000.html', '/cheapest-new-pickup-trucks.html']);
