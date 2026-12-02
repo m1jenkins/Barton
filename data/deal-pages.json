@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-21",
-  "updated": "2026-11-21",
+  "asOf": "2026-12-02",
+  "updated": "2026-12-02",
   "decision": "docs/seo/2026-11-21-deal-pages.md",
   "topCreditRate": 4.41,
   "groups": [
@@ -23,7 +23,7 @@
       "count": 8,
       "min": 3,
       "heading": "A few percent under: 3% to 5%",
-      "intro": "Cars, crossovers and the Ranger, five of them with a hybrid on the pick. A fair deal here takes roughly $1,050 to $1,750 off a $35,000 car. Hyundai, Mazda and Kia add manufacturer money on top this month: see <a href=\"/new-car-deals-this-month.html\">new-car deals this month</a>."
+      "intro": "Cars, crossovers and the Ranger, five of them with a hybrid on the pick. A fair deal here takes roughly $1,050 to $1,750 off a $35,000 car. Hyundai, Kia and Nissan add manufacturer money this month: see <a href=\"/new-car-deals-this-month.html\">new-car deals this month</a>."
     },
     {
       "id": "near",
@@ -36,8 +36,8 @@
   "cars": {
     "ram-1500": {
       "brand": "Ram", "segment": "Pickups", "payRow": 2, "prices": ["VEH-RAM1500-08", "VEH-RAM1500-16", "VEH-RAM1500-18"],
-      "line": "Ram carried 148 days of supply at the end of October against 87 for the industry, and Edmunds counted 126 days to sell a new 2026. Ram’s cash is $5,250 on the Laramie, or $6,750 in Los Angeles.",
-      "needs": ["148 days of supply for Ram", "126 days to sell", "Ram’s cash is $5,250, or $6,750 in Los Angeles"]
+      "line": "Ram carried 148 days of supply at the end of October against 87 for the industry, and Edmunds counted 126 days to sell a new 2026. Ram’s cash is $5,250 on the Laramie, or $6,750 to $7,750 in Los Angeles.",
+      "needs": ["148 days of supply for Ram", "126 days to sell", "Ram’s cash is $5,250, or $6,750 to $7,750 in Los Angeles"]
     },
     "chevrolet-colorado": {
       "brand": "Chevrolet", "segment": "Pickups", "payRow": 0, "prices": ["VEH-COLORADO-07", "VEH-COLORADO-18"],
@@ -171,9 +171,9 @@
     "msrp": {
       "slug": "cars-selling-below-msrp.html",
       "published": "2026-11-21",
-      "title": "New Cars Selling Below MSRP (November 2026): 22 Ranked | Steer Me Right",
+      "title": "New Cars Selling Below MSRP (December 2026): 22 Ranked | Steer Me Right",
       "description": "Which new cars sell furthest under sticker this month: 22 models ranked by how far under MSRP a fair deal runs, with dollars off, this month’s manufacturer offer and the trims that hold at sticker.",
-      "h1": "New cars selling below MSRP (November 2026)",
+      "h1": "New cars selling below MSRP (December 2026)",
       "crumb": "Cars selling below MSRP",
       "image": "https://www.steermeright.com/assets/external/social/drive-right-two-mazda-miatas-1200x630.jpg",
       "lead": [
@@ -208,42 +208,43 @@
     "deals": {
       "slug": "new-car-deals-this-month.html",
       "published": "2026-11-21",
-      "title": "New-Car Deals This Month (November 2026): 0% APR, Cash Back, Leases | Steer Me Right",
+      "title": "New-Car Deals This Month (December 2026): 0% APR, Cash Back, Leases | Steer Me Right",
       "description": "Every current manufacturer offer across 22 models: the best 0% APR deals, the biggest cash back, notable leases and military and college offers, with end dates and a cash-or-0% break-even.",
-      "h1": "New-car deals this month (November 2026): 0% APR, cash back and leases",
+      "h1": "New-car deals this month (December 2026): 0% APR, cash back and leases",
       "crumb": "New-car deals this month",
       "image": "https://www.steermeright.com/assets/external/social/drive-right-two-mazda-miatas-1200x630.jpg",
       "lead": [
-        "The strongest offer this month is Hyundai’s 0% for 60 months on a gas or plug-in Tucson, worth about {tucsonLess} less than the same loan at the average rate on a $36,000 crossover. The one that outlasts November is Kia’s 0% on a leftover 2026 Sportage, good through January 4. Truck buyers should run the arithmetic before taking cash: Chevrolet’s $6,000 beats its 0% only if you can borrow for less than {silveradoEven}%.",
-        "{liveCount} offers on {carCount} models are in the tables below, and {novCount} of them end November 30. Offers differ by ZIP, and every figure comes from the price guides, read {readSpan}."
+        "The broadest 0% this month is still Hyundai’s, for 60 months on a gas or plug-in Tucson, worth about {tucsonLess} less than the same loan at the average rate on a $36,000 crossover. Nissan now puts 0% on the gas Rogue, and Toyota’s Tundra gets 0.99% in Chicago. Truck buyers should run the arithmetic before taking cash: Chevrolet’s $6,000 beats its 0% only if you can borrow for less than {silveradoEven}%.",
+        "{liveCount} offers on {carCount} models are in the tables below. Most run to January 4, 2027, but {monthEndCount} end in December, most of them Ford’s on December 9. Offers differ by ZIP, and every figure comes from the price guides, read {readSpan}."
       ],
       "picksHeading": "The four to look at",
       "picks": [
         {
           "slug": "hyundai-tucson-price.html", "label": "Financing", "figure": "0%", "option": 0,
-          "who": "Anyone financing a gas or plug-in crossover for the full 60 months.",
-          "catch": "The Hybrid gets 2.9% instead, and Hyundai’s plug-in offers were read in Los Angeles only.",
-          "needs": ["Plug-in offers were read at 90012 only"]
+          "who": "Anyone financing a gas or plug-in crossover for the full 60 months, with no payments for the first 90 days.",
+          "catch": "The Hybrid gets 2.9% instead, and Hyundai’s bonus cash goes in as a down payment with its own financing; Hyundai doesn’t say whether it goes with the 0%.",
+          "needs": ["as a down payment", "plus no payments for 90 days"]
         },
         {
-          "slug": "kia-sportage-price.html", "label": "Financing", "figure": "0%", "option": 0,
-          "who": "Shoppers who won’t close by November 30: Kia’s offers run to January 4, and a 2027 Hybrid gets 0.90% for 48 months.",
-          "catch": "Kia says only a limited number of customers qualify.",
-          "needs": ["only a limited number of customers qualify"]
+          "slug": "nissan-rogue-price.html", "label": "Financing", "figure": "0%", "option": 0,
+          "who": "Gas Rogue buyers financing for five years. Nissan’s 0% covers the 2027 and 2026, and it beats the $3,000 cash unless your own rate is under {even}.",
+          "catch": "Nissan says the cash can’t be combined with its special rate, and the $3,000 wasn’t shown in New York.",
+          "pair": { "rate": 0, "cash": 1 },
+          "needs": ["Nissan says the $3,000 cash can’t be combined with its special rate", "On a 2027 gas Rogue in Chicago, Dallas and Los Angeles"]
         },
         {
           "slug": "chevrolet-silverado-1500-price.html", "label": "Financing", "figure": "0%", "option": 0,
           "who": "V8 truck buyers who haven’t lined up a loan yet. Compare it with the $6,000 cash on the same truck: the cash wins if your credit union beats {even}.",
           "catch": "Some buyers won’t qualify for 0%, and the cash and the rate can’t be combined.",
           "pair": { "rate": 0, "cash": 1 },
-          "needs": ["Some buyers won’t qualify"]
+          "needs": ["Some buyers won’t qualify", "The cash can’t go with special financing or a lease"]
         },
         {
           "slug": "toyota-tundra-price.html", "label": "Financing", "figure": "1.99%", "option": 0,
-          "who": "Truck buyers who finance for six years. The rate covers the i-FORCE MAX hybrid trims, and it beats the $1,000 cash unless your own rate is under {even}.",
-          "catch": "The TRD Pro is left out, and the gas trims get 2.99% in most regions.",
+          "who": "Truck buyers who finance for six years. The 1.99% covers the 2026 in all four regions, and it beats the $1,000 cash unless your own rate is under {even}.",
+          "catch": "The cash and the rate don’t combine, and the 0.99% on seven trims is Chicago only.",
           "pair": { "rate": 0, "cash": 2 },
-          "needs": ["except the TRD Pro", "2.99% APR for up to 72 months"]
+          "needs": ["It doesn’t combine with the $1,000 cash", "Chicago adds 0.99% on seven trims"]
         }
       ],
       "aprHeading": "Best APR deals",
@@ -251,15 +252,14 @@
       "aprFeature": 3.99,
       "aprMoreSummary": "Rates above 3.99%",
       "cashHeading": "Biggest cash back",
-      "cashIntro": "At Ford, Chevrolet, GMC, Mazda, Ram and on the Toyota Tundra, the cash replaces the low rate: you take one or the other. Hyundai’s cash needs Hyundai financing in the regions that say so.",
+      "cashIntro": "At Chevrolet, Nissan, Ram and on the Toyota Tundra, the cash replaces the low rate: you take one or the other. Ford lists its cash and its rates as separate offers without saying whether they combine. Hyundai’s Elantra cash is for the SE and doesn’t go with Hyundai’s special lease or low rate.",
       "cashNeeds": [
-        { "slug": "ford-f-150-price.html", "text": "Ford won’t combine 0% with the $4,500" },
-        { "slug": "chevrolet-silverado-1500-price.html", "text": "The cash can’t be combined with special financing or a lease" },
-        { "slug": "gmc-sierra-1500-price.html", "text": "Not with GMC financing or a lease" },
-        { "slug": "mazda-cx-5-price.html", "text": "can’t be combined with its special APR or lease" },
-        { "slug": "ram-1500-price.html", "text": "The 0% can’t be combined with any other incentive" },
+        { "slug": "ford-f-150-price.html", "text": "Ford lists the $3,000 cash and the two rates as separate offers" },
+        { "slug": "chevrolet-silverado-1500-price.html", "text": "The cash can’t go with special financing or a lease" },
+        { "slug": "nissan-rogue-price.html", "text": "Nissan says the $3,000 cash can’t be combined with its special rate" },
+        { "slug": "ram-1500-price.html", "text": "Not compatible with any other incentive programs or offers" },
         { "slug": "toyota-tundra-price.html", "text": "It doesn’t combine with the $1,000 cash" },
-        { "slug": "hyundai-elantra-price.html", "text": "the car must be financed through Hyundai Motor Finance" }
+        { "slug": "hyundai-elantra-price.html", "text": "Special Lease or Low APR program through Hyundai Motor Finance" }
       ],
       "choiceHeading": "Cash or 0%?",
       "choiceIntro": "Each row takes the guide’s loan (price, term and the {baseRate}% average new-car rate from Experian) and finds the loan rate at which the cash and the low rate cost the same. If your bank or credit union quotes less than the last column, take the cash. Borrowers with top credit averaged {topCredit}%, so the cash wins more often for them.",
@@ -267,40 +267,42 @@
         { "slug": "chevrolet-silverado-1500-price.html", "text": "4.41%" }
       ],
       "choice": [
-        { "slug": "ford-f-150-price.html", "rate": 1, "cash": 2 },
-        { "slug": "gmc-sierra-1500-price.html", "rate": 0, "cash": 1 },
+        { "slug": "ford-f-150-price.html", "rate": 0, "cash": 2 },
         { "slug": "chevrolet-silverado-1500-price.html", "rate": 0, "cash": 1 },
         { "slug": "ram-1500-price.html", "rate": 0, "cash": 1 },
         { "slug": "toyota-tundra-price.html", "rate": 0, "cash": 2 },
-        { "slug": "mazda-cx-5-price.html", "rate": 0, "cash": 1 },
-        { "slug": "ford-ranger-price.html", "rate": 1, "cash": 0 }
+        { "slug": "nissan-rogue-price.html", "rate": 0, "cash": 1 },
+        { "slug": "chevrolet-colorado-price.html", "rate": 0, "cash": 1 },
+        { "slug": "ford-ranger-price.html", "rate": 1, "cash": 0 },
+        { "slug": "hyundai-elantra-price.html", "rate": 1, "cash": 0 }
       ],
-      "choiceAfter": "The F-150 row uses Ford’s 1.9% plus $1,500, because its 0% ended November 16 in most regions. The Ranger row weighs Ford’s 4.9% against $2,500 cash; Ford lists them as separate offers and doesn’t say whether they combine. Ram’s 0% also gives up employee pricing, which this arithmetic leaves out.",
+      "choiceAfter": "The F-150 row weighs Ford’s 0% plus $500 against its $3,000 cash, and the Ranger row its 4.9% against $2,500 cash; Ford lists them as separate offers, doesn’t say whether they combine, and ends both on December 9. Ram’s 0% also gives up employee pricing, which this arithmetic leaves out.",
       "leaseHeading": "Notable leases",
       "leaseIntro": "A payment alone hides the money due at signing, so the last column spreads it over the term. Each segment shows the five cheapest by that measure, for the first region the guide lists; other regions differ.",
       "leaseTop": 5,
       "programHeading": "Military, college, first-responder and loyalty offers",
-      "programIntro": "Most makers pay $500 to military buyers and recent graduates, usually only if you finance or lease through the maker’s own lender. The bigger amounts go to owners: Mazda’s loyalty reward is up to $1,000, and Chevrolet pays $2,000 to Tacoma, Ranger and other rival-truck owners on a Colorado.",
+      "programIntro": "Most makers pay $500 to military buyers and recent graduates, usually only if you finance or lease through the maker’s own lender. The bigger amounts go to owners: Nissan pays $1,500 to RAV4 owners who trade in for a Rogue Hybrid, Mazda $1,000 to its owners in Dallas, and Honda $750 to Hyundai, Kia, Subaru and Toyota owners on a CR-V in nine states.",
       "programNeeds": [
-        { "slug": "mazda-cx-5-price.html", "text": "$1,000 in Dallas" },
-        { "slug": "chevrolet-colorado-price.html", "text": "$2,000 for owners or lessees of a 2012 or newer Ford Bronco or Ranger" }
+        { "slug": "nissan-rogue-price.html", "text": "$1,500 for owners of a 2021 or newer Toyota RAV4 who trade it in" },
+        { "slug": "mazda-cx-5-price.html", "text": "$1,000 in Dallas for current Mazda owners" },
+        { "slug": "honda-cr-v-price.html", "text": "$750 for owners of a 2012 or newer Hyundai, Kia, Subaru or Toyota" }
       ],
       "brandHeading": "Offers by brand",
       "regionHeading": "Offers differ by ZIP",
       "regionIntro": "The guides read each maker’s page at four ZIP codes: 60601 (Chicago), 75201 (Dallas), 90012 (Los Angeles) and 10001 (New York). A few of the differences that cost real money:",
       "regions": [
-        { "text": "Ford’s F-150 cash applies to the XLT alone in most regions, but the New York area adds the STX and Lariat.", "needs": [{ "slug": "ford-f-150-price.html", "text": "In the New York area, also STX and Lariat." }] },
-        { "text": "Ram’s bonus cash on a Laramie is $5,250 in Chicago, Dallas and New York and $6,750 in Los Angeles, which has no 0% offer. Dallas adds $1,000 for Texas residents.", "needs": [{ "slug": "ram-1500-price.html", "text": "Los Angeles pays $6,750" }, { "slug": "ram-1500-price.html", "text": "$1,000 more for Texas residents" }, { "slug": "ram-1500-price.html", "text": "none in Los Angeles" }] },
-        { "text": "Mazda’s 0% runs up to 36 months in Dallas, Los Angeles and New York but up to 60 months on the Preferred alone in Chicago. Its loyalty reward is $1,000 in Dallas and $500 in New York.", "needs": [{ "slug": "mazda-cx-5-price.html", "text": "$1,000 in Dallas, $750 in Chicago and Los Angeles, $500 in New York" }, { "slug": "mazda-cx-5-price.html", "text": "0% APR for up to 60 months" }] },
+        { "text": "Ford’s F-150 STX lease shows only in Chicago; Dallas, Los Angeles and New York list no F-150 lease.", "needs": [{ "slug": "ford-f-150-price.html", "text": "in Chicago. Not shown in Dallas, Los Angeles or New York." }] },
+        { "text": "Ram’s bonus cash on a 2026 Laramie is $5,250 in Chicago and Dallas and $7,750 in Los Angeles, which has no 0% offer. New York shows no 2026 cash beyond $2,000 for current FCA lessees, and Dallas adds $1,000 for Texas residents.", "needs": [{ "slug": "ram-1500-price.html", "text": "$7,750 on a Laramie" }, { "slug": "ram-1500-price.html", "text": "none in Los Angeles" }, { "slug": "ram-1500-price.html", "text": "It is the only cash New York shows" }, { "slug": "ram-1500-price.html", "text": "$1,000 more for Texas residents" }] },
+        { "text": "Mazda’s 0% runs up to 36 months in Dallas, Los Angeles and New York but up to 60 months on the Preferred alone in Chicago, and only Los Angeles puts 0% on the 2027.", "needs": [{ "slug": "mazda-cx-5-price.html", "text": "0% APR for up to 60 months" }, { "slug": "mazda-cx-5-price.html", "text": "0% for up to 36 months in Los Angeles" }] },
         { "text": "Honda’s CR-V rate is 3.49% in Chicago and Dallas and 3.99% in Los Angeles and New York, and it applies to the 2027 only.", "needs": [{ "slug": "honda-cr-v-price.html", "text": "3.49% in Chicago and Dallas, 3.99% in Los Angeles and New York" }] },
-        { "text": "Toyota’s $500 military and college rebates are not offered in Alabama, Florida, Georgia, Hawaii, North Carolina or South Carolina.", "needs": [{ "slug": "toyota-corolla-price.html", "text": "Not offered in AL, FL, GA, HI, NC or SC" }] },
+        { "text": "Toyota’s Tundra gets 0.99% on seven trims in Chicago, while Dallas, Los Angeles and New York get 1.99%. Toyota’s $500 military and college rebates are not offered in Alabama, Florida, Georgia, North Carolina or South Carolina.", "needs": [{ "slug": "toyota-tundra-price.html", "text": "Chicago adds 0.99% on seven trims" }, { "slug": "toyota-corolla-price.html", "text": "Not offered in AL, FL, GA, NC or SC" }] },
         { "text": "A 2027 Corolla LE lease is $229 a month with $3,999 due in Chicago and $299 with $299 due in New York, so the cheaper payment is the dearer lease.", "needs": [{ "slug": "toyota-corolla-price.html", "text": "$229 a month for 39 months with $3,999 due in Chicago" }, { "slug": "toyota-corolla-price.html", "text": "$299 with $299 due in New York" }] }
       ],
       "endsHeading": "What ends when",
       "endsIntro": "End dates are the contract or delivery date the maker prints, and each guide says which. Offers with no date are listed last.",
       "ledgerSummary": "Every offer in the 22 guides, with its end date",
       "faq": [
-        ["Can I get 0% APR and cash back together?", "Seldom. On the F-150, Silverado, Sierra, CX-5, Ram and Tundra the cash and the low rate are separate offers. A small bonus sometimes rides with the rate, such as Ford’s $500 with its 0%, but the headline cash does not."],
+        ["Can I get 0% APR and cash back together?", "Seldom. On the Silverado, Colorado, Ram, Tundra and Rogue the maker says the cash and the low rate don’t combine, and Ford lists them as separate offers. A small bonus sometimes rides with the rate, such as Ford’s $500 with its 0% or GMC’s $2,000 with its diesel 0%, but the headline cash does not."],
         ["Does every buyer get these rates?", "No. The rates and leases need approval through the maker’s own lender, and most are for well-qualified buyers. The guides say which offers need which lender."],
         ["Is the dealer’s discount on top of the manufacturer’s offer?", "The price guides treat them as separate lines, and the <a href=\"/cars-selling-below-msrp.html\">list of cars selling below MSRP</a> covers the dealer side. Ask for both on one written quote so you can see the price after each."]
       ],

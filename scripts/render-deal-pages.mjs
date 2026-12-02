@@ -10,8 +10,10 @@ import path from 'node:path';
 import { shell, askMason } from './render-market-pages.mjs';
 import {
   breakEven, cardEnd, carKey, checkNeeds, discountRange, dollars, dollarsOff, endState, fill, longDate, midpoint,
-  offerLedger, percentText, rankCars, roundTo50, shortDate, strip, totalPaid,
+  monthNumber, offerLedger, percentText, rankCars, roundTo50, shortDate, strip, totalPaid,
 } from './deal-model.mjs';
+
+const monthName = iso => Object.keys(monthNumber).find(name => monthNumber[name] === Number(iso.slice(5, 7)));
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
@@ -27,6 +29,7 @@ const readSpan = vehicles => {
   const [first, last] = [dates[0], dates.at(-1)];
   const month = iso => longDate(iso).replace(/ \d+, \d{4}$/, '');
   const day = iso => Number(iso.slice(8));
+  if (first === last) return `on ${longDate(first)}`;
   return first.slice(0, 7) === last.slice(0, 7) ? `${month(first)} ${day(first)} to ${day(last)}, ${first.slice(0, 4)}` : `${longDate(first)} to ${longDate(last)}`;
 };
 const needsFor = (slug, list) => (list || []).map(text => ({ slug, text }));
@@ -302,7 +305,8 @@ function dealsPage(config, vehicles, sources) {
     silveradoEven: String(evenFor('chevrolet-silverado-1500-price.html')),
     liveCount: String(alive.length),
     carCount: String(vehicles.length),
-    novCount: String(alive.filter(offer => offer.end.first === '2026-11-30').length),
+    monthEndCount: String(alive.filter(offer => offer.end.first?.slice(0, 7) === config.asOf.slice(0, 7)).length),
+    month: monthName(config.asOf),
     baseRate: String(baseRate),
     topCredit: String(config.topCreditRate),
   };
@@ -368,7 +372,7 @@ ${table(`Cheapest advertised leases on ${segment === 'SUVs' ? 'SUVs' : segment.t
     const cars = vehicles.filter(vehicle => config.cars[carKey(vehicle)].brand === brand);
     const links = (config.brandOffers[brand] || []).map(id => sourceByFrom[id]).filter(Boolean);
     return `<div class="dl-brand">
-<h3>${brand} incentives, November 2026</h3>
+<h3>${brand} incentives, ${monthName(config.asOf)} ${config.asOf.slice(0, 4)}</h3>
 ${links.length ? `<p class="dl-brand__src">Offer pages read: ${links.map(source => `<a href="${source.url}" rel="noopener">${esc(source.title)}</a> (read for the ${source.vehicle.name} guide)`).join(', ')}.</p>` : `<p class="dl-brand__src">Read from the car’s price guide.</p>`}
 <ul role="list" class="dl-brand__cars">
 ${cars.map(vehicle => `<li><h4>${carLink(vehicle)}</h4><ul role="list">

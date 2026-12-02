@@ -54,6 +54,8 @@ Sources: every outside link is a guide's own source under a new id (`VEH-DEAL-01
 3. `npm run build:deals`, then read the verdict paragraph of each page against the tables. Bump the `sitemap.xml` `lastmod` for both pages, the `next_review` of the `VEH-DEAL-*` and `VEH-INC-*` registry rows, and the date in `llms.txt`, `blog.html` copy and the inventory notes.
 4. If a month's guides are not refreshed, take the deals page down (or set it to noindex) rather than leave expired offers up; the ranking page ages more slowly but its "headline offer" column shares the problem.
 
+**December 2, 2026 refresh.** All 22 guides' offers were reread on the makers' own pages in the built-in browser (Claude's in-app browser) at the four ZIPs; automated fetches of most makers' pages return 403, so read them in the browser. Subaru's ZIP box only switched for 60601 and 78702 (Austin). Most offers run to January 4, 2027, but Ford's end December 9, 2026, so the Ford rows go stale first. Listings-connector (MarketCheck) incentive data is not a source for these pages. The four picks are now the Tucson 0%, the gas Rogue's 0% against $3,000, the Silverado's 0% against $6,000 and the Tundra's 1.99% against $1,000; the GMC Sierra and Mazda CX-5 rows left the cash-or-0% table because their cash offers ended.
+
 At model-year changeover: new guides need a `cars` entry (brand, segment, `payRow`, `prices` source ids, a `line` with `needs`), a `brandOffers` entry if the maker is new, and source rows.
 
 ## Open items for Mason

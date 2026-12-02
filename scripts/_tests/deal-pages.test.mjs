@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvRows, htmlDocument } from '../metro-release.mjs';
 import { renderDealPages } from '../render-deal-pages.mjs';
-import { cardEnd, checkNeeds, classify, discountRange, endState, fill, rankCars } from '../deal-model.mjs';
+import { cardEnd, checkNeeds, classify, discountRange, endState, fill, longDate, offerLedger, rankCars } from '../deal-model.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -92,10 +92,13 @@ test('the ranking page lists every guide, in order of the fair-deal midpoint', a
   assert.deepEqual([...names].toSorted(), Object.keys(config.cars).toSorted(), 'data/deal-pages.json covers exactly the guides');
 });
 
-test('offers that end November 30 show the date, and ended offers are flagged', async () => {
+test('offers show their end dates, and only offers ended in most regions are flagged', async () => {
   const html = await read(config.pages.deals.slug);
-  assert.match(html, /November 30, 2026/);
-  assert.match(html, /Over in most regions/);
+  const offers = offerLedger(vehicles, config);
+  const ends = offers.filter(offer => offer.end.state === 'live' && offer.end.first).map(offer => offer.end.first);
+  assert.ok(ends.length, 'some offers carry an end date');
+  assert.ok(ends.every(iso => html.includes(longDate(iso))), 'every live end date appears on the page');
+  assert.equal(/Over in most regions/.test(html), offers.some(offer => offer.end.state === 'mostly-over'));
   const document = htmlDocument(html);
   assert.match(document.visibleText, /End dates are the contract or delivery date/);
 });
