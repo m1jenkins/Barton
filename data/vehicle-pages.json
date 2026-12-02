@@ -292,7 +292,7 @@
             "offer": "Military, first responder and college",
             "detail": "Ford’s recognition programs. The amount varies by market, and Ford shows it only after you verify eligibility.",
             "applies": "New 2025, 2026 and 2027 Fords",
-            "ends": "January 4, 2027"
+            "ends": ""
           },
           {
             "offer": "2027 F-150",
@@ -348,8 +348,8 @@
           {
             "title": "Military, first responder or college?",
             "text": "Ford’s recognition offers cover new 2025, 2026 and 2027 Fords. Ford shows the amount only after you verify eligibility.",
-            "figure": "Jan 4",
-            "unit": "2027 end date",
+            "figure": "Ask",
+            "unit": "for the end date",
             "detail": "Amount varies by market",
             "href": "/#plans",
             "link": "Ask us"
@@ -13766,8 +13766,8 @@
         "choice": {
           "eyebrow": "Cash or 3.49%",
           "title": "At a 6.35% loan, the $2,000 beats the 3.49% by about {gap}",
-          "text": "Hyundai’s fine print keeps the $2,000 away from its low-APR and lease offers, so you pick one. Each bar is how much less you pay in total than at the 6.35% average new-car rate, on a $25,500 Elantra SE over 60 months. The cash bar assumes a 6.35% loan from your bank, so get your bank’s rate first.",
-          "price": 25500,
+          "text": "Hyundai’s fine print keeps the $2,000 away from its low-APR and lease offers, so you pick one. Each bar is how much less you pay in total than at the 6.35% average new-car rate, on a $23,000 Elantra SE over 60 months. The cash bar assumes a 6.35% loan from your bank, so get your bank’s rate first.",
+          "price": 23000,
           "months": 60,
           "baseRate": 6.35,
           "options": [
@@ -17438,7 +17438,7 @@
             "offer": "Military, first responder and college",
             "detail": "Ford’s recognition programs give cash toward a new Ford. Ford shows the amount only after you verify eligibility.",
             "applies": "New 2025, 2026 and 2027 Fords",
-            "ends": "January 4, 2027"
+            "ends": ""
           },
           {
             "offer": "2027 Ranger",
@@ -17478,8 +17478,8 @@
           {
             "title": "Military, student or first responder?",
             "text": "Ford’s recognition programs give cash toward a new Ford. Ford shows the amount only after you verify eligibility. Ask the dealer whether it stacks with the December offers.",
-            "figure": "Jan 4",
-            "unit": "2027 end date",
+            "figure": "Ask",
+            "unit": "for the end date",
             "detail": "Amount shown after verification",
             "href": "/#plans",
             "link": "Ask us"

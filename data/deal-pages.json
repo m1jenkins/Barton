@@ -289,7 +289,7 @@
       ],
       "brandHeading": "Offers by brand",
       "regionHeading": "Offers differ by ZIP",
-      "regionIntro": "The guides read each maker’s page at four ZIP codes: 60601 (Chicago), 75201 (Dallas), 90012 (Los Angeles) and 10001 (New York). A few of the differences that cost real money:",
+      "regionIntro": "The guides read each maker’s page at four ZIP codes: 60601 (Chicago), 75201 (Dallas), 90012 (Los Angeles) and 10001 (New York); Subaru’s at Chicago and Austin only. A few of the differences that cost real money:",
       "regions": [
         { "text": "Ford’s F-150 STX lease shows only in Chicago; Dallas, Los Angeles and New York list no F-150 lease.", "needs": [{ "slug": "ford-f-150-price.html", "text": "in Chicago. Not shown in Dallas, Los Angeles or New York." }] },
         { "text": "Ram’s bonus cash on a 2026 Laramie is $5,250 in Chicago and Dallas and $7,750 in Los Angeles, which has no 0% offer. New York shows no 2026 cash beyond $2,000 for current FCA lessees, and Dallas adds $1,000 for Texas residents.", "needs": [{ "slug": "ram-1500-price.html", "text": "$7,750 on a Laramie" }, { "slug": "ram-1500-price.html", "text": "none in Los Angeles" }, { "slug": "ram-1500-price.html", "text": "It is the only cash New York shows" }, { "slug": "ram-1500-price.html", "text": "$1,000 more for Texas residents" }] },
