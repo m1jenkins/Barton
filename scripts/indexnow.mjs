@@ -9,6 +9,8 @@
 //
 // Run it after a deploy is live. The key file (<key>.txt at the site root) must be
 // reachable at https://www.steermeright.com/<key>.txt or the engines reject the ping.
+// In a Claude cloud session, Node's fetch ignores the proxy: run it as
+// NODE_USE_ENV_PROXY=1 npm run indexnow (api.indexnow.org must be an allowed host).
 
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
