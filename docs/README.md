@@ -41,7 +41,6 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [seo/2026-11-15-vehicle-price-pages.md](seo/2026-11-15-vehicle-price-pages.md): the per-model price pages and car-versus-car pages; how they are generated, sourcing rules, the monthly incentive refresh and open items.
 - [seo/2026-11-27-search-console-traffic-review.md](seo/2026-11-27-search-console-traffic-review.md): the first Search Console pull for steermeright.com (Nov 5–25) with Vercel referrers: what is automated noise, which pages earn clicks, where to work next and how to re-measure on December 27.
 - [seo/2026-11-30-car-buyers-advocate-and-broker-fees.md](seo/2026-11-30-car-buyers-advocate-and-broker-fees.md): the car buyer's advocate page for the advocate and buying-agent searches, the expanded broker-fee and broker-vs-dealer sections on the cost page, their sources and an open California licensing question for Mason.
-- [seo/2026-11-28-roundup-outreach.md](seo/2026-11-28-roundup-outreach.md): "best car buying service" roundups where Steer Me Right could be added, ranked, with two pitch templates Mason sends himself.
 - [seo/2026-11-21-deal-pages.md](seo/2026-11-21-deal-pages.md), [seo/2026-11-21-roundup-pages.md](seo/2026-11-21-roundup-pages.md), [seo/2026-11-21-hybrid-pages.md](seo/2026-11-21-hybrid-pages.md), [seo/2026-11-21-problems-pages.md](seo/2026-11-21-problems-pages.md): the four page families built from the price guides.
 
 ### Metro drafts
