@@ -103,7 +103,7 @@ export function allSources(car, shared) {
   return [...own, ...extra];
 }
 
-function hybridPage(car, vehicle, shared, comparisons, coded, updated) {
+function hybridPage(car, vehicle, shared, comparisons, coded, updated, all = []) {
   const checked = longDate(car.checkedOn);
   const name = vehicle.name, short = car.short;
   const guide = `/${car.priceGuide}`;
@@ -238,7 +238,12 @@ ${car.reddit.after ? `<p>${car.reddit.after}</p>` : ''}
     { label: 'EPA combined', value: `${firstRow.hybrid.comb} <small>mpg hybrid against ${firstRow.gas.comb} gas</small>`, section: 'mpg' },
     { label: 'Verdict', value: `${car.verdict.answer}<small>${car.verdict.detail}</small>`, section: 'overview' },
   ];
-  const relatedLinks = [`<a href="${guide}">${name} price guide</a>`, ...related.map(cmp => `<a href="/${cmp.slug}">${cmp.crumb}</a>`)];
+  // Links to the other pages about this car, so no hybrid page hangs off its price guide alone: the car's problems-by-year
+  // page (when its copy is ready) and its head-to-heads. The other hybrid-vs-gas pages are listed under the sources.
+  const problemsFile = path.join(root, 'data/problems-pages', `${car.key}.json`);
+  const problemsLink = existsSync(problemsFile) && JSON.parse(readFileSync(problemsFile, 'utf8')).status === 'ready' ? [`<a href="/${car.key}-problems.html">${name} problems by year</a>`] : [];
+  const relatedLinks = [`<a href="${guide}">${name} price guide</a>`, ...problemsLink, ...related.map(cmp => `<a href="/${cmp.slug}">${cmp.crumb}</a>`)];
+  const otherHybrids = all.filter(other => other.car.key !== car.key).map(other => `<a href="/${other.car.slug}">${other.vehicle.name}</a>`);
 
   const body = `<article class="vp hp">
 <header class="vp-head vp-width">
@@ -356,7 +361,7 @@ ${sources.map(source => `<li><a href="${source.url}" rel="noopener">${source.tit
 </ul>
 </details>
 <p>Related: ${relatedLinks.join(', ')}, <a href="/new-car-buying-service.html">new car buying service</a> and <a href="/car-negotiation-service.html">car negotiation service</a>.</p>
-<details class="vp-credits"><summary>Photo credits</summary>
+${otherHybrids.length ? `<p>Is the hybrid worth it on other cars? ${otherHybrids.join(', ')}.</p>\n` : ''}<details class="vp-credits"><summary>Photo credits</summary>
 <ul>${credit('Main photo', vehicle.photo)}</ul>
 </details></section>
 </div>
@@ -390,7 +395,7 @@ export async function renderHybridPages() {
   const links = stylesheets.map((file, index) => sheetLink(file, css[index])).join('\n    ');
   return cars.map(({ car, vehicle, coded }) => {
     const updated = car.checkedOn > shared.updated ? car.checkedOn : shared.updated;
-    const page = hybridPage(car, vehicle, shared, comparisons, coded, updated);
+    const page = hybridPage(car, vehicle, shared, comparisons, coded, updated, cars);
     const html = shell(chrome, { ...page, published: car.published, updated }, page.body);
     return { slug: page.slug, html: html.replace('</head>', `    ${links}\n</head>`) };
   });

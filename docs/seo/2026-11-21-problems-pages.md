@@ -145,6 +145,7 @@ NHTSA counts grow as owners file and as new recalls land. Each month (with the p
 ## Decisions and rules from the build
 
 - The family is separate from the price guides. The price guide's "Safety" and "New, used or CPO" sections stay as they are; the coordinator links the problems pages from them.
+- Links between the families (December 3, 2026, after a Bing audit found each problems page had two pages linking to it). A problems page links the same car's hybrid-vs-gas page when one exists, the problems pages of the cars it has a head-to-head with, and every other problems page in a closed list under the sources. The car-versus-car pages link both cars' problems pages from their reliability section, and the roundups link each ranked car's. All of it is worked out at build time from which data files exist, so adding a car means `npm run build:problems && npm run build:hybrids && npm run build:vehicles && npm run build:roundups`.
 - The Reddit sections are built at render time from each car's coded file, so the figures cannot drift. Those files cover January 2025 onward.
 - The verdict marks use sign blue (Buy), mid gray (Check first) and ink (Avoid), with the word always printed, so color is never the only signal.
 - The renderer reuses the price guide's photo and credits. No new images.

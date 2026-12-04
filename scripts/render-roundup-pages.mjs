@@ -63,6 +63,14 @@ ${card.items.map(item => `<li>${tick}${item}</li>`).join('\n')}
 
 // ---- data lookups ----
 const carSentimentFile = vehicle => `data/reddit-sentiment/cars/${vehicle.slug.replace(/-price\.html$/, '')}.json`;
+// The problems-by-year and hybrid-vs-gas pages that exist for a price guide's car (carPages in render-vehicle-pages.mjs).
+function carPages(slug) {
+  const key = slug.replace(/-price\.html$/, ''), pages = [];
+  const problems = path.join(root, 'data/problems-pages', `${key}.json`);
+  if (existsSync(problems) && JSON.parse(readFileSync(problems, 'utf8')).status === 'ready') pages.push([`/${key}-problems.html`, 'problems']);
+  if (existsSync(path.join(root, 'data/hybrid-pages', `${key}.json`))) pages.push([`/${key}-hybrid-vs-gas.html`, 'hybrid']);
+  return pages;
+}
 function trimPrice(vehicle, name, col = 0) {
   const trim = vehicle.trims.rows.find(row => row.name === name);
   if (!trim) throw new Error(`${vehicle.slug} has no trim "${name}"`);
@@ -173,6 +181,7 @@ const itemLinks = entry => {
   if (entry.guide) parts.push(`<a href="/${entry.guide}">${entry.name.replace(/ Hybrid$/, '')} price guide</a>`);
   const versus = versusLinks(entry);
   if (versus) parts.push(`Head to head: ${versus}`);
+  if (entry.guide) for (const [href, kind] of carPages(entry.guide)) parts.push(`<a href="${href}">${entry.name.replace(/ Hybrid$/, '')} ${kind === 'problems' ? 'problems by year' : 'hybrid vs gas'}</a>`);
   return parts.length ? `<p class="rp-links">${parts.join(' · ')}</p>` : '';
 };
 const photoFigure = (entry, label) => entry.guideData ? `<figure class="rp-item__photo">${picture(entry.guideData.photo, [640, 960], '(max-width: 760px) 92vw, 340px')}</figure>` : '';

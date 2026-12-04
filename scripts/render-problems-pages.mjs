@@ -178,7 +178,7 @@ ${negatives.length ? `<section class="pb-rd-more"><h3>Other complaints that come
 }
 
 // ---- the page ----
-function problemsPage(car, vehicle, comparisons, coded, updated) {
+function problemsPage(car, vehicle, comparisons, coded, updated, ready = []) {
   const checked = longDate(car.checkedOn);
   const figures = yearFigures(car);
   const baseline = baselineOf(figures);
@@ -198,6 +198,14 @@ function problemsPage(car, vehicle, comparisons, coded, updated) {
   const rated = figures.filter(item => item.rate !== null);
   const recent = pooled(car, 2023, 2025);
   const versus = comparisons.filter(cmp => cmp.cars.some(entry => entry.slug === car.guide));
+  // Links to the other pages about this car and its rivals, so no problems page hangs off its price guide alone: the same
+  // car's hybrid-vs-gas page (when one exists), the problems pages of the cars it has a head-to-head with, and every other
+  // problems page in a closed list under the sources.
+  const hybridPage = existsSync(path.join(root, 'data/hybrid-pages', `${car.key}.json`)) ? `/${car.key}-hybrid-vs-gas.html` : null;
+  const rivalKeys = [...new Set(versus.flatMap(cmp => cmp.cars).filter(entry => entry.slug !== car.guide).map(entry => entry.slug.replace(/-price\.html$/, '')))];
+  const rivals = rivalKeys.map(key => ready.find(other => other.key === key)).filter(Boolean);
+  const others = ready.filter(other => other.key !== car.key);
+  const rivalLinks = rivals.map(other => `<a href="/${other.slug}">${other.name} problems</a>`).join(', ');
   const topParts = Object.entries(Object.values(car.nhtsa.byYear).reduce((sum, row) => { for (const [name, n] of Object.entries(row.components)) sum[name] = (sum[name] ?? 0) + n; return sum; }, {}))
     .filter(([name]) => name !== 'UNKNOWN OR OTHER').sort((x, y) => y[1] - x[1]).slice(0, 8);
   const totalComplaints = figures.reduce((sum, item) => sum + item.complaints, 0);
@@ -247,7 +255,7 @@ ${table('years-caption', `${car.name} model years ${startOf(car)} to ${car.nhtsa
 <h2>Complaints per 100,000 sold, by model year</h2>
 ${rateColumns(figures, car)}
 <p class="vp-note">NHTSA owner complaints for each model year over that calendar year’s U.S. sales, ${startOf(car)} to ${lastRatedYear}. A newer model year has had less time on the road to collect complaints, so its bar is still growing. The ${car.nhtsa.years[1]} model year has no full year of sales and is not charted.${car.chartNote ? ` ${subst(car.chartNote)}` : ''}</p>
-${versus.length ? `<p class="vp-note">The same method runs on our head-to-head pages: ${versus.map(cmp => `<a href="/${cmp.slug}">${cmp.crumb}</a>`).join(', ')}.</p>` : ''}
+${versus.length ? `<p class="vp-note">The same method runs on our head-to-head pages: ${versus.map(cmp => `<a href="/${cmp.slug}">${cmp.crumb}</a>`).join(', ')}.${rivals.length ? ` The same year-by-year table for ${rivals.length > 1 ? 'its rivals' : 'its rival'}: ${rivalLinks}.` : ''}</p>` : ''}
 </section>
 
 <section id="generations" class="vp-section">
@@ -290,7 +298,7 @@ ${car.investigations.map(item => `<li><strong>${item.title} <span class="pb-year
 <li><strong>Open recalls by VIN.</strong>Enter the VIN at <a href="https://www.nhtsa.gov/recalls" rel="noopener">nhtsa.gov/recalls</a>. A recall fix is free at a ${car.make} dealer, and the lookup shows which ones are still open on that exact car.</li>
 ${car.checks.map(item => `<li><strong>${item.title}</strong>${subst(item.text)}</li>`).join('\n')}
 </ul>
-<p>Our <a href="${guide}">${car.name} price guide</a> covers what a new or used one should cost, and the <a href="/blog-used-car-inspection-checklist.html">used car inspection checklist</a> covers the rest of the walk-around.</p>
+<p>Our <a href="${guide}">${car.name} price guide</a> covers what a new or used one should cost, ${hybridPage ? `our <a href="${hybridPage}">${car.short} hybrid vs gas</a> page works out how long the hybrid takes to pay back, ` : ''}and the <a href="/blog-used-car-inspection-checklist.html">used car inspection checklist</a> covers the rest of the walk-around.</p>
 </section>
 
 <section id="newer" class="vp-section vp-section--band">
@@ -320,7 +328,12 @@ ${faq(car.faq.map(([question, answer]) => [question, subst(answer)]))}
 ${car.sources.map(source => `<li><a href="${source.url}" rel="noopener">${source.title}</a>${source.note ? `: ${source.note}` : ''}</li>`).join('\n')}
 </ul>
 </details>
-<p>Related: <a href="${guide}">${car.name} price guide</a>${versus.map(cmp => `, <a href="/${cmp.slug}">${cmp.crumb}</a>`).join('')}, <a href="/new-car-buying-service.html">new car buying service</a> and <a href="/car-negotiation-service.html">car negotiation service</a>.</p>
+${others.length ? `<details class="vp-more"><summary>Problems by year for ${others.length} other cars</summary>
+<ul>
+${others.map(other => `<li><a href="/${other.slug}">${other.name} problems by year</a></li>`).join('\n')}
+</ul>
+</details>
+` : ''}<p>Related: <a href="${guide}">${car.name} price guide</a>${hybridPage ? `, <a href="${hybridPage}">${car.short} hybrid vs gas</a>` : ''}${versus.map(cmp => `, <a href="/${cmp.slug}">${cmp.crumb}</a>`).join('')}, <a href="/new-car-buying-service.html">new car buying service</a> and <a href="/car-negotiation-service.html">car negotiation service</a>.</p>
 <details class="vp-credits"><summary>Photo credits</summary>
 <ul>${credit(vehicle.photo.caption, vehicle.photo)}</ul>
 </details></section>
@@ -347,14 +360,14 @@ export async function renderProblemsPages() {
   const [chrome, vehicleData, comparisonData, cars, ...css] = await Promise.all([read(chromePage), read('data/vehicle-pages.json').then(JSON.parse), read('data/comparison-pages.json').then(JSON.parse), problemsCars(), ...sheets.map(file => read(file))]);
   const links = sheets.map((file, index) => sheetLink(file, css[index])).join('\n    ');
   const pages = [];
-  for (const car of cars) {
-    if (car.status !== 'ready') continue;
+  const ready = cars.filter(car => car.status === 'ready');
+  for (const car of ready) {
     const vehicle = vehicleData.vehicles.find(entry => entry.slug === car.guide);
     if (!vehicle) throw new Error(`${car.key}: no price guide ${car.guide}`);
     const redditFile = path.join(root, `data/reddit-sentiment/cars/${car.key}.json`);
     if (!existsSync(redditFile)) throw new Error(`${car.key}: no Reddit car file`);
     const coded = JSON.parse(readFileSync(redditFile, 'utf8'));
-    const page = problemsPage({ ...car, make: car.make ?? vehicle.name.split(' ')[0] }, vehicle, comparisonData.comparisons, coded, car.checkedOn);
+    const page = problemsPage({ ...car, make: car.make ?? vehicle.name.split(' ')[0] }, vehicle, comparisonData.comparisons, coded, car.checkedOn, ready);
     const html = shell(chrome, { ...page, published: car.published, updated: car.checkedOn }, page.body);
     pages.push({ slug: page.slug, html: html.replace('</head>', `    ${links}\n</head>`) });
   }

@@ -658,6 +658,10 @@ function comparisonPage(cmp, vehicles, updated, sentiment) {
   const cars = cmp.cars.map((car, index) => ({ ...car, side: index ? 'b' : 'a', vehicle: vehicles.find(vehicle => vehicle.slug === car.slug) }));
   for (const car of cars) if (!car.vehicle) throw new Error(`${cmp.slug}: no vehicle ${car.slug}`);
   const [a, b] = cars;
+  // Each car's problems-by-year and hybrid-vs-gas pages, where they exist.
+  const pagesOf = kind => cars.flatMap(car => carPages(car.slug).filter(([, type]) => type === kind).map(([href]) => [car, href]));
+  const problemLinks = pagesOf('problems').map(([car, href]) => `<a href="${href}">${car.name} problems by year</a>`);
+  const hybridLinks = pagesOf('hybrid').map(([car, href]) => `<a href="${href}">${car.short} hybrid vs gas</a>`);
   const by = side => cars.find(car => car.side === side);
   const edge = win => win ? `<span class="vs-edge">${key(win)}<span>${by(win).short}</span></span>` : '<span class="vs-edge vs-edge--tie">Even</span>';
   const cell = (row, side) => row.win === side ? `<td class="vs-win">${row[side]}<span class="sr-only"> (edge)</span></td>` : `<td>${row[side]}</td>`;
@@ -776,7 +780,7 @@ ${charts(cmp.reliability.charts)}
 ${cmp.reliability.issues.map(issue => `<li><strong>${key(issue.car)}${issue.title}</strong>${issue.text}</li>`).join('\n')}
 </ul>
 ${paragraphs(cmp.reliability.after)}
-</section>
+${problemLinks.length ? `<p class="vp-note">Every model year’s complaints, recalls and our verdict: ${problemLinks.join(' and ')}.</p>\n` : ''}</section>
 
 
 <section id="resale" class="vp-section">
@@ -827,7 +831,7 @@ ${faq([
 ${cmp.sources.map(source => `<li><a href="${source.url}" rel="noopener">${source.title}</a>${source.note ? `: ${source.note}` : ''}</li>`).join('\n')}
 </ul>
 </details>
-<p>Related: ${cars.map(car => `<a href="/${car.slug}">${car.short} price guide</a>`).join(', ')}, ${cmp.related}.</p>
+<p>Related: ${cars.map(car => `<a href="/${car.slug}">${car.short} price guide</a>`).join(', ')}, ${[...hybridLinks, cmp.related].join(', ')}.</p>
 <details class="vp-credits"><summary>Photo credits</summary>
 <ul>${cars.map(car => credit(car.name, car.vehicle.photo)).join('')}</ul>
 </details></section>
@@ -842,6 +846,14 @@ ${cmp.sources.map(source => `<li><a href="${source.url}" rel="noopener">${source
 // Links from a price guide to the other pages about the same car: its problems-by-year page (when ready), its
 // hybrid-vs-gas page, the roundups that rank it, and the two cross-model deal pages. Read at build time, so a new
 // page in any of those families shows up here on the next build.
+// The problems-by-year and hybrid-vs-gas pages that exist for a price guide's car, as [href, kind] pairs.
+function carPages(slug) {
+  const key = slug.replace(/-price\.html$/, ''), pages = [];
+  const problems = path.join(root, 'data/problems-pages', `${key}.json`);
+  if (existsSync(problems) && JSON.parse(readFileSync(problems, 'utf8')).status === 'ready') pages.push([`/${key}-problems.html`, 'problems']);
+  if (existsSync(path.join(root, 'data/hybrid-pages', `${key}.json`))) pages.push([`/${key}-hybrid-vs-gas.html`, 'hybrid']);
+  return pages;
+}
 function moreLinkItems(vehicle, name) {
   const key = vehicle.slug.replace(/-price\.html$/, ''), items = [];
   const problems = path.join(root, 'data/problems-pages', `${key}.json`);

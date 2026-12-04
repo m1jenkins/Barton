@@ -75,6 +75,8 @@ Each car has four query-map rows (`SEO-2026-11-21-HYBRIDS`, exploratory seeds, n
 
 Add `data/hybrid-pages/<key>.json` (copy `honda-civic.json`, the simplest), make sure the car has a price guide and a Reddit file, run `npm run build:hybrids`, then `node scripts/render-hybrid-pages.mjs --wire`, then `node scripts/validate-site.mjs`, `npm run check:vehicles` and `npm test`. Check that each EPA record is for the right trim: EPA files gas Civics and Tucsons under model names without trims, so match the combined rating to the guide's mpg for that trim. The coordinator adds links from the price guides afterwards; the guides were not edited.
 
+Each hybrid page links the same car's problems-by-year page and the other hybrid pages, and the problems, car-versus-car and roundup pages link back (December 3, 2026). Those links come from which data files exist, so after adding a car also run `npm run build:problems`, `npm run build:vehicles` and `npm run build:roundups`.
+
 ## Open items for Mason
 
 Every verdict and pick below is a judgment I wrote from the numbers. Change the data file and rebuild if you disagree.
