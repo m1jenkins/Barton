@@ -131,7 +131,7 @@ New pages won't move "car buying service" off position ~29. What moves it is oth
 - Google Business Profile reviews, and the Maps duplicate left open on November 7.
 - Mentions in "best car buying service" roundups, Reddit and forum answers, and podcast or local press appearances.
 - The YouTube channel link, which is already in place.
-- **Bing Webmaster Tools**, deferred on November 7. Bing sent 4 visitors in a month, and Bing feeds Copilot and part of ChatGPT search, which sent none.
+- **Bing Webmaster Tools**, deferred on November 7 and set up on December 4 (see step 8 in the [brand search doc](2026-11-07-brand-search-visibility.md)). Bing sent 4 visitors in a month, and Bing feeds Copilot and part of ChatGPT search, which sent none.
 
 ### 5. Hygiene
 
