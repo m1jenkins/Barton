@@ -171,10 +171,14 @@ ${faq([
 <section class="guide-notes" aria-labelledby="guide-sources"><h2 id="guide-sources">Sources and updates</h2><p>Written by <a href="/about.html">Mason</a>, Steer Me Right’s founder and lead advisor. Steer Me Right is based in Austin, Texas, and has no office in ${market.name}. ${market.figures ? 'The market figures come from the public sources named in the table and will be refreshed when this page is updated.' : `The listing figures were pulled on ${pulled} and will be refreshed when this page is updated.`} If something is out of date or wrong, email <a href="mailto:hello@steermeright.com">hello@steermeright.com</a> and we will correct it.</p><p>Other cities: ${others} · <a href="/${data.hub.slug}">all cities</a>. Related: <a href="/car-negotiation-service.html">car negotiation service</a> and <a href="/car-buying-service-cost.html">what a car buying service costs</a>.</p>${market.photo || market.mapSvg ? credits(market) : ''}</section>
 </div>
 </article>`;
+  // Search results cut titles past about 65 characters and descriptions past about 155: a long city name drops the
+  // brand suffix from the title and the closing sentence from the description (the page body still says it).
+  const title = `Car Buying Service in ${market.name}: Flat $395`;
+  const description = `Car buying help in ${market.name}: we get written offers from ${market.area} dealers and negotiate price and fees for a flat $395 or $695.`;
   return {
     slug: market.slug,
-    title: `Car Buying Service in ${market.name}: Flat $395 | Steer Me Right`,
-    description: `Car buying help in ${market.name}: we get written offers from ${market.area} dealers and negotiate price and fees for a flat $395 or $695. Dealers pay us nothing.`,
+    title: `${title} | Steer Me Right`.length <= 65 ? `${title} | Steer Me Right` : title,
+    description: `${description} Dealers pay us nothing.`.length <= 155 ? `${description} Dealers pay us nothing.` : description,
     h1,
     crumbs: [['Car buying service near you', `${origin}/${data.hub.slug}`], [market.name, `${origin}/${market.slug}`]],
     image: market.photo ? `${origin}/assets/external/source/${market.photo.file}-original.jpg` : undefined,
