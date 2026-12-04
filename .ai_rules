@@ -44,5 +44,10 @@ All AI agents editing files in this codebase must strictly adhere to the followi
 - **Directive**: Do not give call-out or summary boxes a colored line on their left edge. The owner called it an AI giveaway on November 15, 2026.
 - **Instead**: a plain tinted card with 24px corners (`.highlight-box` in `buying/resources.css`), or plain text.
 
+## 7. Every Photo Gets Alt Text; Titles and Descriptions Fit a Search Result
+- **Photos**: open the image, then write an `alt` that says what is in it (the car, its color, the setting) in about 5 to 15 words. No "Photo of". `alt=""` is only for logos and icons beside text that says the same thing.
+- **Page titles**: 65 characters or fewer. **Meta descriptions**: 120 to 155 characters, never over 160. Both unique per page.
+- A test fails the build otherwise (`scripts/_tests/seo-metadata.test.mjs`). Details: `docs/seo/2026-12-03-titles-descriptions-alt.md`.
+
 ---
 *Failure to follow these rules results in a cheap, template-like user interface. Elevate the design by keeping it clean, minimal, and premium.*
