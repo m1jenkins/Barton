@@ -1,0 +1,6 @@
+# Keep line endings as LF on every computer, including Windows.
+# The site checks hash file contents (asset ?v= URLs, pinned legacy Texas pages),
+# so Windows-style CRLF endings would make them fail.
+* text=auto eol=lf
+# This file was committed with CRLF endings; leave it byte-for-byte as it is.
+docs/seo/2026-10-01-national-competitor-url-catalog.csv -text

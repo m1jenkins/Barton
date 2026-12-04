@@ -78,6 +78,15 @@ CI runs the same list in `.github/workflows/checks.yml`. Site validation also fo
 
 Other previews: `npm run preview:metros`, `npm run preview:guides`, `npm run preview:worksheet`.
 
+## Working on Windows
+
+The repository works on Windows as well as macOS. Install Node 24 and Git for Windows, then run the same commands as above from PowerShell or Command Prompt.
+
+- `.gitattributes` keeps every file's line endings as LF, because the site checks hash file contents. If a Windows copy was cloned before this file existed, clone it again so the files come down with LF endings.
+- `.cursorrules` is a link to `.ai_rules`. Without Windows Developer Mode and `git config core.symlinks true` it checks out as a one-line text file; read `.ai_rules` directly.
+- The iMessage sync (`scripts/imessage-sync.mjs`, `scripts/imessage-thread.mjs`) reads Messages on Mason's Mac and only runs there.
+- To work on a Windows computer from the Claude app, add this folder in the Claude desktop app on that computer under Settings, Claude Code, Remote Control.
+
 ## More detail
 
 - Checkout, leads and onboarding: [docs/implementation-operations.md](docs/implementation-operations.md); the plan-first checkout: [docs/checkout-streamline-2026-10-05.md](docs/checkout-streamline-2026-10-05.md)
