@@ -301,10 +301,10 @@ test('junk /uuyh path is unlinked, disallowed, and not redirected at the GTM sla
   }
 });
 
-test('unreleased legacy blog HTML stays noindex while the three released guides are indexable', async () => {
+test('unreleased legacy blog HTML stays noindex while the four released guides are indexable', async () => {
   const files = (await readdir(new URL('.', root))).filter((file) => /^blog-.*\.html$/.test(file));
   assert.ok(files.length >= 30, 'expected the contained blog archive to remain in the public root');
-  const released = new Set(['blog-buy-new-car-below-msrp.html', 'blog-dealership-addons-complete-guide.html', 'blog-used-car-inspection-checklist.html']);
+  const released = new Set(['blog-buy-new-car-below-msrp.html', 'blog-dealership-addons-complete-guide.html', 'blog-used-car-inspection-checklist.html', 'blog-used-ev-pros-cons-risks.html']);
   const sitemap = await read('sitemap.xml');
   for (const file of files) {
     assert.equal(htmlDocument(await read(file)).noindex, !released.has(file), file);

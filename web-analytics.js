@@ -8,7 +8,7 @@ const publicPaths = new Set(['/', '/index.html', '/about.html', '/how-it-works.h
   '/car-buying-service.html', '/schedule.html', '/blog.html', '/policy.html',
   '/austin.html', '/texas-local-market-intelligence.html',
   '/blog-buy-new-car-below-msrp.html', '/blog-dealership-addons-complete-guide.html',
-  '/blog-used-car-inspection-checklist.html',
+  '/blog-used-car-inspection-checklist.html', '/blog-used-ev-pros-cons-risks.html',
   '/compare-car-buying-services.html', '/caredge-alternatives.html', '/delivrd-alternatives.html',
   '/delivrd-review.html', '/is-caredge-concierge-worth-it.html', '/used-car-buying-service.html',
   '/car-negotiation-service.html', '/car-buyers-advocate.html', '/car-buying-concierge.html', '/car-finder-service.html',
