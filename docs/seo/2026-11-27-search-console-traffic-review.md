@@ -155,7 +155,7 @@ What was done or checked the day after the pull:
 - **Indexing requested** in URL Inspection for `car-buying-service-los-angeles.html` ("Discovered – currently not indexed"; the sitemap and the hub are its referrers) and `car-buying-service-seattle.html` ("URL is unknown to Google", with no referring sitemap detected even though `sitemap.xml` lists it). Both were added to the crawl queue.
 - **Sitemap resubmitted.** Google had already read it on November 27 (Success, 120 URLs), after `schedule.html` left it.
 - **Unused verification token.** It is a DNS TXT token held by the Google Workspace account, and the record is still in DNS. It is probably the Workspace domain verification. Leave it: removing it gains nothing. The property itself stays verified by the record named in the [brand search doc](2026-11-07-brand-search-visibility.md).
-- **Roundup outreach.** Targets and pitch templates are in [2026-11-28-roundup-outreach.md](2026-11-28-roundup-outreach.md). Nothing was sent.
+- **Roundup outreach.** Dropped on December 4, 2026: the "best car buying service" lists found were mostly competitors' own pages. Nothing was sent.
 
 ## Check, November 30, 2026
 
