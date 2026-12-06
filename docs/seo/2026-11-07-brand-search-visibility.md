@@ -57,6 +57,8 @@ Accounts and settings are Mason's. Each step says how to verify it.
 - Step 9, with Mason's approval: the Vercel domain `driverightcarbuying.com` now redirects (301) straight to `www.steermeright.com`, keeping paths and query strings. The Stripe webhook on `www.driverightcarbuying.com/api/` is unaffected. `austincarbuyingservice.com` still has the same two-hop setup (a Vercel domain redirect to `www.driverightcarbuying.com`) and takes the same fix.
 - Owner decisions on November 7, 2026: leave the Maps listing as it is (step 5) for now, skip Bing Webmaster Tools (step 8) for now (IndexNow still pings Bing), and leave the two-hop `austincarbuyingservice.com` redirect. Revisit these before reopening the brand-search work.
 
+**Done on December 4, 2026 (step 8, reopened by Mason):** Mason added `steermeright.com` to Bing Webmaster Tools with "Import from Google Search Console", signed in with the Search Console owner's Google account. The import verifies the site through Google, so there is no Bing DNS record, meta tag or `BingSiteAuth.xml`; don't add one unless the import is ever undone. The sitemap came across with the import (122 URLs live that day). IndexNow then accepted all 122 sitemap URLs (HTTP 200). Check Bing `site:steermeright.com` again in a week or two.
+
 | # | Do this | Where | Verify |
 |---|---|---|---|
 | 1 | Add a **Domain property** `steermeright.com` and verify it with the DNS TXT record (DNS is on Vercel) | Search Console → Add property | The property opens with no "verification" banner |
