@@ -67,7 +67,7 @@ From the [December 2 version](https://developers.google.com/search/docs/fundamen
 
 1. **Third-party reviews and profiles.** AI Mode named Reddit, Trustpilot and the BBB as missing. Ask every finished buyer for a Google review; switch on the automatic review ask (`CUSTOMER_EMAIL_ENABLED`) if it isn't on. Claim a BBB listing (category: car buying service, never "broker") and a Trustpilot profile under the same name, email and hours. Never buy or gate reviews. [OBSERVED / REQUIRED]
 2. **One Google Business Profile.** Remove the duplicate "AM LLC" listing and fix the hours (open since the [November 7 record](2026-11-07-brand-search-visibility.md)). Then add the profile URL to `data/entities.json` `sameAs`. [REQUIRED / RECOMMENDED]
-3. **Send the roundup pitches** in [2026-11-28-roundup-outreach.md](2026-11-28-roundup-outreach.md); nothing has gone out. Add Edmunds' "which car buying service is best for you" page: AI Mode cited it. [OBSERVED]
+3. **Roundup pitches.** The general roundup outreach was dropped on December 4, 2026 (the lists were mostly competitors' own pages; nothing was sent). One page is still worth a pitch: Edmunds' "which car buying service is best for you", which AI Mode cited. [OBSERVED]
 4. **YouTube.** Four of the eleven links in the AI Mode answer were YouTube videos. Make videos on the questions buyers ask ("is a car buying service worth it", "how a car negotiation service works", a real deal walked through) that say "Steer Me Right" out loud and link the site. Add the channel as a Search Console property and group it with the site. [OBSERVED / RECOMMENDED]
 5. **Reddit.** Disclosed, genuinely helpful answers in r/carbuying (cited by AI Mode). No sock puppets. [OBSERVED / REQUIRED]
 
