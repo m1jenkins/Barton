@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { shell, askMason } from './render-market-pages.mjs';
 import { summarizeCar } from './reddit-sentiment.mjs';
+import { yearColumn } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
@@ -85,7 +86,7 @@ const dealText = text => /under$/.test(text) ? `${text} MSRP` : text;
 function resolve(entry, vehicles, comparisons) {
   const guide = entry.guide ? vehicles.find(vehicle => vehicle.slug === entry.guide) : null;
   if (entry.guide && !guide) throw new Error(`${entry.key}: no price guide ${entry.guide}`);
-  const col = entry.col ?? 0;
+  const col = entry.col ?? (guide ? yearColumn(guide, entry.year) : 0);
   const price = (spec, trim, msrp) => msrp ?? trimPrice(guide, trim, col);
   const out = { ...entry, guideData: guide };
   if (entry.startTrim || entry.startMsrp) out.start = { trim: entry.startTrim, msrp: price(entry, entry.startTrim, entry.startMsrp) };
@@ -269,7 +270,7 @@ ${itemLinks(entry)}
   }).join('\n');
   const missed = page.missed.map(row => {
     const guide = row.guide ? vehicles.find(vehicle => vehicle.slug === row.guide) : null;
-    const msrp = row.msrp ?? trimPrice(guide, row.trim);
+    const msrp = row.msrp ?? trimPrice(guide, row.trim, yearColumn(guide, row.year));
     const total = msrp + row.dest;
     if (total <= LINE) throw new Error(`${row.name} is under the line; it belongs in the ranking`);
     return [`${row.name} <span>${row.year}${guide ? ` · <a href="/${row.guide}">price guide</a>` : ''}</span>`, dollars(msrp), dollars(row.dest), `<strong>${dollars(total)}</strong>`, dollars(total - LINE), row.note];

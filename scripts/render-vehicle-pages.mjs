@@ -10,6 +10,7 @@ import path from 'node:path';
 import { shell, askMason } from './render-market-pages.mjs';
 import { summarize, summarizeCar, topics as sentimentTopics } from './reddit-sentiment.mjs';
 import { renderDashboardVehiclePage } from './render-vehicle-dashboard.mjs';
+import { yearColumn, derivedYear } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
@@ -588,7 +589,7 @@ ${chart.rows.map(row => `<li><span class="vs-cols__pair">${cars.map(car => `<spa
 }
 // Both cars' trims in one table, cheapest first, from each car's starting MSRP in data/vehicle-pages.json. The picked trim is marked.
 function trimTable(prices, cars) {
-  const rows = cars.flatMap(car => car.vehicle.trims.rows.map(trim => ({ car, trim, price: trim.prices[0] })).filter(row => typeof row.price === 'number')).sort((x, y) => x.price - y.price);
+  const rows = cars.flatMap(car => car.vehicle.trims.rows.map(trim => ({ car, trim, price: trim.prices[yearColumn(car.vehicle, derivedYear)] })).filter(row => typeof row.price === 'number')).sort((x, y) => x.price - y.price);
   return `<section class="vs-chart">
 <h3>${prices.title}</h3>
 <p class="vs-chart__note">${prices.note}</p>
@@ -600,7 +601,7 @@ ${table('trims-caption', prices.caption, ['Trim', 'Car', 'Starting MSRP'], rows.
 // What to pay for the trims we'd buy: each target range in data is percent under MSRP, turned into dollars here from the
 // picked trim's starting MSRP in data/vehicle-pages.json (rounded to $50), so a price change there reaches the table.
 function priceTargets(targets, cars) {
-  const msrp = car => car.vehicle.trims.rows.find(trim => trim.name === car.pick).prices[0];
+  const msrp = car => car.vehicle.trims.rows.find(trim => trim.name === car.pick).prices[yearColumn(car.vehicle, derivedYear)];
   const at = (car, percent) => dollars(Math.round((msrp(car) * (1 - percent / 100)) / 50) * 50);
   const range = (car, [low, high]) => `${at(car, high)}–${at(car, low).replace('$', '')}`;
   return `<section class="vs-chart">
@@ -896,14 +897,15 @@ export async function renderVehiclePages() {
   const dashLink = sheetLink(dashboardSheet, dashCss);
   const dashScriptTag = scriptTag(dashboardScript, dashJs);
   const models = JSON.parse(await read('data/reddit-sentiment/models.json'));
-  // `{from}` in a title is the cheapest trim's first listed price, so the search title moves with the trim table.
+  // `{from}` in a title or description is the cheapest trim's first listed price, so the search snippet moves with the trim table.
   const withTitle = vehicle => {
-    const from = Math.min(...vehicle.trims.rows.map(row => row.prices[0]).filter(Number.isFinite));
-    return { ...vehicle, title: vehicle.title.replace('{from}', '$' + from.toLocaleString('en-US')) };
+    const from = '$' + Math.min(...vehicle.trims.rows.map(row => row.prices[0]).filter(Number.isFinite)).toLocaleString('en-US');
+    return { ...vehicle, title: vehicle.title.replace('{from}', from), description: vehicle.description.replace('{from}', from) };
   };
   const pages = data.vehicles.map(withTitle).map(vehicle => {
-    // A page checked after the file-wide date carries its own date.
-    const updated = vehicle.checkedOn > data.updated ? vehicle.checkedOn : data.updated;
+    // A page checked after the file-wide date carries its own date; `pricesCheckedOn` is a later re-read of the trim prices
+    // alone (a model-year changeover), which dates the page without claiming the offers were read again.
+    const updated = [data.updated, vehicle.checkedOn, vehicle.pricesCheckedOn].filter(Boolean).sort().at(-1);
     const carFile = path.join(root, carSentimentFile(vehicle));
     const coded = existsSync(carFile) ? JSON.parse(readFileSync(carFile, 'utf8')) : null;
     const sentiment = coded && summarizeCar(coded);

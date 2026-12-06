@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { csvRows, htmlDocument } from '../metro-release.mjs';
 import { renderRoundupPages } from '../render-roundup-pages.mjs';
+import { yearColumn } from '../vehicle-columns.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
@@ -55,7 +56,7 @@ test('the hybrid page ranks only trims that cost $35,000 or less with destinatio
   const page = data.pages.find(entry => entry.kind === 'hybrids');
   for (const entry of page.entries) for (const offer of entry.offers) {
     const guide = entry.guide ? vehicles.find(vehicle => vehicle.slug === entry.guide) : null;
-    const msrp = offer.msrp ?? guide.trims.rows.find(row => row.name === offer.trim).prices[entry.col ?? 0] + (offer.add ?? 0);
+    const msrp = offer.msrp ?? guide.trims.rows.find(row => row.name === offer.trim).prices[entry.col ?? yearColumn(guide, entry.year)] + (offer.add ?? 0);
     assert.ok(msrp + entry.dest <= 35000, `${entry.key} ${offer.label} is ${msrp + entry.dest}`);
   }
 });

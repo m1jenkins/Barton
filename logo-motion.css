@@ -6,6 +6,9 @@
 /* :root lifts the drawn t over page-wide icon rules, such as the homepage's .dr.wz svg (a 24px box, round caps
    and a thin outline), which otherwise shrink it and push it away from the h. */
 :root .wordmark-type .wordmark-t{display:inline-block;width:.5em;height:.76em;vertical-align:-.06em;overflow:visible;stroke:none;stroke-linecap:butt;stroke-linejoin:miter}
+/* A zero-size text "t" just before the drawn one, so the wordmark reads "steer me right" in the HTML and in the
+   rendered page text (December 6, 2026). It stays inline: an absolutely positioned .sr-only splits "righ" and "t". */
+:root .wordmark-type .wordmark-letter{display:inline-block;width:0;height:0;overflow:hidden;vertical-align:baseline}
 .wordmark-arrow{stroke:var(--wordmark-arrow,#0060E8)}
 .wordmark-arrow-head{fill:var(--wordmark-arrow,#0060E8)}
 /* The homepage header is a blue sign, where a blue arrow blurs into the background; the whole wordmark goes white there. */

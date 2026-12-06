@@ -195,7 +195,9 @@ function incentivesMeta(vehicle, isUsed, checked) {
   if (isUsed) return `Checked ${checked}`;
   const cardTexts = vehicle.incentives.cards.map(c => c.text).join(' ');
   const end = shortEndDate(cardTexts) || shortEndDate(`Ends ${vehicle.incentives.rows[0]?.ends || ''}`);
-  return end ? `${vehicle.modelYear} models · ${end}` : `${vehicle.modelYear} models · Checked ${checked}`;
+  // `incentives.models` names the model years the offers cover when that isn't the page's own year.
+  const models = vehicle.incentives.models ?? `${vehicle.modelYear} models`;
+  return end ? `${models} · ${end}` : `${models} · Checked ${checked}`;
 }
 
 const totalPaid = (amount, apr, months) => {
@@ -221,6 +223,7 @@ export function renderDashboardVehiclePage({
   moreItems,
 }) {
   const checked = longDate(vehicle.checkedOn);
+  const pricesChecked = longDate(vehicle.pricesCheckedOn ?? vehicle.checkedOn);
   const name = vehicle.name;
   const short = vehicle.reddit?.short ?? name.split(' ').slice(1).join(' ');
   const make = makeOf(name);
@@ -236,7 +239,7 @@ export function renderDashboardVehiclePage({
     payHeading: 'What to pay at dealerships',
     trimsTab: 'Trims &amp; Our Pick',
     trimsHeading: defaultTrimsHeading(vehicle),
-    trimsCaption: `${vehicle.modelYear} ${name} starting MSRP by trim, checked ${checked}`,
+    trimsCaption: `${vehicle.modelYear} ${name} starting MSRP by trim, checked ${pricesChecked}`,
     trimsColumn: 'Trim &amp; key equipment',
     engineColumn: 'Powertrain',
     pickHeading: 'The trim we’d buy',
@@ -461,7 +464,8 @@ ${rows.map(row => {
           strongPct: midpointPct(walkDealRow.strong),
           extraCash,
           stickerLabel: walk.stickerLabel,
-          label: `${vehicle.modelYear} ${configTitle} (${dollars(configMsrp)})`,
+          // A worked example on the other model year (a 2026 pick on a 2027-first page) already names its year.
+          label: `${/\b20\d{2}\b/.test(configTitle) ? '' : `${vehicle.modelYear} `}${configTitle} (${dollars(configMsrp)})`,
           selected: true,
         },
       ];
@@ -1116,7 +1120,7 @@ ${card.items.map(item => `<li>${tick}${item}</li>`).join('\n')}
 
     <section class="vd-card vd-sources" aria-labelledby="guide-sources">
       <h2 id="guide-sources" style="font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;">Sources, methodology &amp; credits</h2>
-      <p>Written by <a href="/about.html">Mason</a>, Steer Me Right’s founder and lead advisor. Prices, incentives and market figures were checked on ${checked} and change often, so confirm them with the dealer before you sign. The discount ranges are our estimate from the sources below, not a promise. If something is out of date or wrong, email <a href="mailto:hello@steermeright.com">hello@steermeright.com</a> and we will correct it.</p>
+      <p>Written by <a href="/about.html">Mason</a>, Steer Me Right’s founder and lead advisor. ${pricesChecked === checked ? `Prices, incentives and market figures were checked on ${checked} and change often` : `${vehicle.modelYear} prices were checked on ${pricesChecked}, and incentives and market figures on ${checked}. They change often`}, so confirm them with the dealer before you sign. The discount ranges are our estimate from the sources below, not a promise. If something is out of date or wrong, email <a href="mailto:hello@steermeright.com">hello@steermeright.com</a> and we will correct it.</p>
       <div class="vd-sources-toggles">
         <details class="vd-more">
           <summary>All ${vehicle.sources.length} sources</summary>

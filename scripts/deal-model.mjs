@@ -1,6 +1,7 @@
 // The numbers behind the two deal pages (scripts/render-deal-pages.mjs). Everything here reads data/vehicle-pages.json,
 // so a monthly refresh of the price guides flows through; data/deal-pages.json holds only copy, ordering inputs and the pages' own sources.
 // Anything the parsers do not recognise throws, so a refreshed guide cannot slip a new wording past them silently.
+import { yearColumn, derivedYear } from './vehicle-columns.mjs';
 
 export const monthNumber = { January: 1, February: 2, March: 3, April: 4, May: 5, June: 6, July: 7, August: 8, September: 9, October: 10, November: 11, December: 12 };
 export const monthName = Object.fromEntries(Object.entries(monthNumber).map(([name, number]) => [number, name]));
@@ -48,8 +49,10 @@ export function rankCars(vehicles, config) {
     if (!pay) throw new Error(`${key}: pay row ${car.payRow} does not exist`);
     const pick = vehicle.trims.rows.find(trim => trim.pick);
     if (!pick) throw new Error(`${key}: no pick trim`);
-    const price = pick.prices[0];
-    if (typeof price !== 'number') throw new Error(`${key}: the pick trim's first price is not a number`);
+    // The pick's own model year when the guide names one ("2026 XLE"), so the deal pages price the car the guide picks.
+    const year = vehicle.pick.trim.match(/^(20\d{2})\b/)?.[1] ?? derivedYear;
+    const price = pick.prices[yearColumn(vehicle, year)];
+    if (typeof price !== 'number') throw new Error(`${key}: the pick trim's ${year} price is not a number`);
     const fair = discountRange(pay.fair), strong = discountRange(pay.strong);
     const headline = vehicle.glance.find(tile => tile.section === 'incentives');
     if (!headline) throw new Error(`${key}: no incentives tile in glance`);

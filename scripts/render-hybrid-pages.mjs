@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { shell, askMason } from './render-market-pages.mjs';
 import { summarizeCar, topics as sentimentTopics } from './reddit-sentiment.mjs';
+import { yearColumn } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
@@ -42,8 +43,9 @@ export function conditions(shared) {
 export function trimPrice(side, vehicle) {
   if (typeof side.price === 'number') return side.price;
   const trim = vehicle.trims.rows.find(row => row.name === (side.guideTrim ?? side.trim));
-  if (!trim || typeof trim.prices[0] !== 'number') throw new Error(`${vehicle.slug}: no priced trim "${side.guideTrim ?? side.trim}"`);
-  return trim.prices[0] + (side.plus ?? 0);
+  const col = yearColumn(vehicle, 2026);
+  if (!trim || typeof trim.prices[col] !== 'number') throw new Error(`${vehicle.slug}: no priced trim "${side.guideTrim ?? side.trim}"`);
+  return trim.prices[col] + (side.plus ?? 0);
 }
 export function scenarioNumbers(scenario, vehicle, shared) {
   const gasPrice = trimPrice(scenario.gas, vehicle);

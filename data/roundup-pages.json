@@ -126,7 +126,6 @@
           "name": "Kia Sportage",
           "guide": "kia-sportage-price.html",
           "year": "2027",
-          "col": 1,
           "dest": 1495,
           "startTrim": "LX",
           "pickTrim": "Hybrid S",
@@ -673,7 +672,6 @@
           "name": "Kia Sportage Hybrid",
           "guide": "kia-sportage-price.html",
           "year": "2027",
-          "col": 1,
           "dest": 1495,
           "cargo": "39.6",
           "offers": [

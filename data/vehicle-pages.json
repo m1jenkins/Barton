@@ -6,16 +6,17 @@
     {
       "slug": "ford-f-150-price.html",
       "name": "Ford F-150",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-15",
       "checkedOn": "2026-12-02",
-      "title": "2026 Ford F-150 Price: {from} MSRP and What to Pay",
-      "description": "What a Ford F-150 costs in December 2026: MSRP by trim, how far under sticker to aim, Ford’s current incentives, and whether to buy new, used or CPO.",
-      "h1": "Ford F-150 price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Ford F-150 Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Ford F-150 starts at {from}, $890 more than a 2026 XL. MSRP by trim for both years, how far under sticker to aim, and Ford’s December offers.",
+      "h1": "2027 Ford F-150 price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$39,585 <small>to $79,005</small>",
+          "value": "$40,475 <small>to $76,310</small>",
           "section": "trims"
         },
         {
@@ -42,16 +43,16 @@
       "summary": "Reviewers rank the F-150 first among full-size pickups, and the one to price is a 2026 XLT. Ford has $3,000 cash on it through December 9, and the average XLT sells 5–7% under MSRP before that. Watch the options: a typical XLT SuperCrew 4x4 stickers in the mid-$50,000s or higher. The 2027 has no incentives yet.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
             "name": "XL",
             "gets": "Work truck: steel wheels, cloth, vinyl floor, 12-inch screen",
             "prices": [
-              39585,
-              40155
+              40475,
+              39585
             ],
             "engine": "2.7L EcoBoost V6; 5.0L V8 and 3.5L EcoBoost optional",
             "short": "Work truck"
@@ -60,8 +61,8 @@
             "name": "STX",
             "gets": "Sportier XL: 18-inch black wheels, sport seats, Lobo package available",
             "prices": [
-              41855,
-              42675
+              42995,
+              41855
             ],
             "engine": "2.7L EcoBoost V6; 5.0L V8 and PowerBoost hybrid optional",
             "short": "Sportier XL"
@@ -70,8 +71,8 @@
             "name": "XLT",
             "gets": "The volume trim: more options open up, including 360 camera, heated seats and BlueCruise",
             "prices": [
-              44695,
-              46525
+              46850,
+              44695
             ],
             "engine": "2.7L EcoBoost V6; 5.0L V8, 3.5L EcoBoost and hybrid optional",
             "short": "The volume trim",
@@ -81,8 +82,8 @@
             "name": "Lariat",
             "gets": "Leather-trimmed heated and cooled seats, B&O audio, 360 camera, trailer backup assist",
             "prices": [
-              59560,
-              57730
+              58060,
+              59560
             ],
             "engine": "3.5L EcoBoost V6; 5.0L V8 and hybrid optional",
             "short": "Leather and tech"
@@ -91,8 +92,8 @@
             "name": "Tremor",
             "gets": "Off-road hardware: 33-inch all-terrains, locking rear axle, Trail Control",
             "prices": [
-              64915,
-              59975
+              60305,
+              64915
             ],
             "engine": "3.5L EcoBoost V6; 5.0L V8 optional",
             "short": "Off-road hardware"
@@ -101,8 +102,8 @@
             "name": "King Ranch",
             "gets": "Western-themed luxury: leather buckets, two-tone paint, wood trim",
             "prices": [
-              65825,
-              66155
+              66485,
+              65825
             ],
             "engine": "3.5L EcoBoost V6; hybrid optional",
             "short": "Western luxury"
@@ -111,8 +112,8 @@
             "name": "Platinum",
             "gets": "Top luxury trim: rear heated seats, power pedals, 20-inch wheels",
             "prices": [
-              68800,
-              69130
+              69460,
+              68800
             ],
             "engine": "3.5L EcoBoost V6; hybrid optional",
             "short": "Top luxury"
@@ -121,8 +122,8 @@
             "name": "Raptor",
             "gets": "Desert runner: FOX Live Valve shocks, 450 hp. Raptor R adds a 720 hp supercharged V8",
             "prices": [
-              79005,
-              75325
+              76310,
+              79005
             ],
             "engine": "3.5L High Output EcoBoost V6",
             "short": "Desert runner"
@@ -134,7 +135,7 @@
       },
       "pick": {
         "trim": "2026 XLT SuperCrew 4x4",
-        "priceNote": "XLT starting MSRP",
+        "priceNote": "2026 XLT starting MSRP",
         "reasons": [
           "Ford’s $3,000 cash applies to the STX, XLT and Lariat",
           "Opens up options such as a 360-degree camera, heated seats and BlueCruise",
@@ -153,7 +154,8 @@
             "name": "PowerBoost hybrid",
             "text": "Unless you’ll use its onboard generator. It loses value faster than gas, and early ones scored poorly for reliability with Consumer Reports."
           }
-        ]
+        ],
+        "price": "$44,695"
       },
       "pay": {
         "intro": [
@@ -213,7 +215,7 @@
             }
           ]
         },
-        "note": "Checked November 15, 2026.",
+        "note": "Checked November 15, 2026, on the 2026.",
         "after": [
           "Not sure what a specific truck should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -382,7 +384,8 @@
               "cash": 3000
             }
           ]
-        }
+        },
+        "models": "2026 models"
       },
       "condition": {
         "intro": [
@@ -525,6 +528,13 @@
           "url": "https://www.ford.com/trucks/f150/",
           "scope": "2027 F-150 trims, starting MSRP, destination charge and engine changes",
           "note": "2027 prices, destination charge and changes"
+        },
+        {
+          "id": "VEH-F150-28",
+          "title": "Ford: 2027 F-150 models",
+          "url": "https://www.ford.com/trucks/f150/models/",
+          "scope": "2027 F-150 starting MSRP by trim excluding destination",
+          "note": "2027 starting prices by trim"
         },
         {
           "id": "VEH-F150-03",
@@ -869,16 +879,17 @@
       "slug": "toyota-rav4-price.html",
       "layout": "dashboard",
       "name": "Toyota RAV4",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-15",
       "checkedOn": "2026-12-02",
-      "title": "2026 Toyota RAV4 Price: {from} MSRP and What to Pay",
-      "description": "What a Toyota RAV4 costs in December 2026: MSRP by trim for 2026 and 2027, how close to sticker dealers sell it, and whether to buy new, used or CPO.",
-      "h1": "Toyota RAV4 price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Toyota RAV4 Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Toyota RAV4 starts at {from}, $400 more than a 2026 LE. MSRP by trim for both years, how far under sticker dealers sell it, and Toyota’s offers.",
+      "h1": "2027 Toyota RAV4 price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$31,900 <small>to $48,500</small>",
+          "value": "$32,300 <small>to $49,100</small>",
           "section": "trims"
         },
         {
@@ -905,8 +916,8 @@
       "summary": "The RAV4 is hybrid-only now and still easy to recommend: 43 mpg combined with front-wheel drive, and it loses value about half as fast as the average vehicle. The catch is price. Toyota offers no cash back, and TrueCar’s averages put most trims within 2% of sticker. Price a 2026 XLE Premium and aim for 1–2% under MSRP.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -914,8 +925,8 @@
             "short": "Base hybrid",
             "gets": "12.3-inch digital gauges, 10.5-inch touchscreen with wireless CarPlay and Android Auto, Toyota Safety Sense 4.0",
             "prices": [
-              31900,
-              32300
+              32300,
+              31900
             ],
             "engine": "2.5L hybrid, 226 hp FWD or 236 hp AWD"
           },
@@ -924,8 +935,8 @@
             "short": "Sporty look",
             "gets": "18-inch black alloys, black fender trim, blue interior stitching",
             "prices": [
-              34700,
-              35100
+              35100,
+              34700
             ],
             "engine": "2.5L hybrid, 226 hp FWD or 236 hp AWD"
           },
@@ -934,8 +945,8 @@
             "short": "The value pick",
             "gets": "Power liftgate, SofTex heated front seats, parking sensors that brake for you",
             "prices": [
-              36100,
-              36500
+              36500,
+              36100
             ],
             "engine": "2.5L hybrid, 226 hp FWD or 236 hp AWD",
             "pick": true
@@ -945,8 +956,8 @@
             "short": "Rugged look",
             "gets": "All-terrain tires, raised roof rails with cross bars, Rigid LED fog lights",
             "prices": [
-              39900,
-              40655
+              40655,
+              39900
             ],
             "engine": "2.5L hybrid, 236 hp, AWD only"
           },
@@ -955,8 +966,8 @@
             "short": "Sporty top trim",
             "gets": "20-inch black wheels, heated and ventilated seats, 12.9-inch touchscreen",
             "prices": [
-              41300,
-              41900
+              41900,
+              41300
             ],
             "engine": "2.5L hybrid, 236 hp, AWD only"
           },
@@ -965,8 +976,8 @@
             "short": "Luxury top trim",
             "gets": "Panoramic glass roof, nine-speaker JBL audio, dual wireless phone chargers",
             "prices": [
-              43300,
-              43900
+              43900,
+              43300
             ],
             "engine": "2.5L hybrid, 236 hp, AWD only"
           },
@@ -975,8 +986,8 @@
             "short": "Entry plug-in",
             "gets": "The plug-in hybrid, with an EPA-rated 54 miles of electric range",
             "prices": [
-              41500,
-              42100
+              42100,
+              41500
             ],
             "engine": "2.5L plug-in hybrid, 324 hp, AWD"
           },
@@ -985,8 +996,8 @@
             "short": "Rugged plug-in",
             "gets": "Woodland equipment on the plug-in, plus DC fast charging",
             "prices": [
-              45300,
-              46055
+              46055,
+              45300
             ],
             "engine": "2.5L plug-in hybrid, 324 hp, AWD"
           },
@@ -995,8 +1006,8 @@
             "short": "Sporty plug-in",
             "gets": "XSE equipment on the plug-in, plus DC fast charging",
             "prices": [
-              47200,
-              47800
+              47800,
+              47200
             ],
             "engine": "2.5L plug-in hybrid, 324 hp, AWD"
           },
@@ -1005,8 +1016,8 @@
             "short": "Performance plug-in",
             "gets": "Plug-in only: GR-tuned suspension and steering, 20-inch wheels, rear spoiler",
             "prices": [
-              48500,
-              49100
+              49100,
+              48500
             ],
             "engine": "2.5L plug-in hybrid, 324 hp, AWD"
           }
@@ -1037,7 +1048,9 @@
             "price": "$41,500",
             "text": "54 miles of EPA electric range, for $5,400 more than an AWD hybrid SE. The federal tax credit is gone."
           }
-        ]
+        ],
+        "price": "$36,100",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -1086,7 +1099,7 @@
             }
           ]
         },
-        "note": "Checked November 15, 2026.",
+        "note": "Checked November 15, 2026, on the 2026.",
         "after": [
           "Not sure what a specific RAV4 should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -1211,7 +1224,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [
@@ -1373,6 +1387,20 @@
           "url": "https://www.kbb.com/car-news/2027-toyota-rav4-gets-small-tweaks-modest-price-bump/",
           "scope": "2027 RAV4 price by trim including the $1,595 destination charge, and 2026 AWD prices",
           "note": "2027 prices by trim"
+        },
+        {
+          "id": "VEH-RAV4-37",
+          "title": "Toyota: 2027 RAV4",
+          "url": "https://www.toyota.com/vehicles/rav4/2027",
+          "scope": "2027 RAV4 hybrid trims and starting MSRP excluding destination",
+          "note": "2027 hybrid trims and starting prices"
+        },
+        {
+          "id": "VEH-RAV4-38",
+          "title": "Toyota: 2027 RAV4 Plug-in Hybrid",
+          "url": "https://www.toyota.com/vehicles/rav4pluginhybrid/2027",
+          "scope": "2027 RAV4 Plug-in Hybrid trims and starting MSRP excluding destination",
+          "note": "2027 plug-in trims and starting prices"
         },
         {
           "id": "VEH-RAV4-05",
@@ -1807,16 +1835,17 @@
     {
       "slug": "honda-cr-v-price.html",
       "name": "Honda CR-V",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-16",
       "checkedOn": "2026-12-02",
-      "title": "2026 Honda CR-V Price: {from} MSRP and What to Pay",
-      "description": "What a Honda CR-V costs in December 2026: MSRP by trim for 2026 and 2027, how far under sticker dealers sell it, and whether to buy new, used or CPO.",
-      "h1": "Honda CR-V price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Honda CR-V Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Honda CR-V starts at {from}, $600 more than a 2026 LX. MSRP by trim for both years, how far under sticker dealers sell it, and Honda’s offers.",
+      "h1": "2027 Honda CR-V price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$30,920 <small>to $42,550</small>",
+          "value": "$31,520 <small>to $42,950</small>",
           "section": "trims"
         },
         {
@@ -1843,8 +1872,8 @@
       "summary": "Honda says the CR-V is America’s best-selling SUV this year, and it’s one of the easier small SUVs to buy below sticker: buyers on CarWhere paid a median 5.7% under MSRP. The 2027 is the same car for $400 to $600 more. Price a 2026 Sport Hybrid, aim for 2–5% under, and check Honda’s financing on a 2027.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -1852,8 +1881,8 @@
             "short": "Base gas",
             "gets": "9-inch touchscreen with wireless CarPlay and Android Auto, wireless charger, adaptive cruise and lane keeping",
             "prices": [
-              30920,
-              31520
+              31520,
+              30920
             ],
             "engine": "1.5L turbo, 190 hp, FWD or AWD"
           },
@@ -1862,8 +1891,8 @@
             "short": "Gas, well equipped",
             "gets": "Blind-spot monitoring, heated front seats, power moonroof, 18-inch alloys, remote start",
             "prices": [
-              33150,
-              33550
+              33550,
+              33150
             ],
             "engine": "1.5L turbo, 190 hp, FWD or AWD"
           },
@@ -1872,8 +1901,8 @@
             "short": "Gas with leather",
             "gets": "Leather, power tailgate, 10.2-inch digital gauges, parking sensors that brake for you",
             "prices": [
-              35400,
-              35800
+              35800,
+              35400
             ],
             "engine": "1.5L turbo, 190 hp, FWD or AWD"
           },
@@ -1882,8 +1911,8 @@
             "short": "The value pick",
             "gets": "The EX’s equipment with the hybrid, 40 mpg combined, black 18-inch wheels. Cloth seats",
             "prices": [
-              35630,
-              36030
+              36030,
+              35630
             ],
             "engine": "2.0L hybrid, 204 hp, FWD or AWD",
             "pick": true
@@ -1893,8 +1922,8 @@
             "short": "Hybrid with leather",
             "gets": "Leather, power tailgate, 10.2-inch digital gauges, parking sensors that brake for you",
             "prices": [
-              38725,
-              39125
+              39125,
+              38725
             ],
             "engine": "2.0L hybrid, 204 hp, FWD or AWD"
           },
@@ -1903,8 +1932,8 @@
             "short": "Rugged look",
             "gets": "All-terrain tires, heated steering wheel, power tailgate, orange trim",
             "prices": [
-              38800,
-              39200
+              39200,
+              38800
             ],
             "engine": "2.0L hybrid, 204 hp, AWD only"
           },
@@ -1913,8 +1942,8 @@
             "short": "Top trim",
             "gets": "19-inch wheels, 12-speaker Bose audio, Google built-in, hands-free tailgate",
             "prices": [
-              42550,
-              42950
+              42950,
+              42550
             ],
             "engine": "2.0L hybrid, 204 hp, AWD only"
           }
@@ -1950,7 +1979,9 @@
             "name": "TrailSport Hybrid",
             "text": "Unless you want its all-terrain tires. It’s AWD only and rated 35 mpg."
           }
-        ]
+        ],
+        "price": "$35,630",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -2320,6 +2351,13 @@
           "url": "https://hondanews.com/en-US/honda-automobiles/releases/release-5acd4d89f745189a21ef2396a500175b-2027-honda-cr-v-pricing-and-epa-ratings",
           "scope": "2027 CR-V starting MSRP by trim and the $1,550 destination charge (September 9, 2026 release)",
           "note": "2027 prices by trim"
+        },
+        {
+          "id": "VEH-CRV-40",
+          "title": "Honda: 2027 CR-V",
+          "url": "https://automobiles.honda.com/cr-v",
+          "scope": "2027 CR-V on sale: LX, TrailSport Hybrid and Sport Touring Hybrid starting MSRP",
+          "note": "2027 CR-V on sale, starting prices"
         },
         {
           "id": "VEH-CRV-04",
@@ -4584,16 +4622,17 @@
     {
       "slug": "toyota-tacoma-price.html",
       "name": "Toyota Tacoma",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-16",
       "checkedOn": "2026-12-02",
-      "title": "2026 Toyota Tacoma Price: {from} MSRP and What to Pay",
-      "description": "What a Toyota Tacoma costs in December 2026: MSRP by trim for 2026 and 2027, how far under sticker dealers sell it, and whether to buy new, used or CPO.",
-      "h1": "Toyota Tacoma price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Toyota Tacoma Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Toyota Tacoma starts at {from}, $180 more than a 2026 SR. MSRP by trim for both years, how far under sticker to aim, and Toyota’s offers.",
+      "h1": "2027 Toyota Tacoma price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$32,545 <small>to $64,750</small>",
+          "value": "$32,725 <small>to $64,930</small>",
           "section": "trims"
         },
         {
@@ -4620,8 +4659,8 @@
       "summary": "The Tacoma is the midsize pickup that holds its value best: iSeeCars puts its five-year depreciation at 19.5% against 30.2% for the class. Edmunds and U.S. News both fault the tight back seat. It still sells under sticker. Price a 2026 TRD Sport, aim for 5–6% under MSRP, and take Toyota’s 1.99% to 2.99% financing if your bank can’t beat it.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -4629,8 +4668,8 @@
             "short": "Work truck",
             "gets": "8-inch touchscreen, LED headlights, Toyota Safety Sense 3.0, XtraCab or Double Cab",
             "prices": [
-              32545,
-              32725
+              32725,
+              32545
             ],
             "engine": "2.4L turbo four, 228 hp"
           },
@@ -4639,8 +4678,8 @@
             "short": "Most popular",
             "gets": "17-inch alloy wheels, the 278-hp engine, coil-spring rear suspension on the Double Cab",
             "prices": [
-              36635,
-              36815
+              36815,
+              36635
             ],
             "engine": "2.4L turbo four, 278 hp"
           },
@@ -4649,8 +4688,8 @@
             "short": "Lifted two-wheel drive",
             "gets": "Lifted front suspension, all-terrain tires, locking rear differential; XtraCab with a 6-foot bed only",
             "prices": [
-              39135,
-              39315
+              39315,
+              39135
             ],
             "engine": "2.4L turbo four, 278 hp, rear-wheel drive"
           },
@@ -4659,8 +4698,8 @@
             "short": "The value pick",
             "gets": "Sport-tuned suspension, 18-inch TRD wheels, Double Cab, manual available on the 4x4",
             "prices": [
-              40415,
-              40935
+              40935,
+              40415
             ],
             "engine": "2.4L turbo four, 278 hp; 4x4 adds $3,200 with the automatic",
             "pick": true
@@ -4670,8 +4709,8 @@
             "short": "Trail-ready",
             "gets": "Bilstein shocks with remote reservoirs, locking rear differential, Crawl Control, 4x4",
             "prices": [
-              42815,
-              43335
+              43335,
+              42815
             ],
             "engine": "2.4L turbo four, 278 hp, 4x4; manual or automatic"
           },
@@ -4680,8 +4719,8 @@
             "short": "Luxury",
             "gets": "14-inch touchscreen, heated and ventilated seats, moonroof, adaptive suspension",
             "prices": [
-              53570,
-              53750
+              53750,
+              53570
             ],
             "engine": "2.4L turbo four, 278 hp, 4x4"
           },
@@ -4690,8 +4729,8 @@
             "short": "Hybrid sport",
             "gets": "TRD Sport equipment with the hybrid and a 2,400-watt power outlet",
             "prices": [
-              47335,
-              47855
+              47855,
+              47335
             ],
             "engine": "2.4L turbo hybrid, 326 hp, 4x4"
           },
@@ -4700,8 +4739,8 @@
             "short": "Hybrid off-roader",
             "gets": "TRD Off-Road equipment with the hybrid and a 2,400-watt power outlet",
             "prices": [
-              47635,
-              48155
+              48155,
+              47635
             ],
             "engine": "2.4L turbo hybrid, 326 hp, 4x4"
           },
@@ -4710,8 +4749,8 @@
             "short": "Hybrid luxury",
             "gets": "Limited equipment with the hybrid and a 2,400-watt power outlet",
             "prices": [
-              56895,
-              57075
+              57075,
+              56895
             ],
             "engine": "2.4L turbo hybrid, 326 hp, 4x4"
           },
@@ -4720,8 +4759,8 @@
             "short": "Overlander",
             "gets": "Old Man Emu shocks, high-mounted air intake, ARB steel rear bumper, rock rails",
             "prices": [
-              63750,
-              63930
+              63930,
+              63750
             ],
             "engine": "2.4L turbo hybrid, 326 hp, 4x4"
           },
@@ -4730,8 +4769,8 @@
             "short": "Desert runner",
             "gets": "FOX internal-bypass shocks, IsoDynamic front seats, 33-inch tires",
             "prices": [
-              64750,
-              64930
+              64930,
+              64750
             ],
             "engine": "2.4L turbo hybrid, 326 hp, 4x4"
           }
@@ -4765,7 +4804,9 @@
             "name": "Trailhunter and TRD Pro",
             "text": "They start above $63,000. Toyota’s offer cards we read don’t name them, so ask the dealer which rate or lease covers one."
           }
-        ]
+        ],
+        "price": "$40,415",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -4825,7 +4866,7 @@
             }
           ]
         },
-        "note": "Checked November 16, 2026.",
+        "note": "Checked November 16, 2026, on the 2026.",
         "after": [
           "Not sure what a specific Tacoma should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -4974,7 +5015,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 models"
       },
       "condition": {
         "intro": [
@@ -5546,16 +5588,17 @@
     {
       "slug": "toyota-corolla-price.html",
       "name": "Toyota Corolla",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-16",
       "checkedOn": "2026-12-02",
-      "title": "2026 Toyota Corolla Price: {from} MSRP and What to Pay",
-      "description": "What a Toyota Corolla costs in December 2026: MSRP by trim for the sedan, Hybrid and Hatchback, how far under sticker dealers sell it, and the GR Corolla.",
-      "h1": "Toyota Corolla price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Toyota Corolla Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Toyota Corolla starts at {from}, $200 more than a 2026 LE. MSRP by trim for the sedan, Hybrid and Hatchback, and how far under sticker to aim.",
+      "h1": "2027 Toyota Corolla price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$23,125 <small>to $29,340</small>",
+          "value": "$23,325 <small>to $29,540</small>",
           "section": "trims"
         },
         {
@@ -5582,8 +5625,8 @@
       "summary": "The Corolla is the sensible small car: a Hybrid LE is rated 50 mpg combined, and it loses 9.3% of its value in three years by iSeeCars’ count. It’s slow and short on trunk space, and Edmunds ranks it ninth of 10 compact sedans. Price a 2026 Hybrid LE and aim for 3–4% under MSRP.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -5591,8 +5634,8 @@
             "short": "Base sedan",
             "gets": "8-inch touchscreen with wireless CarPlay and Android Auto, blind-spot monitor, 7-inch digital gauges, 16-inch steel wheels",
             "prices": [
-              23125,
-              23325
+              23325,
+              23125
             ],
             "engine": "2.0L four-cylinder, 169 hp, CVT, front-wheel drive"
           },
@@ -5601,8 +5644,8 @@
             "short": "Sporty sedan",
             "gets": "18-inch alloy wheels, sport seats, multi-link rear suspension, Sport and Eco drive modes",
             "prices": [
-              25565,
-              25765
+              25765,
+              25565
             ],
             "engine": "2.0L four-cylinder, 169 hp, CVT, front-wheel drive"
           },
@@ -5611,8 +5654,8 @@
             "short": "Top gas sedan",
             "gets": "10.5-inch touchscreen, 12.3-inch digital gauges, SofTex heated front seats, moonroof, paddle shifters",
             "prices": [
-              28840,
-              29040
+              29040,
+              28840
             ],
             "engine": "2.0L four-cylinder, 169 hp, CVT, front-wheel drive"
           },
@@ -5621,8 +5664,8 @@
             "short": "The value pick",
             "gets": "LE equipment with the 50-mpg hybrid; AWD adds $1,400",
             "prices": [
-              24975,
-              25175
+              25175,
+              24975
             ],
             "engine": "1.8L hybrid, 138 hp, front-wheel or all-wheel drive",
             "pick": true
@@ -5632,8 +5675,8 @@
             "short": "Sporty hybrid",
             "gets": "SE wheels, seats and drive modes on the hybrid; AWD adds $1,400",
             "prices": [
-              27415,
-              27615
+              27615,
+              27415
             ],
             "engine": "1.8L hybrid, 138 hp, front-wheel or all-wheel drive"
           },
@@ -5642,8 +5685,8 @@
             "short": "Top hybrid",
             "gets": "Moonroof, SofTex heated front seats, 10.5-inch touchscreen, 12.3-inch gauges; front-wheel drive only",
             "prices": [
-              29340,
-              29540
+              29540,
+              29340
             ],
             "engine": "1.8L hybrid, 138 hp, front-wheel drive"
           },
@@ -5652,8 +5695,8 @@
             "short": "Base hatchback",
             "gets": "16-inch alloy wheels, paddle shifters, wireless phone charger, blind-spot monitor",
             "prices": [
-              24580,
-              24780
+              24780,
+              24580
             ],
             "engine": "2.0L four-cylinder, 169 hp, CVT, front-wheel drive"
           },
@@ -5662,8 +5705,8 @@
             "short": "Top hatchback",
             "gets": "18-inch wheels, SofTex heated front seats, JBL audio, dual-zone climate control, LED fog lights",
             "prices": [
-              27575,
-              27875
+              27875,
+              27575
             ],
             "engine": "2.0L four-cylinder, 169 hp, CVT, front-wheel drive"
           }
@@ -5699,7 +5742,9 @@
             "name": "Hybrid SE",
             "text": "Its 18-inch wheels drop it to 47 mpg combined for $2,440 more than the LE."
           }
-        ]
+        ],
+        "price": "$24,975",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -5748,7 +5793,7 @@
             }
           ]
         },
-        "note": "Checked November 16, 2026. TrueCar’s percentages are against MSRP plus destination.",
+        "note": "Checked November 16, 2026, on the 2026. TrueCar’s percentages are against MSRP plus destination.",
         "after": [
           "Not sure what a specific Corolla should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -5885,7 +5930,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [
@@ -6077,6 +6123,20 @@
           "url": "https://pressroom.toyota.com/2027-toyota-corolla-hatchback-pairs-upgraded-technology-with-fun-to-drive-spirit/",
           "scope": "2027 Corolla Hatchback MSRP by trim and equipment changes",
           "note": "2027 hatchback prices and changes"
+        },
+        {
+          "id": "VEH-COROLLA-58",
+          "title": "Toyota: 2027 Corolla",
+          "url": "https://www.toyota.com/vehicles/corolla/2027",
+          "scope": "2027 Corolla and Corolla Hybrid trims and starting MSRP excluding destination, on sale on toyota.com",
+          "note": "2027 sedan and hybrid trims and starting prices"
+        },
+        {
+          "id": "VEH-COROLLA-59",
+          "title": "Toyota: 2027 Corolla Hatchback",
+          "url": "https://www.toyota.com/vehicles/corollahatchback/2027",
+          "scope": "2027 Corolla Hatchback trims and starting MSRP excluding destination, on sale on toyota.com",
+          "note": "2027 hatchback trims and starting prices"
         },
         {
           "id": "VEH-COROLLA-08",
@@ -6821,16 +6881,17 @@
     {
       "slug": "honda-civic-price.html",
       "name": "Honda Civic",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-16",
       "checkedOn": "2026-12-02",
-      "title": "2026 Honda Civic Price: {from} MSRP and What to Pay",
-      "description": "What a Honda Civic costs in December 2026: MSRP by trim for the sedan, hatchback, Hybrid and Si, how far under sticker dealers sell it, and the Type R.",
-      "h1": "Honda Civic price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Honda Civic Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Honda Civic starts at {from}, $300 more than a 2026 LX, and there’s no 2027 Si. MSRP by trim for both years and how far under sticker to aim.",
+      "h1": "2027 Honda Civic price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$24,695 <small>to $33,595</small>",
+          "value": "$24,995 <small>to $33,895</small>",
           "section": "trims"
         },
         {
@@ -6857,8 +6918,8 @@
       "summary": "The Civic is the compact car to beat, and the hybrid is why: a 2026 Sport Hybrid is rated 49 mpg combined and reached 60 mph in 6.6 seconds in Edmunds’ test. The catch is price. Dealers give only about 1–2% off. Price a 2026 Sport Hybrid; Honda has no Civic financing offer now, only leases on the 2027.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -6866,8 +6927,8 @@
             "short": "Base sedan",
             "gets": "7-inch touchscreen with wired CarPlay and Android Auto, adaptive cruise, lane keeping, 16-inch wheels",
             "prices": [
-              24695,
-              24995
+              24995,
+              24695
             ],
             "engine": "2.0L four-cylinder, 150 hp, CVT, front-wheel drive"
           },
@@ -6876,8 +6937,8 @@
             "short": "Most popular gas",
             "gets": "18-inch gloss-black alloy wheels, 8-speaker audio, paddle shifters",
             "prices": [
-              26695,
-              26995
+              26995,
+              26695
             ],
             "engine": "2.0L four-cylinder, 150 hp, CVT, front-wheel drive"
           },
@@ -6886,8 +6947,8 @@
             "short": "New for 2027",
             "gets": "Leather, heated power front seats and dual-zone climate control on the gas engine",
             "prices": [
-              "Not offered",
-              28495
+              28495,
+              "Not offered"
             ],
             "engine": "2.0L four-cylinder, 150 hp, CVT, front-wheel drive"
           },
@@ -6896,8 +6957,8 @@
             "short": "The one to buy",
             "gets": "200-hp hybrid, heated front seats, moonroof, dual-zone climate control, 18-inch wheels",
             "prices": [
-              29395,
-              29695
+              29695,
+              29395
             ],
             "engine": "2.0L hybrid, 200 hp, front-wheel drive",
             "pick": true
@@ -6907,8 +6968,8 @@
             "short": "Top sedan",
             "gets": "Leather, 9-inch screen with wireless CarPlay, Google built-in, 12-speaker Bose audio, 10.2-inch digital gauges",
             "prices": [
-              32395,
-              32695
+              32695,
+              32395
             ],
             "engine": "2.0L hybrid, 200 hp, front-wheel drive"
           },
@@ -6917,8 +6978,8 @@
             "short": "Base hatchback",
             "gets": "Sport equipment with a 24.5-cubic-foot cargo area",
             "prices": [
-              27895,
-              28195
+              28195,
+              27895
             ],
             "engine": "2.0L four-cylinder, 150 hp, CVT, front-wheel drive"
           },
@@ -6927,8 +6988,8 @@
             "short": "New for 2027",
             "gets": "Leather, heated power front seats, dual-zone climate control",
             "prices": [
-              "Not offered",
-              29695
+              29695,
+              "Not offered"
             ],
             "engine": "2.0L four-cylinder, 150 hp, CVT, front-wheel drive"
           },
@@ -6937,8 +6998,8 @@
             "short": "Hybrid hatchback",
             "gets": "The hybrid, heated front seats and dual-zone climate control",
             "prices": [
-              30595,
-              30895
+              30895,
+              30595
             ],
             "engine": "2.0L hybrid, 200 hp, front-wheel drive"
           },
@@ -6947,8 +7008,8 @@
             "short": "Top hatchback",
             "gets": "Sport Touring Hybrid equipment, plus parking sensors and rain-sensing wipers",
             "prices": [
-              33595,
-              33895
+              33895,
+              33595
             ],
             "engine": "2.0L hybrid, 200 hp, front-wheel drive"
           },
@@ -6957,8 +7018,8 @@
             "short": "Sport sedan",
             "gets": "Six-speed manual only, limited-slip differential, 9-inch screen, Bose audio, heated front seats",
             "prices": [
-              31495,
-              "Not offered"
+              "Not offered",
+              31495
             ],
             "engine": "1.5L turbo four-cylinder, 200 hp, 6-speed manual, front-wheel drive"
           }
@@ -6993,7 +7054,9 @@
             "name": "LX",
             "text": "Unless price is everything. It’s $4,700 less, with a 7-inch screen, wired CarPlay and no heated seats."
           }
-        ]
+        ],
+        "price": "$29,395",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -7343,6 +7406,20 @@
           "url": "https://hondanews.com/en-US/honda-automobiles/releases/release-62166a21f970e5815b4639c627011a7c-2027-honda-civic-sedan-pricing-and-epa-ratings",
           "scope": "2027 Civic and Civic Hybrid sedan MSRP excluding destination, destination charge and EPA ratings (October 8, 2026)",
           "note": "2027 sedan price list"
+        },
+        {
+          "id": "VEH-CIVIC-47",
+          "title": "Honda: 2027 Civic Sedan",
+          "url": "https://automobiles.honda.com/civic-sedan",
+          "scope": "2027 Civic Sedan on sale: LX and Sport Touring Hybrid starting MSRP",
+          "note": "2027 sedan on sale, starting prices"
+        },
+        {
+          "id": "VEH-CIVIC-48",
+          "title": "Honda: 2027 Civic Hatchback",
+          "url": "https://automobiles.honda.com/civic-hatchback",
+          "scope": "2027 Civic Hatchback on sale: Sport and Sport Touring Hybrid starting MSRP",
+          "note": "2027 hatchback on sale, starting prices"
         },
         {
           "id": "VEH-CIVIC-07",
@@ -8944,16 +9021,17 @@
     {
       "slug": "toyota-camry-price.html",
       "name": "Toyota Camry",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-17",
       "checkedOn": "2026-12-02",
-      "title": "2026 Toyota Camry Price: {from} MSRP and What to Pay",
-      "description": "What a Toyota Camry costs in December 2026: MSRP by trim for the 2026 and 2027 Camry Hybrid, how far under sticker dealers sell it, and the trim we’d buy.",
-      "h1": "Toyota Camry price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Toyota Camry Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Toyota Camry starts at {from}, $100 more than a 2026 LE. MSRP by trim for both years, how far under sticker to aim, and the trim we’d buy.",
+      "h1": "2027 Toyota Camry price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$29,600 <small>to $36,000</small>",
+          "value": "$29,700 <small>to $36,100</small>",
           "section": "trims"
         },
         {
@@ -8980,8 +9058,8 @@
       "summary": "The Camry is the midsize sedan most buyers should start with, and every one is a hybrid: a front-drive LE is rated 51 mpg combined. Edmunds and U.S. News both find the engine coarse when you push it. Edmunds’ Texas prices run about 7–8% under sticker. Price a 2026 XLE and aim for 4–5% under MSRP.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -8989,8 +9067,8 @@
             "short": "Most efficient",
             "gets": "8-inch touchscreen with wireless CarPlay and Android Auto, 7-inch digital gauges, adaptive cruise, blind-spot monitor, 16-inch wheels; 51 mpg combined",
             "prices": [
-              29600,
-              29700
+              29700,
+              29600
             ],
             "engine": "2.5L four-cylinder hybrid, 225 hp, CVT, front-wheel drive (232 hp with AWD)"
           },
@@ -8999,8 +9077,8 @@
             "short": "Most popular",
             "gets": "Sport-tuned suspension, 18-inch black wheels, SofTex and fabric seats, 8-way power driver’s seat, paddle shifters; 46 mpg combined",
             "prices": [
-              32100,
-              32200
+              32200,
+              32100
             ],
             "engine": "2.5L four-cylinder hybrid, 225 hp, CVT, front-wheel drive (232 hp with AWD)"
           },
@@ -9009,8 +9087,8 @@
             "short": "Blacked-out SE",
             "gets": "SE equipment with black exterior trim and 19-inch satin-black wheels; 46 mpg combined",
             "prices": [
-              33100,
-              33200
+              33200,
+              33100
             ],
             "engine": "2.5L four-cylinder hybrid, 225 hp, CVT, front-wheel drive (232 hp with AWD)"
           },
@@ -9019,8 +9097,8 @@
             "short": "The one to buy",
             "gets": "12.3-inch touchscreen and 12.3-inch digital gauges, heated leather-and-microfiber front seats, power passenger seat, acoustic front-door glass, 18-inch wheels; 46 mpg combined",
             "prices": [
-              34800,
-              34900
+              34900,
+              34800
             ],
             "engine": "2.5L four-cylinder hybrid, 225 hp, CVT, front-wheel drive (232 hp with AWD)",
             "pick": true
@@ -9030,8 +9108,8 @@
             "short": "Top trim",
             "gets": "XLE equipment with leather seats, sport-tuned suspension and 19-inch wheels; 46 mpg combined, 43 with AWD",
             "prices": [
-              36000,
-              36100
+              36100,
+              36000
             ],
             "engine": "2.5L four-cylinder hybrid, 225 hp, CVT, front-wheel drive (232 hp with AWD)"
           }
@@ -9061,7 +9139,9 @@
             "name": "XSE with AWD",
             "text": "Its 19-inch wheels drop it to 43 mpg combined for $1,200 more than an AWD XLE."
           }
-        ]
+        ],
+        "price": "$34,800",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -9257,7 +9337,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [
@@ -10686,16 +10767,17 @@
     {
       "slug": "toyota-tundra-price.html",
       "name": "Toyota Tundra",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Toyota Tundra Price: {from} MSRP and What to Pay",
-      "description": "What a Toyota Tundra costs in December 2026: MSRP by trim for 2026 and 2027, how far under sticker dealers sell it, and whether to buy new, used or CPO.",
-      "h1": "Toyota Tundra price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Toyota Tundra Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Toyota Tundra starts at {from}, $1,630 more than a 2026 SR. MSRP by trim for both years, how far under sticker to aim, and Toyota’s offers.",
+      "h1": "2027 Toyota Tundra price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$41,260 <small>to $80,800</small>",
+          "value": "$42,890 <small>to $82,925</small>",
           "section": "trims"
         },
         {
@@ -10722,8 +10804,8 @@
       "summary": "The Tundra is the full-size pickup for buyers who want a smooth twin-turbo V6, a roomy cab and strong resale, and who don’t need the biggest tow rating. Edmunds measured 15.2 mpg on its test route. Most trims sell 5–7% under sticker. Price a 2026 Limited and take Toyota’s 1.99% financing if your bank can’t beat it.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -10731,8 +10813,8 @@
             "short": "Work truck",
             "gets": "Aluminum-reinforced composite bed, 18-inch steel wheels, Toyota Safety Sense; the 2027 adds a 14-inch touchscreen",
             "prices": [
-              41260,
-              42890
+              42890,
+              41260
             ],
             "engine": "3.4L twin-turbo V6, 358 hp"
           },
@@ -10741,8 +10823,8 @@
             "short": "Most inventory",
             "gets": "18-inch alloy wheels, tow hitch with an integrated trailer brake controller, selectable Tow/Haul mode",
             "prices": [
-              46510,
-              47150
+              47150,
+              46510
             ],
             "engine": "3.4L twin-turbo V6, 389 hp"
           },
@@ -10751,8 +10833,8 @@
             "short": "The step-up pick",
             "gets": "14-inch touchscreen, 20-inch alloy wheels, leather 8-way power front seats, heated and ventilated seats",
             "prices": [
-              54860,
-              55790
+              55790,
+              54860
             ],
             "engine": "3.4L twin-turbo V6, 389 hp",
             "pick": true
@@ -10762,8 +10844,8 @@
             "short": "Luxury",
             "gets": "Power panoramic roof, 10-way power leather seats, surround-view camera, dark 20-inch wheels",
             "prices": [
-              63695,
-              65350
+              65350,
+              63695
             ],
             "engine": "3.4L twin-turbo V6, 389 hp"
           },
@@ -10772,8 +10854,8 @@
             "short": "Wood and saddle leather",
             "gets": "Saddle Tan interior with walnut-look trim, chrome grille, machined 20-inch wheels",
             "prices": [
-              64380,
-              66005
+              66005,
+              64380
             ],
             "engine": "3.4L twin-turbo V6, 389 hp"
           },
@@ -10782,8 +10864,8 @@
             "short": "Hybrid step-up",
             "gets": "Limited equipment with the 437-hp hybrid; the cheapest way into the hybrid",
             "prices": [
-              58560,
-              63090
+              63090,
+              58560
             ],
             "engine": "3.4L twin-turbo hybrid V6, 437 hp, 583 lb-ft, rear- or four-wheel drive"
           },
@@ -10792,8 +10874,8 @@
             "short": "Hybrid luxury",
             "gets": "Platinum equipment with the hybrid, 4x4",
             "prices": [
-              70605,
-              72650
+              72650,
+              70605
             ],
             "engine": "3.4L twin-turbo hybrid V6, 437 hp, 583 lb-ft, 4x4"
           },
@@ -10802,8 +10884,8 @@
             "short": "Hybrid, wood and leather",
             "gets": "1794 Edition equipment with the hybrid, 4x4",
             "prices": [
-              71305,
-              73320
+              73320,
+              71305
             ],
             "engine": "3.4L twin-turbo hybrid V6, 437 hp, 583 lb-ft, 4x4"
           },
@@ -10812,8 +10894,8 @@
             "short": "Off-roader",
             "gets": "FOX shocks, 1.1-inch front lift, 18-inch BBS wheels with all-terrain tires, LED light bar grille; hybrid and 4x4 only",
             "prices": [
-              72565,
-              75400
+              75400,
+              72565
             ],
             "engine": "3.4L twin-turbo hybrid V6, 437 hp, 583 lb-ft, 4x4"
           },
@@ -10822,8 +10904,8 @@
             "short": "Flagship",
             "gets": "22-inch wheels, 14-inch touchscreen with a 12-speaker JBL system, semi-aniline leather 10-way seats; hybrid and 4x4 only",
             "prices": [
-              80800,
-              82925
+              82925,
+              80800
             ],
             "engine": "3.4L twin-turbo hybrid V6, 437 hp, 583 lb-ft, 4x4"
           }
@@ -10859,7 +10941,9 @@
             "price": "$72,565",
             "text": "Sells near sticker. The Toyota offer cards we read don’t say whether the rate or cash covers it, so ask the dealer."
           }
-        ]
+        ],
+        "price": "$54,860",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -11051,7 +11135,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 models"
       },
       "condition": {
         "intro": [
@@ -11607,12 +11692,13 @@
     {
       "slug": "mazda-cx-5-price.html",
       "name": "Mazda CX-5",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Mazda CX-5 Price: {from} MSRP and What to Pay",
-      "description": "What a Mazda CX-5 costs in December 2026: MSRP by trim for the new-generation CX-5, how far under sticker to aim, Mazda’s offers and the trim we’d buy.",
-      "h1": "Mazda CX-5 price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Mazda CX-5 Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Mazda CX-5 starts at {from}, the same as a 2026 2.5 S, and up to $550 more on other trims. MSRP by trim for both years and the trim we’d buy.",
+      "h1": "2027 Mazda CX-5 price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
@@ -11643,8 +11729,8 @@
       "summary": "The redesigned 2026 CX-5 is a roomier, calmer compact SUV, and dealers discount it: plan on 4–5% under sticker. U.S. News ranks it first of 14 compact SUVs. There’s no hybrid yet, so it’s rated 26 mpg combined, and Edmunds clocked 9.0 seconds to 60 mph. Price a 2026 Preferred, and take Mazda’s 0% financing.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -11662,8 +11748,8 @@
             "short": "Edmunds’ pick",
             "gets": "Leatherette seats with microsuede inserts, wireless CarPlay and Android Auto, wireless phone charging, privacy glass, heated folding mirrors; 26 mpg combined",
             "prices": [
-              31990,
-              32140
+              32140,
+              31990
             ],
             "engine": "2.5L four-cylinder, 187 hp, 186 lb-ft, 6-speed automatic, standard all-wheel drive"
           },
@@ -11672,8 +11758,8 @@
             "short": "The one to buy",
             "gets": "19-inch wheels, roof rails, power liftgate, heated front seats and steering wheel, 10-way power driver’s seat with memory, color head-up display, wiper de-icer; 26 mpg combined",
             "prices": [
-              34250,
-              34550
+              34550,
+              34250
             ],
             "engine": "2.5L four-cylinder, 187 hp, 186 lb-ft, 6-speed automatic, standard all-wheel drive",
             "pick": true
@@ -11683,8 +11769,8 @@
             "short": "Luxury step",
             "gets": "Panoramic roof, leather seats with ventilated fronts and heated rears, Bose 12-speaker audio, adaptive headlights, black exterior trim; 26 mpg combined",
             "prices": [
-              36900,
-              37450
+              37450,
+              36900
             ],
             "engine": "2.5L four-cylinder, 187 hp, 186 lb-ft, 6-speed automatic, standard all-wheel drive"
           },
@@ -11693,8 +11779,8 @@
             "short": "Top trim",
             "gets": "15.6-inch touchscreen, 360-degree camera, driver monitoring, lane-change assist with traffic-jam cruise, hands-free liftgate, paddle shifters; 26 mpg combined",
             "prices": [
-              38990,
-              39440
+              39440,
+              38990
             ],
             "engine": "2.5L four-cylinder, 187 hp, 186 lb-ft, 6-speed automatic, standard all-wheel drive"
           }
@@ -11730,7 +11816,9 @@
             "name": "2.5 S Premium",
             "text": "Its panoramic roof, leather and Bose audio cost $2,650 more than a Preferred."
           }
-        ]
+        ],
+        "price": "$34,250",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -11948,7 +12036,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [
@@ -12446,16 +12535,17 @@
     {
       "slug": "ram-1500-price.html",
       "name": "Ram 1500",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Ram 1500 Price: {from} MSRP and What to Pay",
-      "description": "What a Ram 1500 costs in December 2026: MSRP by trim for 2026 and 2027, how far under sticker dealers sell it, and Ram’s employee pricing and cash.",
-      "h1": "Ram 1500 price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Ram 1500 Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Ram 1500 starts at {from}, $550 more than a 2026 Tradesman. MSRP by trim for both years, how far under sticker to aim, and Ram’s offers.",
+      "h1": "2027 Ram 1500 price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$42,025 <small>to $88,800</small>",
+          "value": "$42,575 <small>to $89,200</small>",
           "section": "trims"
         },
         {
@@ -12482,8 +12572,8 @@
       "summary": "Buy the Ram 1500 for its ride and cabin: Edmunds says it rides more comfortably than any rival. It tows up to 11,610 pounds against the F-150’s 13,500, and Edmunds scored its reliability 3 out of 10. Dealers are well stocked, so aim 8–10% under MSRP on most trims and price Ram’s 0% financing against its cash.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -12491,8 +12581,8 @@
             "short": "Work truck",
             "gets": "8.4-inch touchscreen, 18-inch steel wheels, LED headlamps, adaptive cruise control; Quad Cab 4x2 with the 6-foot-4 bed",
             "prices": [
-              42025,
-              42575
+              42575,
+              42025
             ],
             "engine": "3.6L V6 with eTorque, 305 hp"
           },
@@ -12501,8 +12591,8 @@
             "short": "Value",
             "gets": "20-inch aluminum wheels, body-color bumpers, fog lamps; Quad Cab 4x2 with the 6-foot-4 bed",
             "prices": [
-              44150,
-              44700
+              44700,
+              44150
             ],
             "engine": "3.6L V6 with eTorque, 305 hp"
           },
@@ -12511,8 +12601,8 @@
             "short": "Most popular",
             "gets": "Edmunds’ best-selling trim, called Lone Star in Texas; Quad Cab 4x2 shown, and the Crew Cab 4x4 with the 5-foot-7 bed starts at $53,430 (2026) and $53,980 (2027)",
             "prices": [
-              47280,
-              47830
+              47830,
+              47280
             ],
             "engine": "3.6L V6 with eTorque, 305 hp"
           },
@@ -12521,8 +12611,8 @@
             "short": "Blacked-out off-roader",
             "gets": "1-inch lift, skid plates, electronic locking rear axle, 18-inch black wheels with all-terrain tires; Crew Cab 4x4",
             "prices": [
-              52865,
-              53415
+              53415,
+              52865
             ],
             "engine": "3.6L V6 with eTorque, 305 hp"
           },
@@ -12531,8 +12621,8 @@
             "short": "The pick",
             "gets": "12-inch Uconnect 5 NAV screen, heated and ventilated leather seats, five drive modes; Crew Cab 4x2",
             "prices": [
-              61480,
-              61880
+              61880,
+              61480
             ],
             "engine": "3.0L Hurricane twin-turbo six, 420 hp",
             "pick": true
@@ -12542,8 +12632,8 @@
             "short": "Off-road",
             "gets": "Bilstein shocks, 33-inch all-terrain tires, 1-inch lift, skid plates, 12-inch screen; Crew Cab 4x4",
             "prices": [
-              65445,
-              65845
+              65845,
+              65445
             ],
             "engine": "3.0L Hurricane twin-turbo six, 420 hp"
           },
@@ -12552,8 +12642,8 @@
             "short": "Hurricane HO off-roader",
             "gets": "Bilstein Black Hawk e² shocks, 2-inch lift, 35-inch all-terrain tires; Crew Cab 4x4",
             "prices": [
-              73795,
-              74995
+              74995,
+              73795
             ],
             "engine": "3.0L Hurricane HO, 540 hp"
           },
@@ -12562,8 +12652,8 @@
             "short": "Luxury",
             "gets": "19-speaker Harman Kardon audio, heated and ventilated massaging seats, four-corner air suspension; Crew Cab 4x4",
             "prices": [
-              76405,
-              76805
+              76805,
+              76405
             ],
             "engine": "3.0L Hurricane HO, 540 hp"
           },
@@ -12572,8 +12662,8 @@
             "short": "Luxury, western",
             "gets": "Limited equipment with a Bison Brown interior and wood and filigree trim; Crew Cab 4x4",
             "prices": [
-              76900,
-              77300
+              77300,
+              76900
             ],
             "engine": "3.0L Hurricane HO, 540 hp"
           },
@@ -12582,8 +12672,8 @@
             "short": "Top of the range",
             "gets": "22-inch wheels, 24-way massaging seats, 23-speaker Klipsch audio, RamBox storage, Digital Key; Crew Cab 4x4",
             "prices": [
-              88800,
-              89200
+              89200,
+              88800
             ],
             "engine": "3.0L Hurricane HO, 540 hp"
           }
@@ -12594,7 +12684,7 @@
       },
       "pick": {
         "trim": "2026 Laramie Crew Cab",
-        "priceNote": "starting MSRP, 4x2",
+        "priceNote": "2026 starting MSRP, 4x2",
         "reasons": [
           "Standard 420-hp turbo six: 5.2 seconds to 60 mph, Edmunds found",
           "Heated and ventilated leather seats and the 12-inch screen",
@@ -12614,7 +12704,8 @@
             "name": "V8, Limited and Tungsten",
             "text": "Unless you want the 540-hp engine or the seats. A Limited costs about $15,000 more than a Laramie."
           }
-        ]
+        ],
+        "price": "$61,480"
       },
       "pay": {
         "intro": [
@@ -12674,7 +12765,7 @@
             }
           ]
         },
-        "note": "Discount ranges are our estimate from Edmunds, Kelley Blue Book, CarWhere and iSeeCars’ invoice figures, checked November 18, 2026. They count Ram’s employee pricing and cash, so a trim without that money sits at the low end.",
+        "note": "Discount ranges are our estimate from Edmunds, Kelley Blue Book, CarWhere and iSeeCars’ invoice figures, checked November 18, 2026, on the 2026. They count Ram’s employee pricing and cash, so a trim without that money sits at the low end.",
         "after": [
           "Not sure what a specific Ram should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -12819,7 +12910,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [
@@ -14583,12 +14675,13 @@
     {
       "slug": "subaru-forester-price.html",
       "name": "Subaru Forester",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Subaru Forester Price: {from} MSRP and What to Pay",
-      "description": "What a Subaru Forester costs in December 2026: MSRP by trim for the Forester and Forester Hybrid, how far under sticker to aim, and the trim we’d buy.",
-      "h1": "Subaru Forester price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Subaru Forester Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Subaru Forester starts at {from}, the same as a 2026, and drops the gas Sport and Touring. MSRP by trim for both years and the trim we’d buy.",
+      "h1": "2027 Subaru Forester price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
@@ -14619,8 +14712,8 @@
       "summary": "The Forester is for buyers who want standard all-wheel drive, 8.7 inches of ground clearance and a clear view out. The gas engine is slow, so buy the hybrid (35 mpg combined), though an AWD RAV4 is rated 41. Price a 2026 Premium Hybrid, aim for 5–6% under MSRP, and take Subaru’s 3.99% financing if your bank can’t beat it.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -14648,8 +14741,8 @@
             "short": "Sport-tuned suspension",
             "gets": "Unique suspension tuning and paddle shifters; 28 mpg combined. A $1,700 package adds Harman Kardon audio, a power rear gate and reverse automatic braking",
             "prices": [
-              34795,
-              "Dropped"
+              "Dropped",
+              34795
             ],
             "engine": "2.5L flat-four, 180 hp, 178 lb-ft, CVT, standard all-wheel drive"
           },
@@ -14658,8 +14751,8 @@
             "short": "Blacked-out Sport",
             "gets": "Sport with 19-inch dark wheels, black underguards, black-and-gray StarTex seats, Harman Kardon audio and a leather-wrapped steering wheel",
             "prices": [
-              36495,
-              "Dropped"
+              "Dropped",
+              36495
             ],
             "engine": "2.5L flat-four, 180 hp, 178 lb-ft, CVT, standard all-wheel drive"
           },
@@ -14668,8 +14761,8 @@
             "short": "Most comfort",
             "gets": "Premium equipment plus an 8-way power passenger seat and rain-sensing wipers; a $1,600 package adds navigation, Harman Kardon audio and reverse automatic braking. The 2027 makes a power rear gate and heated steering wheel standard",
             "prices": [
-              35995,
-              37595
+              37595,
+              35995
             ],
             "engine": "2.5L flat-four, 180 hp, 178 lb-ft, CVT, standard all-wheel drive"
           },
@@ -14678,8 +14771,8 @@
             "short": "Top gas trim",
             "gets": "The top gas Forester, sold only as a 2026; 28 mpg combined",
             "prices": [
-              39995,
-              "Dropped"
+              "Dropped",
+              39995
             ],
             "engine": "2.5L flat-four, 180 hp, 178 lb-ft, CVT, standard all-wheel drive"
           },
@@ -14688,8 +14781,8 @@
             "short": "Tow and trail",
             "gets": "9.3 inches of ground clearance, all-terrain tires, a 3,500-pound tow rating and a full-size spare; a $2,200 package adds navigation, Harman Kardon audio, a power rear gate and digital gauges (standard for 2027); 26 mpg combined",
             "prices": [
-              36995,
-              39495
+              39495,
+              36995
             ],
             "engine": "2.5L flat-four, 180 hp, 178 lb-ft, CVT, standard all-wheel drive"
           },
@@ -14761,7 +14854,9 @@
             "price": "$34,795",
             "text": "Edmunds likes it for value, but it costs $65 more than a Premium Hybrid and is rated 28 mpg combined."
           }
-        ]
+        ],
+        "price": "$34,730",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -14966,7 +15061,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 models"
       },
       "condition": {
         "intro": [
@@ -15121,6 +15217,13 @@
           "url": "https://media.subaru.com/pressrelease/2489/1/subaru-focuses-affordability-2027-subaru-forester-pricing-adds",
           "scope": "2027 Forester and Forester Hybrid MSRP by trim, trims dropped and added, 2027 equipment, engines, towing, ground clearance and 2027 destination charge (September 17, 2026)",
           "note": "2027 prices and equipment"
+        },
+        {
+          "id": "VEH-FORESTER-22",
+          "title": "Subaru: 2027 Forester",
+          "url": "https://www.subaru.com/vehicles/forester.html",
+          "scope": "2027 Forester and Forester Hybrid trims and starting MSRP, on sale on subaru.com",
+          "note": "2027 trims and starting prices"
         },
         {
           "id": "VEH-FORESTER-02",
@@ -15482,16 +15585,17 @@
     {
       "slug": "chevrolet-colorado-price.html",
       "name": "Chevrolet Colorado",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Chevrolet Colorado Price: {from} MSRP and What to Pay",
-      "description": "What a Chevrolet Colorado costs in December 2026: MSRP by trim for 2026 and 2027, how far under sticker dealers sell it, and Chevrolet’s current offers.",
-      "h1": "Chevrolet Colorado price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Chevrolet Colorado Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Chevrolet Colorado starts at {from}, $1,100 more than a 2026 WT. MSRP by trim for both years, how far under sticker to aim, and current offers.",
+      "h1": "2027 Chevrolet Colorado price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$32,400 <small>to $50,700</small>",
+          "value": "$33,500 <small>to $50,800</small>",
           "section": "trims"
         },
         {
@@ -15518,8 +15622,8 @@
       "summary": "The Colorado is the midsize pickup to price if you tow: Chevrolet rates it to pull 7,700 pounds, and Edmunds scored its towing and hauling 10 out of 10. Reviewers fault the back seat, and Consumer Reports expects below-average reliability. Price a 2026 LT, aim for 6–7% under MSRP, and take Chevrolet’s 4.9% financing if your bank can’t beat it.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -15527,8 +15631,8 @@
             "short": "Work truck",
             "gets": "11.3-inch touchscreen with Google built-in, 11-inch digital gauge display, Chevy Safety Assist, 17-inch wheels",
             "prices": [
-              32400,
-              33500
+              33500,
+              32400
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027); 4WD adds $3,300 in 2026 and $3,200 in 2027"
           },
@@ -15537,8 +15641,8 @@
             "short": "Black-trim value",
             "gets": "WT equipment with 18-inch gloss-black wheels and black badges",
             "prices": [
-              33545,
-              34645
+              34645,
+              33545
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027); 4WD adds $3,300 in 2026 and $3,200 in 2027"
           },
@@ -15547,8 +15651,8 @@
             "short": "The value pick",
             "gets": "EZ Lift and Lower tailgate with built-in storage, remote start, available wireless phone charging",
             "prices": [
-              36000,
-              36900
+              36900,
+              36000
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027); 4WD adds $3,300 in 2026 and $3,400 in 2027",
             "pick": true
@@ -15558,8 +15662,8 @@
             "short": "Lifted",
             "gets": "2-inch factory lift, 18-inch wheels with 32-inch all-terrain tires, four drive modes, two-speed automatic transfer case",
             "prices": [
-              40500,
-              41600
+              41600,
+              40500
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027), 4WD only"
           },
@@ -15568,8 +15672,8 @@
             "short": "Adventure",
             "gets": "18-inch wheels with 32-inch all-terrain tires, Jet Black interior with red accents, LED headlamps and fog lamps",
             "prices": [
-              44600,
-              45800
+              45800,
+              44600
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027), 4WD only"
           },
@@ -15578,8 +15682,8 @@
             "short": "Off-road flagship",
             "gets": "3-inch factory lift, Multimatic DSSV dampers, 17-inch wheels with 33-inch mud-terrain tires, five drive modes",
             "prices": [
-              50700,
-              50800
+              50800,
+              50700
             ],
             "engine": "2.7L turbo four, 310 hp (350 hp in 2027), 4WD only"
           }
@@ -15616,7 +15720,9 @@
             "price": "$50,700",
             "text": "Unless you drive rough ground often. It sells the least under sticker."
           }
-        ]
+        ],
+        "price": "$36,000",
+        "priceNote": "2026 starting MSRP"
       },
       "pay": {
         "intro": [
@@ -15665,7 +15771,7 @@
             }
           ]
         },
-        "note": "Discount ranges are our estimate, based on Edmunds’, Kelley Blue Book’s and iSeeCars’ figures, checked November 18, 2026.",
+        "note": "Discount ranges are our estimate, based on Edmunds’, Kelley Blue Book’s and iSeeCars’ figures, checked November 18, 2026, on the 2026.",
         "after": [
           "Not sure what a specific Colorado should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
         ],
@@ -15768,7 +15874,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 models"
       },
       "condition": {
         "intro": [
@@ -18892,16 +18999,17 @@
     {
       "slug": "kia-sportage-price.html",
       "name": "Kia Sportage",
-      "modelYear": 2026,
+      "modelYear": 2027,
       "published": "2026-11-18",
       "checkedOn": "2026-12-02",
-      "title": "2026 Kia Sportage Price: {from} MSRP and What to Pay",
-      "description": "What a Kia Sportage costs in December 2026: MSRP by trim for the gas, hybrid and plug-in Sportage, how far under sticker to aim, and the trim we’d buy.",
-      "h1": "Kia Sportage price: what to pay and how far under MSRP to aim",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Kia Sportage Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Kia Sportage starts at {from}, $200 more than a 2026 LX. MSRP by trim for the gas, hybrid and plug-in Sportage, and the trim we’d buy.",
+      "h1": "2027 Kia Sportage price: what to pay and how far under MSRP to aim",
       "glance": [
         {
           "label": "Starting MSRP",
-          "value": "$28,790 <small>to $47,190</small>",
+          "value": "$28,990 <small>to $47,390</small>",
           "section": "trims"
         },
         {
@@ -18928,8 +19036,8 @@
       "summary": "The Sportage Hybrid is the compact SUV we’d price first. Edmunds scores it 8.6 out of 10 against 7.8 for the gas Sportage, and a 2026 Hybrid LX starts at $30,490, $1,410 under a RAV4 LE. The gas car is slow and thirsty. Price a Hybrid S and aim for 3–4% under MSRP on a 2026.",
       "trims": {
         "columns": [
-          "2026 MSRP",
-          "2027 MSRP"
+          "2027 MSRP",
+          "2026 MSRP"
         ],
         "rows": [
           {
@@ -18937,8 +19045,8 @@
             "short": "Entry gas",
             "gets": "12.3-inch touchscreen with wireless CarPlay and Android Auto, adaptive cruise control (holds a set gap to the car ahead), 17-inch alloys; 28 mpg combined",
             "prices": [
-              28790,
-              28990
+              28990,
+              28790
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, front-wheel drive (AWD adds $1,800)"
           },
@@ -18947,8 +19055,8 @@
             "short": "Edmunds’ gas pick",
             "gets": "18-inch alloys, power liftgate, power driver’s seat, heated front seats, dual-zone climate control, blind-spot detection; 28 mpg combined",
             "prices": [
-              30590,
-              30790
+              30790,
+              30590
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, front-wheel drive (AWD adds $1,800)"
           },
@@ -18957,8 +19065,8 @@
             "short": "Tech trim",
             "gets": "Dual 12.3-inch displays with navigation, Harman Kardon audio, driver’s memory seat, Highway Driving Assist; 28 mpg combined",
             "prices": [
-              34390,
-              34590
+              34590,
+              34390
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, front-wheel drive (AWD adds $1,800)"
           },
@@ -18967,8 +19075,8 @@
             "short": "AWD standard",
             "gets": "AWD, 19-inch gloss-black wheels, roof rails, panoramic sunroof (standard on the 2027, a package on the 2026), power liftgate; 26 mpg combined",
             "prices": [
-              33090,
-              34790
+              34790,
+              33090
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, all-wheel drive"
           },
@@ -18977,8 +19085,8 @@
             "short": "Loaded gas",
             "gets": "360-degree camera and blind-spot view monitor, 19-inch wheels, ventilated front seats, power passenger seat, parking sensors; 28 mpg combined",
             "prices": [
-              36390,
-              36590
+              36590,
+              36390
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, front-wheel drive (AWD adds $1,800)"
           },
@@ -18987,8 +19095,8 @@
             "short": "Off-road look",
             "gets": "17-inch wheels with all-terrain tires, AWD, heated steering wheel; 24 mpg combined",
             "prices": [
-              39690,
-              39890
+              39890,
+              39690
             ],
             "engine": "2.5L four-cylinder, 187 hp, 8-speed automatic, all-wheel drive"
           },
@@ -18997,8 +19105,8 @@
             "short": "Cheapest hybrid",
             "gets": "Wireless CarPlay and Android Auto, smart cruise control with stop and go, leather-wrapped wheel; 41 mpg combined (42 on the 2026)",
             "prices": [
-              30490,
-              30590
+              30590,
+              30490
             ],
             "engine": "1.6L turbo hybrid, 232 hp, 6-speed automatic, front-wheel drive"
           },
@@ -19007,8 +19115,8 @@
             "short": "The one to buy",
             "gets": "Heated front seats, power driver’s seat, blind-spot detection, rear cross-traffic collision avoidance, 18-inch alloys. The 2026 S was AWD only (2027: front drive $31,290, AWD $32,890); 2027 front drive is 41 mpg combined, AWD 35",
             "prices": [
-              32790,
-              31290
+              31290,
+              32790
             ],
             "engine": "1.6L turbo hybrid, 232 hp, 6-speed automatic, front-wheel drive or AWD",
             "pick": true
@@ -19018,8 +19126,8 @@
             "short": "Hybrid, more comfort",
             "gets": "Power liftgate, wireless phone charger, SynTex seats, heated mirrors. The 2026 EX was AWD only (2027: front drive $32,290, AWD $33,890)",
             "prices": [
-              33790,
-              32290
+              32290,
+              33790
             ],
             "engine": "1.6L turbo hybrid, 232 hp, 6-speed automatic, front-wheel drive or AWD"
           },
@@ -19028,8 +19136,8 @@
             "short": "AWD standard",
             "gets": "19-inch gloss-black wheels, panoramic sunroof, roof rails, parking sensors; 35 mpg combined. The 2027 adds an optional Technology Package",
             "prices": [
-              35690,
-              35790
+              35790,
+              35690
             ],
             "engine": "1.6L turbo hybrid, 232 hp, 6-speed automatic, all-wheel drive"
           },
@@ -19038,8 +19146,8 @@
             "short": "Most popular hybrid",
             "gets": "Ventilated and power front seats, Harman Kardon audio, head-up display, 360-degree camera, heated rear seats; 35 mpg combined",
             "prices": [
-              40590,
-              40690
+              40690,
+              40590
             ],
             "engine": "1.6L turbo hybrid, 232 hp, 6-speed automatic, all-wheel drive"
           },
@@ -19048,8 +19156,8 @@
             "short": "Plug-in hybrid",
             "gets": "AWD, panoramic sunroof, power liftgate; 36 mpg combined and 33 miles of EPA electric range",
             "prices": [
-              40490,
-              40590
+              40590,
+              40490
             ],
             "engine": "1.6L turbo plug-in hybrid, 268 hp, 6-speed automatic, all-wheel drive"
           },
@@ -19058,8 +19166,8 @@
             "short": "Top plug-in",
             "gets": "Ventilated front seats, head-up display, Harman Kardon audio, 360-degree camera, Highway Driving Assist",
             "prices": [
-              47190,
-              47390
+              47390,
+              47190
             ],
             "engine": "1.6L turbo plug-in hybrid, 268 hp, 6-speed automatic, all-wheel drive"
           }
@@ -19315,7 +19423,8 @@
               "cash": 0
             }
           ]
-        }
+        },
+        "models": "2026 and 2027 models"
       },
       "condition": {
         "intro": [

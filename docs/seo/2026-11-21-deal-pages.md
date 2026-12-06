@@ -24,7 +24,7 @@ npm run check:deals   # CI runs this; fails when the pages drift
 
 - Order: the middle of the "Fair deal" range of the pay row that covers the trim we'd buy (`payRow` in the data file), ties broken by the "Strong deal" midpoint. The renderer maps "2–3% under", "4% under", "4% or more", "MSRP" and "Any discount" to numbers and throws on anything else, as the guides' renderer does.
 - Groups are cut at fair-deal midpoints of 5 and 3. Each group has a `count`; if a refresh moves a car across a line the build fails so the group intro (which says "seven of these eight are pickups") gets reread.
-- Dollars are the percentage of the pick trim's starting MSRP, rounded to $50, as in the guides. The guides' own tiles use each row's `example` trim, so a dollar figure here can differ slightly from the guide's tile.
+- Dollars are the percentage of the pick trim's starting MSRP, rounded to $50, as in the guides. The MSRP is for the model year the guide's pick names ("2026 XLE"), or 2026 when it names none (`scripts/vehicle-columns.mjs`), so a guide's switch to 2027 doesn't move these pages. The guides' own tiles use each row's `example` trim, so a dollar figure here can differ slightly from the guide's tile.
 - Each row's "More room on…" line is the guide's best other pay row, shown only when it beats the pick row.
 - "Trims that sell at or near sticker" lists every pay row whose fair deal tops out at 2% under or less. It is computed, so it changes with the guides.
 - Tesla Model Y and Model 3 are fixed-price new, so they sit in their own table with the used-car discount rows from their guides. They are not ranked.

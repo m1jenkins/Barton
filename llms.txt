@@ -48,6 +48,7 @@ Sitemap: https://www.steermeright.com/sitemap.xml
 - [Car Finder Service](https://www.steermeright.com/car-finder-service.html): We locate the exact spec in dealer inventory, then negotiate it.
 - [New Car Buying Service](https://www.steermeright.com/new-car-buying-service.html): Written out-the-door offers on a new car, with markups and add-ons questioned.
 - [Car Buying Help](https://www.steermeright.com/car-buying-help.html): Free tools, a free question, or hand the dealers to us.
+- [Our results](https://www.steermeright.com/car-buying-service-results.html): Every car Steer Me Right buyers bought in November 2026 (nine deals), with each buyer’s budget, the price paid and days to an agreed price, from dealer worksheets and written quotes (one price is the buyer’s estimate). Biggest discount: $8,049 off a $89,735 BMW X5.
 
 ## Price guides by model
 MSRP, incentives and discount estimates are dated on each page and change often.
