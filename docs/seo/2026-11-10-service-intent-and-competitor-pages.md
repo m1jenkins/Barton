@@ -42,3 +42,13 @@ Delivrd's Insta-Pay page no longer carries the "PAUSE on USED" notice or the 7 t
 ## Checks run
 
 `node scripts/validate-site.mjs` (72 HTML files, 21 sitemap URLs), `npm test` (317 tests) and `git diff --check` pass. The four pages rendered in Chromium at 1280px and 390px with no horizontal overflow and no console errors other than the sandbox blocking Google Tag Manager.
+
+## Update 2026-12-07: "is it worth it" page
+
+Mason asked on December 7, 2026 for an article to capture searches like "are car negotiation services worth it", "is delivrd worth it" and "is caredge worth it", and to point those readers to our plans.
+
+- **Page:** `/car-buying-service-worth-it.html`, titled "Is a Car Negotiation Service Worth It? Fees vs. Real Deals". The slug uses the `car-buying-service-` prefix so `web-analytics.js` measures it without a `script.js` hash bump. It answers first, shows the break-even math (each fee as a share of a $30,000 and $50,000 car, labeled as our arithmetic), the four places savings come from with November 2026 examples from `car-buying-service-results.html` (the over-budget Lexus is always included, per `RESULTS-2026-12-06`), when a service isn't worth it, then short "Is Delivrd worth it?" and "Is CarEdge worth it?" sections.
+- **Query ownership:** it owns the generic "worth it" queries and "is delivrd worth it" (query-map rows dated 2026-12-07; the "is a car buying service worth it" row moved here from `how-it-works.html`). "is caredge worth it" stays with `is-caredge-concierge-worth-it.html`, which the new page links. If Search Console shows the two trading that query, take CarEdge out of the new page's FAQ rather than retitling the older page.
+- **Test set:** it is in `servicePages` in `scripts/_tests/competitor-comparisons.test.mjs` (must link the hub), not `competitorPages`. Inbound links: Resources card, the cost page's "Is the fee worth it?" section, and the Related lines on the CarEdge worth-it, Delivrd review and negotiation pages.
+- **Sources (`CMP-WI-01` to `03`), read 2026-12-07:** CarEdge pricing page and its FAQPage data; Delivrd Insta-Pay and service agreement. No competitor savings figures (CarEdge's FAQ gives an average; not used).
+- **Found on December 7:** CarEdge's sale was gone and its Concierge now narrows to one make and model. The older pages were updated the same day; see the December 7 monthly recheck in [2026-10-18-competitor-comparison-pages.md](2026-10-18-competitor-comparison-pages.md).

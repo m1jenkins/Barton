@@ -12,7 +12,7 @@ Nothing here happens without the owner's go-ahead on the day.
 
 1. Stripe: add $495 and $895 prices to the two payment links, and update the Steer Me Right link's optional Pro item to the new difference ($400).
 2. Site config: change the Steer Me Right and Pro amounts in `SERVICE_TIERS` (`api/_lib/config.js`) in the same deploy, or new checkouts go to review.
-3. Copy: replace $395 and $695 on every page that names them (homepage cards, hero and sticky buttons, plan FAQ, metadata, schema offers, city and vehicle pages via their builds, the plan box and "What these numbers don't tell you" on `car-buying-service-results.html`, `data/services.json`, `docs/seo/2026-11-26-plan-reach.md`, `AGENTS.md`). Remove the `wz-plan-rise` notice and its test exceptions, and drop $495 from the tests' retired-price lists.
+3. Copy: replace $395 and $695 on every page that names them (homepage cards, hero and sticky buttons, plan FAQ, metadata, schema offers, city and vehicle pages via their builds, the plan box and "What these numbers don't tell you" on `car-buying-service-results.html`, `data/services.json`, `docs/seo/2026-11-26-plan-reach.md`, `AGENTS.md`). `car-buying-service-worth-it.html` also has percentages and a dollar figure worked out from $395 and $695 (short answer, break-even table, FAQ, and its `llms.txt` line); redo that arithmetic for $495 and $895, since a find-and-replace on the prices will miss it. Remove the `wz-plan-rise` notice and its test exceptions, and drop $495 from the tests' retired-price lists.
 4. Run `npm test`, `npm run check:buying` and every `check:` build, then `npm run indexnow` after the deploy.
 
 ## Before any sale
