@@ -42,6 +42,20 @@ test('vehicle price pages are indexable, dated, labelled as estimates and carry 
   }
 });
 
+test('a summary that gives the 2027 starting price matches the cheapest 2027 trim in the table', () => {
+  // AI answers quote the summary, so its "The 2027 <car> ... $X before destination" line must move with the trims table.
+  let checked = 0;
+  for (const vehicle of data.vehicles) {
+    const quoted = vehicle.summary.match(new RegExp(`2027 ${vehicle.name}[^.]*?\\$([\\d,]+) before destination`));
+    if (!quoted) continue;
+    const column = vehicle.trims.columns.indexOf('2027 MSRP');
+    const cheapest = Math.min(...vehicle.trims.rows.map(row => row.prices[column]).filter(Number.isFinite));
+    assert.equal(Number(quoted[1].replace(/,/g, '')), cheapest, `${vehicle.slug} summary quotes the 2027 starting price`);
+    checked++;
+  }
+  assert.ok(checked >= 13, `checked ${checked} guides`);
+});
+
 test('every outside link on a vehicle price page is a registered, dated source', async () => {
   const registry = csvRows(await read('data/source-registry.csv'));
   for (const vehicle of data.vehicles) {
