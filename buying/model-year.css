@@ -1,0 +1,183 @@
+/* Model-year change pages (scripts/render-model-year-pages.mjs, toyota-2027-changes.html). They reuse the price
+   guides' stylesheet (buying/price-guide.css) and the roundups' (buying/roundup.css) for the header, section bar,
+   tables, Reddit bars, plans and FAQ, and add the charts this page needs: a photo row, a version-jump track, a feature
+   matrix, a ruled lineup grid, trim ladders, discount ranges, a port-versus-dealer pair chart, an installation flow and
+   numbered steps. White page, hairline rules, square corners and no tinted cards, as on the price guides. Two series
+   colors: sign blue (#1A4B8C) and a light blue (#7EA3D6), with ink for the port series. Every class is my-*. */
+.dr .my { --light:#7EA3D6; }
+
+/* Photo row: one large photo and two smaller ones. */
+.dr .my-photos { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); gap:12px; margin-top:26px; }
+.dr .my-photos figure { margin:0; }
+.dr .my-photos picture { display:block; height:clamp(180px,22vw,270px); background:var(--sage); overflow:hidden; }
+.dr .my-photos img { display:block; width:100%; height:100%; object-fit:cover; }
+.dr .my-photos figcaption { margin-top:8px; font-size:13px; line-height:1.4; color:var(--muted); }
+.dr .my-glance { margin-top:30px; }
+.dr .my .vp-body h3.rp-sub { margin:34px 0 0; }
+.dr .my .vp-body h3.rp-sub + :is(p,ol,ul,div) { margin-top:12px; }
+.dr .vp-body .my-glance .vp-ic-offers__big { font-size:36px; }
+
+/* Version jump: four stops, a hollow dot where the model was and a filled one where it is. */
+.dr .my-jump { margin-top:14px; border-top:1px solid var(--ink); }
+.dr .my-jump > li { display:grid; grid-template-columns:minmax(110px,170px) minmax(0,1fr) 92px; gap:18px; align-items:center; padding:14px 0; border-bottom:1px solid var(--line); }
+.dr .my-jump__name { font-size:16px; font-weight:600; line-height:1.2; }
+.dr .my-jump__name small { display:block; margin-top:2px; font-size:12.5px; font-weight:400; color:var(--muted); }
+.dr .my-jump__track { position:relative; height:16px; margin-inline:8px; background:linear-gradient(var(--line),var(--line)) 0 50% / 100% 2px no-repeat; }
+.dr .my-jump__track i { position:absolute; top:5px; left:var(--a); width:calc(var(--b) - var(--a)); height:6px; background:var(--sign); }
+.dr .my-jump__track::before, .dr .my-jump__track::after { content:""; position:absolute; top:0; width:16px; height:16px; margin-left:-8px; border-radius:50%; box-sizing:border-box; }
+.dr .my-jump__track::before { left:var(--a); border:2px solid var(--sign); background:#fff; z-index:1; }
+.dr .my-jump__track::after { left:var(--b); background:var(--sign); }
+.dr .my-jump__value { font-size:15px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dr .my-jump .my-jump__axis { padding:8px 0 0; border-bottom:0; }
+.dr .my-jump__axis > span:nth-child(2) { position:relative; height:16px; margin-inline:8px; }
+.dr .my-jump__axis b { position:absolute; left:var(--x); transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+
+/* Feature matrix: the price guides' ruled table with a status column. */
+.dr .my-matrix { min-width:760px; }
+.dr .my-matrix tbody th { width:24%; }
+.dr .my-matrix tbody th span { display:block; margin-top:2px; font-size:13px; font-weight:400; color:var(--muted); }
+.dr .my-matrix td { font-size:14.5px; line-height:1.45; }
+.dr .my-matrix td:last-child { width:110px; }
+.dr .my-status { display:inline-flex; align-items:center; gap:6px; padding:1px 7px; border:1px solid var(--field,#C3CBD6); border-radius:4px; font-size:12px; line-height:1.6; font-weight:600; white-space:nowrap; }
+.dr .my-status::before { content:""; width:6px; height:6px; border-radius:50%; background:#A4AEBC; }
+.dr .my-status--new::before { background:var(--sign); }
+.dr .my-status--improved::before, .dr .my-status--changed::before { background:var(--light); }
+.dr .vp-body .my-verdict { margin-top:22px; font-size:17px; line-height:1.6; }
+
+/* Lineup: a ruled grid, three across. TSS 4.0 models get a sign-blue top rule. */
+.dr .my-lineup { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:20px; background:var(--line); border-block:1px solid var(--ink); }
+.dr .my-model { display:flex; flex-direction:column; align-items:flex-start; padding:18px 18px 20px; background:#fff; box-shadow:inset 0 3px 0 transparent; }
+.dr .my-model--four { box-shadow:inset 0 3px 0 var(--sign); }
+.dr .vp-body .my-model h3 { margin:0; font-size:19px; letter-spacing:-.01em; }
+.dr .my-tss { display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:1px 8px; border:1px solid var(--field,#C3CBD6); border-radius:4px; font-size:12px; line-height:1.6; font-weight:600; }
+.dr .my-tss::before { content:""; width:7px; height:7px; border-radius:50%; background:#A4AEBC; }
+.dr .my-tss--40::before { background:var(--sign); }
+.dr .my-tss small { font-size:12px; font-weight:400; color:var(--muted); }
+.dr .vp-body .my-model__price { margin-top:12px; font-size:26px; line-height:1; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.dr .my-model__price small { font-size:13px; font-weight:400; letter-spacing:0; color:var(--muted); }
+.dr .vp-body .my-model__change { margin-top:10px; font-size:14.5px; line-height:1.5; color:var(--muted); }
+.dr .vp-body .my-model__link { margin-top:auto; padding-top:12px; font-size:14px; font-weight:600; color:var(--sign); text-decoration:underline; text-underline-offset:3px; }
+.dr .my .vp-bars small { font-weight:400; color:var(--muted); }
+
+/* Trim ladders: the guides' trims table, two across. */
+.dr .my-ladders { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 40px; margin-top:8px; }
+.dr .my-ladder { padding-top:22px; }
+.dr .vp-body .my-ladder h3 { margin:0; padding-bottom:6px; border-bottom:1px solid var(--ink); font-size:19px; }
+.dr .my-ladder .vp-trims { margin-top:0; font-size:14.5px; }
+.dr .my-ladder .vp-trims :is(th,td) { padding-block:9px; }
+.dr .my-ladder .vp-trims thead { display:none; }
+.dr .my-ladder .vp-trims tbody th { font-size:14.5px; }
+.dr .my-ladder .vp-trims tbody th > .vp-tag { display:inline-block; margin:0 0 0 8px; font-size:11px; font-weight:600; color:var(--ink); }
+.dr .my-ladder .vp-trims__price { width:52%; }
+.dr .my-ladder .vp-trims__price > span:first-child { width:70px; }
+.dr .my-ladder__plain { color:var(--muted); }
+.dr .vp-body .my-ladder__link, .dr .vp-body .my-ladder__text { margin-top:10px; font-size:14px; line-height:1.55; }
+.dr .my-ladder__text { color:var(--muted); }
+
+/* Reddit Sentiment Index, one row per car: name, score, the 0-100 scale with 50 marked, then the venues. */
+.dr .my-rd { margin-top:12px; border-top:1px solid var(--ink); }
+.dr .my-rd > li { display:grid; grid-template-columns:minmax(90px,130px) 56px minmax(0,1fr) minmax(0,1.1fr); gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+.dr .vp-body .my-rd__name { font-size:16px; font-weight:600; color:var(--ink); }
+.dr .my-rd__big { font-size:30px; line-height:1; font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.dr .my-rd .vp-rd-scale { margin-top:0; }
+.dr .my-rd__detail { font-size:13px; line-height:1.4; color:var(--muted); }
+.dr .my-rd .my-rd__axis { padding:6px 0 0; border-bottom:0; font-size:12px; color:var(--muted); }
+.dr .my-rd__axis > span:nth-child(3) { display:flex; justify-content:space-between; }
+
+/* Legends for two-series charts. */
+.dr .vp-body .my-legend { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:2px; font-size:13px; font-weight:600; color:var(--muted); }
+.dr .my-legend span::before { content:""; display:inline-block; width:12px; height:12px; margin-right:7px; vertical-align:-1px; }
+.dr .my-legend__fair::before { background:var(--light); }
+.dr .my-legend__strong::before { background:var(--sign); }
+.dr .my-legend__port::before { background:var(--ink); }
+.dr .my-legend__dealer::before { background:var(--light); }
+
+/* Discount ranges: a 0-10% track per trim group, the fair band light, the strong band sign blue. */
+.dr .my-range { margin-top:12px; border-top:1px solid var(--ink); }
+.dr .my-range > li { display:grid; grid-template-columns:minmax(150px,230px) minmax(0,1fr) 170px; gap:18px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); }
+.dr .my-range__label { font-size:15px; font-weight:600; line-height:1.3; }
+.dr .vp-body .my-range__label a { color:var(--ink); }
+.dr .my-range__label small { display:block; margin-top:2px; font-size:12.5px; font-weight:400; color:var(--muted); }
+.dr .my-range__track { position:relative; height:14px; background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0 / 20% 100%, var(--sage); }
+.dr .my-range__track i { position:absolute; top:0; bottom:0; left:var(--a); width:calc(var(--b) - var(--a)); }
+.dr .my-range__fair { background:var(--light); }
+.dr .my-range__strong { background:var(--sign); }
+.dr .my-range__strong--open { background:linear-gradient(90deg,var(--sign) 70%,rgba(26,75,140,.25)); }
+.dr .my-range__value { font-size:13px; line-height:1.35; font-variant-numeric:tabular-nums; color:var(--muted); }
+.dr .my-range .my-range__axis { padding:6px 0 0; border-bottom:0; }
+.dr .my-range__axis > span:nth-child(2) { position:relative; height:16px; }
+.dr .my-range__axis b { position:absolute; left:var(--x); transform:translateX(-50%); font-size:12px; font-weight:600; color:var(--muted); white-space:nowrap; }
+.dr .my-range__axis b:first-child { transform:none; }
+.dr .my-range__axis b:last-child { transform:translateX(-100%); }
+
+/* Installation flow: four ruled columns joined by arrows. */
+.dr .my-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:22px; border-block:1px solid var(--ink); counter-reset:none; }
+.dr .my-flow > li { position:relative; display:flex; flex-direction:column; gap:6px; padding:16px 22px 18px 0; }
+.dr .my-flow > li + li { padding-left:22px; border-left:1px solid var(--line); }
+.dr .my-flow > li + li::before { content:""; position:absolute; top:20px; left:-6px; width:10px; height:10px; border-top:1px solid var(--ink); border-right:1px solid var(--ink); background:#fff; transform:rotate(45deg); }
+.dr .my-flow__step { font-size:16px; font-weight:600; }
+.dr .my-flow__adds { font-size:14.5px; line-height:1.45; }
+.dr .my-flow__where { margin-top:auto; padding-top:6px; font-size:12.5px; font-weight:600; color:var(--sign); }
+.dr .my-flow > li:last-child .my-flow__where { color:var(--muted); }
+
+/* Distributor states: rectangular chips, neutral border. */
+.dr .my-states { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; margin-top:18px; }
+.dr .my-states > div { padding:12px 0 14px; border-bottom:1px solid var(--line); }
+.dr .vp-body .my-states__name { font-size:15px; font-weight:600; }
+.dr .my-states__name small { margin-left:8px; font-size:13px; font-weight:400; color:var(--muted); }
+.dr .my-states ul { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.dr .my-states li { min-width:38px; padding:3px 8px; border:1px solid var(--field,#C3CBD6); border-radius:4px; font-size:13px; font-weight:600; text-align:center; }
+
+/* Port against dealer: two thin bars per accessory, values printed at the end. */
+.dr .my-pairs { margin-top:12px; border-top:1px solid var(--ink); }
+.dr .my-pairs > li { display:grid; grid-template-columns:minmax(160px,280px) minmax(0,1fr); gap:18px; align-items:center; padding:11px 0; border-bottom:1px solid var(--line); }
+.dr .my-pairs__label { font-size:14.5px; line-height:1.35; font-weight:600; }
+.dr .my-pairs__bars { display:grid; gap:5px; }
+.dr .my-pairs__row { display:grid; grid-template-columns:minmax(0,1fr) 62px; gap:10px; align-items:center; }
+.dr .my-pairs__row .vp-meter { height:9px; background:var(--sage); }
+.dr .my-pairs__row--port .vp-meter > span { background:var(--ink); }
+.dr .my-pairs__row--dealer .vp-meter > span { background:var(--light); }
+.dr .my-pairs__row b { font-size:13px; font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+
+/* Negotiation steps: big numerals in the margin, hairline between steps. */
+.dr .my-steps { counter-reset:step; margin-top:16px; border-top:1px solid var(--ink); }
+.dr .my-steps > li { counter-increment:step; position:relative; padding:18px 0 20px 64px; border-bottom:1px solid var(--line); }
+.dr .my-steps > li::before { content:counter(step); position:absolute; left:0; top:12px; font-size:38px; line-height:1; font-weight:600; letter-spacing:-.03em; color:var(--sign); font-variant-numeric:tabular-nums; }
+.dr .vp-body .my-steps h3 { margin:0; font-size:18px; }
+.dr .vp-body .my-steps p { max-width:70ch; margin-top:6px; font-size:15.5px; line-height:1.6; }
+
+@media (max-width:1000px) {
+  .dr .my-lineup { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dr .my-rd > li { grid-template-columns:minmax(80px,120px) 48px minmax(0,1fr); }
+  .dr .my-rd__detail { grid-column:1 / -1; }
+  .dr .my-rd .my-rd__axis > span:nth-child(4) { display:none; }
+  .dr .my-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dr .my-flow > li:nth-child(3) { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+  .dr .my-flow > li:nth-child(3)::before { display:none; }
+  .dr .my-flow > li:nth-child(4) { border-top:1px solid var(--line); }
+}
+@media (max-width:760px) {
+  .dr .my-photos { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  .dr .my-photos figure:first-child { grid-column:1 / -1; }
+  .dr .my-photos picture { height:auto; aspect-ratio:3 / 2; }
+  .dr .my-jump > li { grid-template-columns:minmax(0,1fr) 70px; gap:8px 12px; }
+  .dr .my-jump__track { grid-column:1 / -1; grid-row:2; }
+  .dr .my-jump .my-jump__axis { grid-template-columns:minmax(0,1fr); }
+  .dr .my-jump .my-jump__axis > span:first-child, .dr .my-jump .my-jump__axis > span:last-child { display:none; }
+  .dr .my-lineup { grid-template-columns:minmax(0,1fr); }
+  .dr .my-ladders { grid-template-columns:minmax(0,1fr); }
+  .dr .my-rd > li { grid-template-columns:minmax(0,1fr) 48px; }
+  .dr .my-rd .vp-rd-scale { grid-column:1 / -1; }
+  .dr .my-rd .my-rd__axis { grid-template-columns:minmax(0,1fr); }
+  .dr .my-rd .my-rd__axis > span:not(:nth-child(3)) { display:none; }
+  .dr .my-range > li { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .dr .my-range .my-range__axis > span:first-child, .dr .my-range .my-range__axis > span:last-child { display:none; }
+  .dr .my-flow { grid-template-columns:minmax(0,1fr); }
+  .dr .my-flow > li, .dr .my-flow > li + li { padding:14px 0; border-left:0; border-top:1px solid var(--line); }
+  .dr .my-flow > li:first-child { border-top:0; }
+  .dr .my-flow > li + li::before { display:none; }
+  .dr .my-states { grid-template-columns:minmax(0,1fr); }
+  .dr .my-pairs > li { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .dr .my-steps > li { padding-left:48px; }
+  .dr .my-steps > li::before { font-size:30px; }
+}

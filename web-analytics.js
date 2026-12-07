@@ -20,6 +20,7 @@ const publicPathPatterns = [
   /^\/(?!blog-)[a-z0-9-]+-vs-[a-z0-9-]+\.html$/, // car-versus-car pages (blog-*-vs-* stay noindex)
   /^\/car-buying-service-[a-z0-9-]+\.html$/, // city pages, the near-me hub and the cost page
   /^\/[a-z0-9-]+-problems\.html$/, // problems-by-year pages (hybrid-vs-gas pages match the -vs- pattern)
+  /^\/[a-z0-9]+-\d{4}-changes\.html$/, // model-year change pages (toyota-2027-changes.html)
 ];
 // Conversion events Vercel may record, and the only data keys each may carry. Lead and checkout IDs,
 // button labels and anything a person typed stay out; a value must be a short slug.

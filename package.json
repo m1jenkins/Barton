@@ -25,6 +25,8 @@
     "check:deals": "node scripts/render-deal-pages.mjs --check",
     "build:roundups": "node scripts/render-roundup-pages.mjs",
     "check:roundups": "node scripts/render-roundup-pages.mjs --check",
+    "build:model-years": "node scripts/render-model-year-pages.mjs",
+    "check:model-years": "node scripts/render-model-year-pages.mjs --check",
     "build:hybrids": "node scripts/render-hybrid-pages.mjs",
     "check:hybrids": "node scripts/render-hybrid-pages.mjs --check",
     "build:problems": "node scripts/render-problems-pages.mjs",
