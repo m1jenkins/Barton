@@ -26,6 +26,7 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [editorial-policy-draft.md](editorial-policy-draft.md): editorial standards for guide content.
 - [release-readiness.md](release-readiness.md): what must be true before a draft page goes public.
 - [resource-release-2026-10-04.md](resource-release-2026-10-04.md): the three released guides and the local quote worksheet.
+- [seo/2026-12-06-model-year-pages.md](seo/2026-12-06-model-year-pages.md): the 2027 Toyota changes page (TSS 4.0, trims, the Reddit Sentiment Index for five Toyotas, markups, port-installed options): how it is built from the price guides, the source rules and what to refresh.
 - [seo/2026-12-03-used-ev-guide.md](seo/2026-12-03-used-ev-guide.md): the used-EV post rewritten as a sourced, indexable guide: what the old post got wrong, the source rules, the refresh dates and what was not confirmed.
 
 ### SEO and generated pages

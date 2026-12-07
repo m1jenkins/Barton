@@ -1,0 +1,850 @@
+{
+  "note": "Model-year change pages (toyota-2027-changes.html). Built by scripts/render-model-year-pages.mjs; see docs/seo/2026-12-06-model-year-pages.md. Prices, trims, discount ranges and photos for cars with a price guide are read from data/vehicle-pages.json at build time; the Reddit figures from data/reddit-sentiment/cars/. Everything else here carries a source id in this page's sources.",
+  "pages": [
+    {
+      "slug": "toyota-2027-changes.html",
+      "code": "TOY27",
+      "make": "Toyota",
+      "year": 2027,
+      "published": "2026-12-06",
+      "checkedOn": "2026-12-06",
+      "title": "2027 Toyota Changes: TSS 4.0, Trims, Prices and Markups",
+      "description": "What’s new on every 2027 Toyota: which models get Safety Sense 4.0, trim and price changes, dealer markups, port-installed add-ons and how to negotiate.",
+      "h1": "2027 Toyota changes: Safety Sense 4.0, trims, prices and what to pay",
+      "crumb": "2027 Toyota changes",
+      "blogTitle": "What’s New on 2027 Toyotas",
+      "blogText": "Which models get Safety Sense 4.0, what each trim costs, where dealers mark up and how port-installed add-ons get on the sticker.",
+      "blogCta": "See the 2027 changes",
+      "guideLink": "Which 2027s get Safety Sense 4.0, the ToyotaCare cut, markups and port-installed add-ons",
+      "llms": "What changed on every 2027 Toyota (RAV4, Tundra, Sequoia, Sienna, Camry, Corolla, Tacoma, 4Runner and more): which models move to Toyota Safety Sense 4.0, 2027 trims and starting prices, the ToyotaCare cut, our Reddit Sentiment Index for five Toyotas, dealer markups, port-installed and distributor add-ons, and how to negotiate.",
+      "lead": "Four Toyotas run Toyota Safety Sense 4.0 for 2027: the RAV4, which got it for 2026, plus the refreshed Tundra and Sequoia and the updated Sienna, which jumps straight from TSS 2.0. Most of the rest of the lineup carries over on TSS 3.0 for $100 to $300 more. The change Toyota doesn’t put in its headlines is maintenance: on the 2027 Camry, Corolla, Tacoma and Tundra, ToyotaCare drops from two years or 25,000 miles to one year or 10,000. On a carryover model, that makes a leftover 2026 the better buy.",
+      "photos": [
+        {
+          "guide": "toyota-rav4-price.html",
+          "caption": "The RAV4 was the first Toyota on TSS 4.0."
+        },
+        {
+          "guide": "toyota-tundra-price.html",
+          "caption": "The 2027 Tundra moves from TSS 2.5 to 4.0."
+        },
+        {
+          "guide": "toyota-tacoma-price.html",
+          "caption": "The 2027 Tacoma stays on TSS 3.0."
+        }
+      ],
+      "glance": [
+        {
+          "label": "On Toyota Safety Sense 4.0",
+          "figure": "4",
+          "word": "models",
+          "text": "RAV4, Tundra, Sequoia and Sienna. Every other 2027 Toyota we checked stays on TSS 3.0.",
+          "sources": [
+            "VEH-MY-TOY27-01",
+            "VEH-MY-TOY27-05",
+            "VEH-MY-TOY27-07",
+            "VEH-MY-TOY27-09"
+          ]
+        },
+        {
+          "label": "Free maintenance on a 2027",
+          "figure": "1 yr",
+          "word": "or 10,000 mi",
+          "text": "Down from 2 years or 25,000 miles on the 2026 Camry, Corolla, Tacoma and Tundra.",
+          "sources": [
+            "VEH-MY-TOY27-14",
+            "VEH-MY-TOY27-23"
+          ]
+        },
+        {
+          "label": "Biggest base-price rise we found",
+          "figure": "+$2,780",
+          "word": "Sienna LE",
+          "text": "$42,900 for the 2027, against $40,120 at the 2026’s launch, for a new hybrid system and TSS 4.0.",
+          "sources": [
+            "VEH-MY-TOY27-09",
+            "VEH-MY-TOY27-10"
+          ]
+        },
+        {
+          "label": "Toyota quotes with dealer add-ons",
+          "figure": "29%",
+          "word": "avg $1,040",
+          "text": "CarWhere’s count of 732 verified Toyota quotes, through November 24, 2026.",
+          "sources": [
+            "VEH-MY-TOY27-25"
+          ]
+        }
+      ],
+      "tss": {
+        "intro": "TSS 4.0 is Toyota’s driver-assistance suite (automatic emergency braking, lane centering, adaptive cruise control and the rest) rebuilt on new sensors, processors and software. Toyota says it responds more like a person driving, and every setting now lives in the touchscreen, under Driver support. On the RAV4 it runs on Arene, the software platform behind the new touchscreen too.",
+        "jumps": [
+          {
+            "name": "RAV4",
+            "year": "2026",
+            "from": "2.5",
+            "to": "4.0",
+            "source": "VEH-MY-TOY27-03"
+          },
+          {
+            "name": "Tundra",
+            "year": "2027",
+            "from": "2.5",
+            "to": "4.0",
+            "source": "VEH-MY-TOY27-05"
+          },
+          {
+            "name": "Sequoia",
+            "year": "2027",
+            "from": "2.5",
+            "to": "4.0",
+            "source": "VEH-MY-TOY27-07"
+          },
+          {
+            "name": "Sienna",
+            "year": "2027",
+            "from": "2.0",
+            "to": "4.0",
+            "source": "VEH-MY-TOY27-09"
+          }
+        ],
+        "jumpNote": "The electric 2028 Highlander, due in early 2027, gets TSS 4.0 too. Every other 2027 Toyota in our lineup table stays on TSS 3.0.",
+        "rows": [
+          {
+            "feature": "Pre-Collision System",
+            "gloss": "automatic emergency braking",
+            "v3": "Pedestrians, cyclists and motorcycles; crossing traffic at intersections",
+            "v4": "Adds Emergency Steering Assist with Active Support and low-speed acceleration suppression; better left- and right-turn support",
+            "status": "New"
+          },
+          {
+            "feature": "Lane Departure Alert",
+            "gloss": "warns and steers you back",
+            "v3": "Guard rail and motorcycle detection",
+            "v4": "Adds Obstacles Anticipation Assist and a link to the driver monitor",
+            "status": "New"
+          },
+          {
+            "feature": "Lane Tracing Assist",
+            "gloss": "keeps you centered with cruise on",
+            "v3": "Offset passing; Emergency Driving Stop System",
+            "v4": "Same, with improved lane centering",
+            "status": "Improved"
+          },
+          {
+            "feature": "Dynamic Radar Cruise Control",
+            "gloss": "holds a gap to the car ahead",
+            "v3": "Four gap settings, curve speed management",
+            "v4": "Adds an Eco Run mode, Map-connected Drive, a link to the driver monitor and watching two cars ahead",
+            "status": "New"
+          },
+          {
+            "feature": "Road Sign Assist",
+            "gloss": "shows signs on the dash",
+            "v3": "Speed limit, stop, do-not-enter, yield and some warning signs",
+            "v4": "The speed-limit sign flashes past your set over-speed instead of turning red",
+            "status": "Changed"
+          },
+          {
+            "feature": "Proactive Driving Assist",
+            "gloss": "gentle braking and steering in traffic",
+            "v3": "Yes",
+            "v4": "Yes",
+            "status": "Same"
+          },
+          {
+            "feature": "Emergency Driving Stop System",
+            "gloss": "stops the car if you stop responding",
+            "v3": "Yes, using driver inputs and the driver-monitor camera",
+            "v4": "Yes, linked to driver monitoring",
+            "status": "Same"
+          }
+        ],
+        "matrixNote": "From Toyota Canada’s version-by-version feature list and Toyota’s February 2026 TSS 4.0 overview. Lane Tracing Assist works only with radar cruise on and lane lines it can see, and manual-transmission models don’t get it.",
+        "verdict": "Buy for it, don’t wait for it. TSS 4.0 is a reason to pick a 2027 Tundra, Sequoia or Sienna over a leftover 2026, and the Sienna gains the most because its 2026 runs TSS 2.0, two generations back. It’s no reason to hold out on a Camry, Corolla or Tacoma: those stay on TSS 3.0 for 2027, which already has Proactive Driving Assist and the Emergency Driving Stop System."
+      },
+      "lineup": [
+        {
+          "key": "rav4",
+          "name": "RAV4",
+          "guide": "toyota-rav4-price.html",
+          "tss": "4.0",
+          "since": "since 2026",
+          "change": "Every plug-in gets DC fast charging; the Woodland gets retuned suspension and 9.1 inches of ground clearance.",
+          "sources": [
+            "VEH-MY-TOY27-30"
+          ]
+        },
+        {
+          "key": "tundra",
+          "name": "Tundra",
+          "guide": "toyota-tundra-price.html",
+          "tss": "4.0",
+          "since": "new",
+          "change": "New front end, a 14-inch screen and dash cam on every trim, and a Trailhunter package on the SR5.",
+          "sources": [
+            "VEH-MY-TOY27-05"
+          ]
+        },
+        {
+          "key": "sequoia",
+          "name": "Sequoia",
+          "msrp": 69900,
+          "tss": "4.0",
+          "since": "new",
+          "change": "Restyled, a standard 14-inch screen and the first Sequoia Trailhunter package.",
+          "sources": [
+            "VEH-MY-TOY27-07",
+            "VEH-MY-TOY27-08"
+          ]
+        },
+        {
+          "key": "sienna",
+          "name": "Sienna",
+          "msrp": 42900,
+          "tss": "4.0",
+          "since": "new",
+          "change": "Sixth-generation hybrid (251 hp, 37 mpg combined), dual 12.3-inch screens and a dash cam; the Limited is dropped.",
+          "sources": [
+            "VEH-MY-TOY27-09",
+            "VEH-MY-TOY27-11"
+          ]
+        },
+        {
+          "key": "camry",
+          "name": "Camry",
+          "guide": "toyota-camry-price.html",
+          "tss": "3.0",
+          "change": "A carryover: same five trims and equipment, $100 more.",
+          "sources": [
+            "VEH-MY-TOY27-14"
+          ]
+        },
+        {
+          "key": "corolla",
+          "name": "Corolla",
+          "guide": "toyota-corolla-price.html",
+          "tss": "3.0",
+          "change": "A 60th Anniversary Hybrid SE ($28,490, 2,500 made) and a new Inked black paint.",
+          "sources": [
+            "VEH-MY-TOY27-15"
+          ]
+        },
+        {
+          "key": "corolla-cross",
+          "name": "Corolla Cross",
+          "msrp": 25535,
+          "tss": "3.0",
+          "change": "The hybrid drops its S trim, leaving the SE and XSE; the rest carries over.",
+          "sources": [
+            "VEH-MY-TOY27-16"
+          ]
+        },
+        {
+          "key": "crown",
+          "name": "Crown",
+          "msrp": 41640,
+          "tss": "3.0",
+          "change": "A styling tweak and an updated hybrid system, for $200 more.",
+          "sources": [
+            "VEH-MY-TOY27-17"
+          ]
+        },
+        {
+          "key": "grand-highlander",
+          "name": "Grand Highlander",
+          "msrp": 42560,
+          "tss": "3.0",
+          "change": "A new Hybrid Woodland Edition; the Hybrid Nightshade and Hybrid MAX Limited are gone.",
+          "sources": [
+            "VEH-MY-TOY27-18",
+            "VEH-MY-TOY27-29"
+          ]
+        },
+        {
+          "key": "4runner",
+          "name": "4Runner",
+          "msrp": 43490,
+          "tss": "3.0",
+          "change": "Heated, power front seats are now standard on the SR5, TRD Sport and TRD Off-Road.",
+          "sources": [
+            "VEH-MY-TOY27-20"
+          ]
+        },
+        {
+          "key": "tacoma",
+          "name": "Tacoma",
+          "guide": "toyota-tacoma-price.html",
+          "tss": "3.0",
+          "change": "The 14-inch screen moves into the TRD Upgrade Package, and four-door SR5s and up get a power driver’s seat.",
+          "sources": [
+            "VEH-MY-TOY27-22",
+            "VEH-MY-TOY27-23"
+          ]
+        },
+        {
+          "key": "land-cruiser",
+          "name": "Land Cruiser",
+          "msrp": 57880,
+          "tss": "3.0",
+          "change": "An available high-mounted air intake and heated and ventilated rear outboard seats.",
+          "sources": [
+            "VEH-MY-TOY27-24"
+          ]
+        }
+      ],
+      "lineupNote": "Starting MSRP for the cheapest 2027 trim, before Toyota’s destination charge. Prices for the RAV4, Tundra, Camry, Corolla and Tacoma come from our price guides; the rest from Toyota’s 2027 announcements and, for the Crown, Kelley Blue Book.",
+      "rises": [
+        {
+          "name": "Sienna LE",
+          "from": 40120,
+          "to": 42900,
+          "sources": [
+            "VEH-MY-TOY27-09",
+            "VEH-MY-TOY27-10"
+          ]
+        },
+        {
+          "guide": "toyota-tundra-price.html"
+        },
+        {
+          "name": "4Runner SR5",
+          "delta": 1220,
+          "note": "KBB, with destination",
+          "sources": [
+            "VEH-MY-TOY27-21"
+          ]
+        },
+        {
+          "guide": "toyota-rav4-price.html"
+        },
+        {
+          "name": "Grand Highlander LE",
+          "delta": 300,
+          "note": "Carscoops",
+          "sources": [
+            "VEH-MY-TOY27-19"
+          ]
+        },
+        {
+          "guide": "toyota-corolla-price.html"
+        },
+        {
+          "name": "Crown XLE",
+          "delta": 200,
+          "note": "KBB",
+          "sources": [
+            "VEH-MY-TOY27-17"
+          ]
+        },
+        {
+          "guide": "toyota-tacoma-price.html"
+        },
+        {
+          "guide": "toyota-camry-price.html"
+        }
+      ],
+      "trims": {
+        "guides": [
+          "toyota-rav4-price.html",
+          "toyota-camry-price.html",
+          "toyota-corolla-price.html",
+          "toyota-tacoma-price.html",
+          "toyota-tundra-price.html"
+        ],
+        "sienna": {
+          "text": "Toyota has priced only the 2027 LE so far. The Limited is gone, so the XSE now sits under the Platinum and picks up ventilated memory seats, a head-up display and a surround-view camera; the Woodland gets the camera too. Expect the 2027 at dealers in early 2027.",
+          "grades": [
+            [
+              "LE",
+              "$42,900"
+            ],
+            [
+              "XLE",
+              "Not yet priced"
+            ],
+            [
+              "XSE",
+              "Not yet priced"
+            ],
+            [
+              "Woodland",
+              "Not yet priced"
+            ],
+            [
+              "Platinum",
+              "Not yet priced"
+            ]
+          ],
+          "sources": [
+            "VEH-MY-TOY27-09",
+            "VEH-MY-TOY27-11"
+          ]
+        }
+      },
+      "reddit": {
+        "cars": [
+          "toyota-rav4",
+          "toyota-corolla",
+          "toyota-camry",
+          "toyota-tundra",
+          "toyota-tacoma"
+        ],
+        "intro": "Our Reddit Sentiment Index scores what owners and shoppers say about each car, from 0 (all complaints) to 100 (all praise), with 50 meaning the two balance. These are the same figures as on each price guide.",
+        "dealerText": "Every one of the five but the Tundra draws far more complaints than praise about its dealers. On the buying side, the complaints are about add-ons, fees and markups.",
+        "safetyText": "Only the RAV4, the one car here on TSS 4.0, drew enough comments about its driver aids to score: {{safety:toyota-rav4}}."
+      },
+      "markups": {
+        "intro": "Most Toyotas sell under sticker. Markups show up at launch and on scarce trims: when the redesigned RAV4 arrived, some dealers added $1,104 to $4,700 over MSRP. New arrivals in short supply, like the 2027 Sienna due in early 2027, are where we’d expect the same ask.",
+        "introSources": [
+          "VEH-MY-TOY27-27"
+        ],
+        "rangesTitle": "How far under MSRP a fair and a strong deal run",
+        "rangesNote": "Our estimates from each price guide, built on TrueCar, Edmunds, CarWhere and iSeeCars figures. Each guide shows the dollars and the trim they’re based on.",
+        "addOnsTitle": "What a dealer add-on costs when it’s there",
+        "addOns": [
+          {
+            "label": "Accessories",
+            "value": 1339
+          },
+          {
+            "label": "Paint and appearance protection",
+            "value": 888
+          },
+          {
+            "label": "Window tint",
+            "value": 547
+          },
+          {
+            "label": "Anti-theft and GPS tracking",
+            "value": 485
+          },
+          {
+            "label": "Wheel locks",
+            "value": 257
+          }
+        ],
+        "addOnsNote": "Average price on the quotes that carried one, all brands: CarWhere’s 3,702 verified quotes through November 24, 2026. Toyota quotes carried add-ons 29% of the time, averaging $1,040; the industry figures are 31.3% and $1,183.",
+        "addOnsSources": [
+          "VEH-MY-TOY27-25"
+        ]
+      },
+      "port": {
+        "intro": "Not every extra on a Toyota sticker comes from the dealer. Toyota fits some accessories at the port before a car ships, and in ten states a private distributor can add its own. Those print on the window sticker with suggested prices. The dealer’s own add-ons come after delivery, and the dealer sets their price.",
+        "introSources": [
+          "VEH-MY-TOY27-26"
+        ],
+        "stages": [
+          {
+            "step": "Factory",
+            "adds": "The packages and options you order",
+            "where": "Window sticker"
+          },
+          {
+            "step": "Port",
+            "adds": "Floor mats, door guards, TRD wheels, suspension kits",
+            "where": "Window sticker"
+          },
+          {
+            "step": "Distributor",
+            "adds": "Gulf States or Southeast Toyota packages, in 10 states",
+            "where": "Window sticker"
+          },
+          {
+            "step": "Dealer",
+            "adds": "Tint, coatings, wheel locks, anti-theft",
+            "where": "Priced by the dealer"
+          }
+        ],
+        "distributors": [
+          {
+            "name": "Gulf States Toyota",
+            "states": [
+              "TX",
+              "OK",
+              "LA",
+              "AR",
+              "MS"
+            ],
+            "dealers": "150+ dealers"
+          },
+          {
+            "name": "Southeast Toyota",
+            "states": [
+              "FL",
+              "GA",
+              "AL",
+              "SC",
+              "NC"
+            ],
+            "dealers": "178 dealers"
+          }
+        ],
+        "pairsTitle": "The same Toyota accessory, fitted at the port or by the dealer",
+        "pairs": [
+          {
+            "label": "Protection Package, chrome",
+            "port": 1219,
+            "dealer": 1019
+          },
+          {
+            "label": "Paint protection film: hood, fenders, mirrors, door cups",
+            "port": 439,
+            "dealer": 325
+          },
+          {
+            "label": "All-Weather Liner Package",
+            "port": 339,
+            "dealer": 329
+          },
+          {
+            "label": "Body side moldings",
+            "port": 260,
+            "dealer": 230
+          },
+          {
+            "label": "Door edge guards",
+            "port": 165,
+            "dealer": 130
+          },
+          {
+            "label": "Mudguards",
+            "port": 160,
+            "dealer": 120
+          },
+          {
+            "label": "Alloy wheel locks",
+            "port": 90,
+            "dealer": 60
+          }
+        ],
+        "pairsNote": "Toyota’s suggested prices for 2026 RAV4 accessories, which it labels PPO and DIO. Toyota tells buyers to ask the dealer for the installed price.",
+        "pairsSources": [
+          "VEH-MY-TOY27-28"
+        ],
+        "moves": [
+          {
+            "title": "Price the car, not the parts",
+            "text": "Port and distributor items are already fitted. Negotiate one discount off the car’s total, sticker items included."
+          },
+          {
+            "title": "Ask for one without the package",
+            "text": "Other cars in the region may not carry the distributor’s package. Ask the dealer to find one."
+          },
+          {
+            "title": "Decline dealer add-ons",
+            "text": "The FTC says you can turn them down and ask the dealer to take them off."
+          },
+          {
+            "title": "Look past the ten states",
+            "text": "Outside Gulf States and Southeast Toyota territory, dealers get their cars from Toyota itself. A loaded sticker near you says nothing about the same car one state over."
+          }
+        ],
+        "movesSources": [
+          "VEH-MY-TOY27-26"
+        ]
+      },
+      "steps": [
+        {
+          "title": "Price the leftover 2026 first",
+          "text": "On the Camry, Corolla and Tacoma, a 2026 costs $100 to $520 less than the 2027 and keeps two years of ToyotaCare. Each price guide shows which model year Toyota’s current offers cover in four regions. Pay up for a 2027 when it brings something you want, like TSS 4.0 on a Tundra, Sequoia or Sienna."
+        },
+        {
+          "title": "Ask for a discount off MSRP, in dollars",
+          "text": "Use the fair and strong ranges above. A dollar figure off the sticker is easy to compare between dealers; a monthly payment isn’t."
+        },
+        {
+          "title": "Get several dealers’ numbers in writing",
+          "text": "Compare complete out-the-door prices, with every fee, side by side. Our <a href=\"/compare-car-quotes.html\">quote comparison worksheet</a> does the math."
+        },
+        {
+          "title": "Sort the extras into three piles",
+          "text": "Port and distributor items: negotiate the total or find a car without them. Dealer add-ons: decline them. A market adjustment: walk to the next dealer."
+        },
+        {
+          "title": "Widen the map",
+          "text": "A markup or a loaded sticker at one store says nothing about the next one 200 miles away. Price the same trim at dealers farther out before you sign."
+        }
+      ],
+      "faq": [
+        [
+          "Which 2027 Toyotas have Toyota Safety Sense 4.0?",
+          "The RAV4, Tundra, Sequoia and Sienna. The RAV4 got it for 2026; the other three move to it for 2027. The 2027 Camry, Corolla, Corolla Cross, Crown, Grand Highlander, 4Runner, Tacoma and Land Cruiser keep TSS 3.0. The electric 2028 Highlander, due in early 2027, gets TSS 4.0."
+        ],
+        [
+          "Is TSS 4.0 worth waiting for?",
+          "Only on the models that get it. On the Sienna it replaces TSS 2.0, two generations older, so the 2027 is the one to buy if driver aids matter to you. On the Tundra and Sequoia it replaces TSS 2.5. On a Camry, Corolla or Tacoma there’s nothing to wait for: none of them gets TSS 4.0 for 2027."
+        ],
+        [
+          "What is a port-installed option on a Toyota?",
+          "An accessory Toyota fits at the port before the car goes to the dealer, such as floor mats, door guards or TRD wheels. It prints on the window sticker with a suggested price. In Texas, Oklahoma, Louisiana, Arkansas, Mississippi, Florida, Georgia, Alabama and the Carolinas, a private distributor can add its own package too."
+        ],
+        [
+          "Can I refuse port-installed options?",
+          "Once they’re fitted, you negotiate the car’s total price, or ask for another car without them. Dealer add-ons are different: the FTC says you can decline them and ask the dealer to remove them."
+        ],
+        [
+          "Should I buy a 2026 or a 2027 Toyota?",
+          "On a carryover model like the Camry, Corolla or Tacoma, the 2026: it costs $100 to $520 less and keeps two years or 25,000 miles of ToyotaCare, against one year or 10,000 on the 2027. Buy the 2027 when it brings something you want, like the new hybrid and TSS 4.0 on the Sienna, or the 14-inch screen and TSS 4.0 on the Tundra."
+        ],
+        [
+          "Do Toyota dealers mark up 2027 models?",
+          "Some do, mostly at launch and on scarce trims. On most models buyers pay under sticker: our price guides put a fair deal on a Camry, Corolla or Tacoma at about 5–6% under MSRP. If a dealer adds a market adjustment, get a quote from the next one."
+        ]
+      ],
+      "sourcesNote": "Toyota had priced only the LE of the 2027 Sienna by December 6, 2026. The lineup shows each model’s cheapest trim, and the five price guides list every trim. The 4Runner and Crown price rises are Kelley Blue Book’s, and the Grand Highlander’s is Carscoops’.",
+      "related": "<a href=\"/toyota-rav4-price.html\">RAV4</a>, <a href=\"/toyota-camry-price.html\">Camry</a>, <a href=\"/toyota-corolla-price.html\">Corolla</a>, <a href=\"/toyota-tacoma-price.html\">Tacoma</a> and <a href=\"/toyota-tundra-price.html\">Tundra</a> price guides, <a href=\"/blog-dealership-addons-complete-guide.html\">dealer add-ons explained</a>, <a href=\"/cars-selling-below-msrp.html\">new cars selling below MSRP</a> and our <a href=\"/compare-car-quotes.html\">quote comparison worksheet</a>",
+      "sources": [
+        {
+          "id": "VEH-MY-TOY27-01",
+          "url": "https://www.toyota.com/content/dam/toyota/owners/safety-hub/pdf/Introducing_Toyota_Safety_Sense_4.pdf",
+          "title": "Toyota: Introducing Toyota Safety Sense 4.0 (February 2026)",
+          "note": "TSS 4.0 features, settings on the touchscreen, Road Sign Assist change, manual-transmission limits",
+          "scope": "Toyota Safety Sense 4.0 features and changes",
+          "authority": "toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-02",
+          "url": "https://www.toyota.ca/en/car-safety-features/",
+          "title": "Toyota Canada: Toyota Safety Sense by version",
+          "note": "Feature-by-feature comparison of TSS 2.0, 2.5, 3.0 and 4.0",
+          "scope": "Toyota Safety Sense 3.0 and 4.0 feature comparison",
+          "authority": "toyota.ca"
+        },
+        {
+          "id": "VEH-MY-TOY27-03",
+          "url": "https://pressroom.toyota.com/the-next-adventure-begins-2026-rav4-arrives-this-winter/",
+          "title": "Toyota: 2026 RAV4 announcement",
+          "note": "TSS 4.0 standard and the Arene software platform; 2027 changes are in the RAV4 price guide",
+          "scope": "RAV4 Toyota Safety Sense 4.0 and Arene",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-04",
+          "url": "https://www.jdpower.com/cars/2026/toyota/rav4",
+          "title": "J.D. Power: 2026 Toyota RAV4 review",
+          "note": "TSS 4.0 replaces the previous TSS 2.5",
+          "scope": "RAV4 Toyota Safety Sense version before 2026",
+          "authority": "jdpower.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-05",
+          "url": "https://pressroom.toyota.com/new-2027-toyota-tundra-brings-rugged-updated-styling-advanced-technology-and-new-trailhunter-package/",
+          "title": "Toyota: new 2027 Tundra announcement (July 21, 2026)",
+          "note": "TSS 4.0, 14-inch screen, drive recorder, Trailhunter package",
+          "scope": "2027 Tundra changes and Toyota Safety Sense 4.0",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-06",
+          "url": "https://pressroom.toyota.com/2026-toyota-tundra-a-bold-new-chapter-in-full-size-pickup-excellence/",
+          "title": "Toyota: 2026 Tundra announcement",
+          "note": "TSS 2.5 standard on every 2026 Tundra",
+          "scope": "2026 Tundra Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-07",
+          "url": "https://pressroom.toyota.com/?p=116813",
+          "title": "Toyota: 2027 Sequoia update (July 23, 2026)",
+          "note": "TSS 4.0, 14-inch screen, Trailhunter package",
+          "scope": "2027 Sequoia changes and Toyota Safety Sense 4.0",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-08",
+          "url": "https://pressroom.toyota.com/?p=122349",
+          "title": "Toyota: 2027 Sequoia pricing (November 4, 2026)",
+          "note": "Starting MSRP $69,900 and the 2027 trims; the 2026 Sequoia ran TSS 2.5 (Toyota’s July 22, 2025 Sequoia release)",
+          "scope": "2027 Sequoia starting MSRP and trims",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-09",
+          "url": "https://pressroom.toyota.com/?p=123494",
+          "title": "Toyota: 2027 Sienna announcement (November 20, 2026)",
+          "note": "TSS 4.0, sixth-generation hybrid, 251 hp, 39/35/37 mpg, trims, LE FWD from $42,900",
+          "scope": "2027 Sienna changes, trims and starting MSRP",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-10",
+          "url": "https://pressroom.toyota.com/?p=110113",
+          "title": "Toyota: 2026 Sienna announcement (October 23, 2025)",
+          "note": "LE FWD from $40,120; TSS 2.0 standard",
+          "scope": "2026 Sienna starting MSRP and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-11",
+          "url": "https://www.autoguide.com/auto/2027-toyota-sienna-gets-new-hybrid-powertrain-more-power-better-mpg-44642632",
+          "title": "AutoGuide: 2027 Toyota Sienna",
+          "note": "Limited dropped; XSE adds ventilated memory seats, head-up display and surround-view camera",
+          "scope": "2027 Sienna trim changes",
+          "authority": "autoguide.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-12",
+          "url": "https://www.jdpower.com/cars/2026/toyota/sienna",
+          "title": "J.D. Power: 2026 Toyota Sienna review",
+          "note": "TSS 2.0 on the 2026",
+          "scope": "2026 Sienna Toyota Safety Sense version",
+          "authority": "jdpower.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-13",
+          "url": "https://pressroom.toyota.com/?p=112590",
+          "title": "Toyota: next-generation Highlander announcement",
+          "note": "Electric three-row Highlander with TSS 4.0, sales from late 2026 into early 2027; Toyota now calls it the 2028 Highlander",
+          "scope": "2028 Highlander Toyota Safety Sense 4.0 and timing",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-14",
+          "url": "https://pressroom.toyota.com/2027-toyota-camry-brings-hybrid-power-and-standout-style-to-every-drive/",
+          "title": "Toyota: 2027 Camry announcement (October 13, 2026)",
+          "note": "Carryover grades and equipment, TSS 3.0, ToyotaCare one year or 10,000 miles",
+          "scope": "2027 Camry changes, Toyota Safety Sense version and ToyotaCare",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-15",
+          "url": "https://pressroom.toyota.com/built-for-generations-toyota-corolla-celebrates-60-years-with-2027-special-edition/",
+          "title": "Toyota: 2027 Corolla and 60th Anniversary Special Edition",
+          "note": "TSS 3.0, Special Edition $28,490 and 2,500 units, Inked paint, ToyotaCare one year or 10,000 miles",
+          "scope": "2027 Corolla changes and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-16",
+          "url": "https://pressroom.toyota.com/?p=120379",
+          "title": "Toyota: 2027 Corolla Cross announcement (October 2, 2026)",
+          "note": "TSS 3.0, hybrid S dropped, L gas from $25,535",
+          "scope": "2027 Corolla Cross changes, starting MSRP and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-17",
+          "url": "https://www.kbb.com/car-news/2027-toyota-crown-gets-styling-tweak-updated-hybrid-system/",
+          "title": "Kelley Blue Book: 2027 Toyota Crown",
+          "note": "From $42,935 with the $1,295 destination charge, $200 more than 2026; TSS 3.0",
+          "scope": "2027 Crown changes, price and Toyota Safety Sense version",
+          "authority": "kbb.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-18",
+          "url": "https://pressroom.toyota.com/room-with-a-view-toyota-grand-highlander-adds-woodland-edition-for-2027/",
+          "title": "Toyota: 2027 Grand Highlander Woodland Edition (October 1, 2026)",
+          "note": "From $42,560; TSS 3.0 standard",
+          "scope": "2027 Grand Highlander starting MSRP and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-19",
+          "url": "https://www.carscoops.com/2026/10/2027-toyota-grand-highlander-debut/",
+          "title": "Carscoops: 2027 Toyota Grand Highlander",
+          "note": "$300 more than the 2026; two trims dropped",
+          "scope": "2027 Grand Highlander price change and trims",
+          "authority": "carscoops.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-20",
+          "url": "https://pressroom.toyota.com/?p=124339",
+          "title": "Toyota: 2027 4Runner announcement (November 25, 2026)",
+          "note": "From $43,490; TSS 3.0; heated power front seats on core grades",
+          "scope": "2027 4Runner changes, starting MSRP and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-21",
+          "url": "https://www.kbb.com/car-news/2027-toyota-4runner-gets-a-few-updates-slight-price-bump/",
+          "title": "Kelley Blue Book: 2027 Toyota 4Runner",
+          "note": "Base price up $1,220 to $45,085 with destination",
+          "scope": "2027 4Runner price change",
+          "authority": "kbb.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-22",
+          "url": "https://pressroom.toyota.com/?p=124336",
+          "title": "Toyota: 2027 Tacoma announcement (November 25, 2026)",
+          "note": "TSS 3.0, from $32,725, TRD package changes, ToyotaCare one year or 10,000 miles",
+          "scope": "2027 Tacoma changes and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-23",
+          "url": "https://www.autoguide.com/auto/2027-toyota-tacoma-costs-more-loses-half-its-free-maintenance-44642908",
+          "title": "AutoGuide: 2027 Tacoma costs more, loses half its free maintenance",
+          "note": "ToyotaCare cut from two years or 25,000 miles to one year or 10,000",
+          "scope": "2027 ToyotaCare change",
+          "authority": "autoguide.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-24",
+          "url": "https://pressroom.toyota.com/?p=113460",
+          "title": "Toyota: 2027 Land Cruiser announcement (April 7, 2026)",
+          "note": "From $57,880; TSS 3.0; new available features",
+          "scope": "2027 Land Cruiser changes, starting MSRP and Toyota Safety Sense version",
+          "authority": "pressroom.toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-25",
+          "url": "https://www.carwhere.com/research/studies/dealer-add-on-study",
+          "title": "CarWhere: dealer add-on study",
+          "note": "Toyota 29% of 732 quotes, average $1,040; industry 31.3% and $1,183; prices by add-on type; through November 24, 2026",
+          "scope": "Share of Toyota quotes with dealer add-ons and add-on prices",
+          "authority": "carwhere.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-26",
+          "url": "https://www.carwhere.com/toyota/distributors-and-port-accessories",
+          "title": "CarWhere: Toyota distributors and port-installed accessories",
+          "note": "Factory, port, distributor and dealer installation; Gulf States and Southeast Toyota states and dealer counts; what buyers can decline",
+          "scope": "Toyota port-installed accessories and regional distributors",
+          "authority": "carwhere.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-27",
+          "url": "https://www.carscoops.com/2026/01/greedy-toyota-dealers-adding-huge-markups-to-new-rav4/",
+          "title": "Carscoops: Toyota dealers marking up the new RAV4 (January 2026)",
+          "note": "Markups of $1,104 to $4,700 over MSRP at launch",
+          "scope": "Toyota dealer markups at the 2026 RAV4 launch",
+          "authority": "carscoops.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-28",
+          "url": "https://www.toyota.com/content/dam/toyota/brochures/pdf/accessories/2026/rav4_accessory_ebrochure.pdf",
+          "title": "Toyota: 2026 RAV4 accessory brochure",
+          "note": "Suggested port (PPO) and dealer (DIO) prices for each accessory",
+          "scope": "Port and dealer accessory prices",
+          "authority": "toyota.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-29",
+          "url": "https://www.autoguide.com/auto/manufacturers/toyota/2027-toyota-grand-highlander-adds-woodland-edition-44639620",
+          "title": "AutoGuide: 2027 Toyota Grand Highlander adds Woodland Edition",
+          "note": "Hybrid Nightshade and Hybrid MAX Limited dropped; TSS 3.0",
+          "scope": "2027 Grand Highlander trim changes",
+          "authority": "autoguide.com"
+        },
+        {
+          "id": "VEH-MY-TOY27-30",
+          "url": "https://pressroom.toyota.com/2027-toyota-rav4-builds-on-a-fully-electrified-formula-with-new-woodland-capability-and-expanded-charging-convenience/",
+          "title": "Toyota: 2027 RAV4 announcement",
+          "note": "DC fast charging on every plug-in, retuned Woodland; prices in the RAV4 price guide",
+          "scope": "2027 RAV4 changes",
+          "authority": "pressroom.toyota.com"
+        }
+      ],
+      "queries": [
+        "2027 toyota changes",
+        "what's new 2027 toyota",
+        "toyota safety sense 4.0",
+        "tss 4.0 vs tss 3.0",
+        "which toyotas have tss 4.0",
+        "2027 toyota sienna changes",
+        "toyota port installed options",
+        "toyota dealer markup 2027"
+      ]
+    }
+  ]
+}
