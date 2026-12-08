@@ -324,6 +324,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Grew to 11 services the same night:** Car Haggle Helper was added under "A refund tied to the result" and to the table (`CMP-RF-16`, a copy of `CMP-HH-01`). The title is now "Car Buying Service Refund Policies: 11 Services Compared", and the blog card, `llms.txt`, the questions, cost and concierge pages say 11.
 - **Grew to 12 services the same night:** Car Buying Buddy was added under "Most of the fee due when you get the car" and to the table (`CMP-RF-17`, a copy of `CMP-BB-01`). The title is now "Car Buying Service Refund Policies: 12 Services Compared", and the description, short answer, FAQ, `llms.txt`, the questions, cost and concierge pages now say 12.
 - **Grew to 13 services the same night:** Real Deal Coach was added under "Non-refundable early" and to the table (`CMP-RF-18`, a copy of `CMP-RD-02`). The short answer no longer names Car Buying Buddy twice. The title, description, short answer, FAQ, `llms.txt`, the questions, cost and concierge pages now say 13.
+- **Grew to 14 services the same night:** Top Car Negotiators was added under "Most of the fee due when you get the car" and to the table (`CMP-RF-19`, a copy of `CMP-TN-01`). The title, description, short answer, FAQ, `llms.txt`, the questions, cost and concierge pages now say 14.
 - **Monthly recheck:** every refund line in the table, with the brand pages they copy. If any brand page's refund wording changes, change this page the same day. Our $395 and $695 are covered by the January 15 find-and-replace, and the CarEdge $699 sale isn't on this page.
 
 ## Update 2026-12-07 (night): Delivrd vs Authority Auto
@@ -398,6 +399,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Terms check:** robots.txt allows all. Its terms of use (last updated January 3, 2026) were read first; they bar copying its content and tools without permission but say nothing about automated reading, so the page quotes one short line and paraphrases the rest. Its FAQ page shows only question titles, so nothing comes from it.
 - **Sources (`CMP-RD-01`, `02`, `CMP-HUB-32`, `CMP-RF-18`):** the home page (four options and what the VIP plans do) and the terms (fees due at booking, consulting time non-refundable once a session starts, unused services case by case, no guarantees, not a dealer or broker). It doesn't say whether it handles used cars, so the hub's car cell says "Not specified". Left out: the savings average, satisfaction claims, testimonials and years in the business.
 - **Monthly recheck:** the four prices, the refund terms and the terms' "Last Updated" date.
+
+## Update 2026-12-07 (night): Top Car Negotiators review
+
+- **Page:** `/top-car-negotiators-vs-steer-me-right.html`, titled "Top Car Negotiators Review: $800 and $1,000 vs Steer Me Right". Top Car Negotiators (topcarnegotiators.com, a Google Sites page) charges $800 or $1,000, custom from $450 and $1,500 for commercial vehicles. $350 is non-refundable up front and comes off the total; the rest is due after signing, and none of it if the savings don't cover the fee. In `competitorPages`; the hub has an entry and a table row after Real Deal Coach, every competitor page's Related line links it, the cost page's flat-fee model names it, and the refund guide (now 14 services) lists it under "Most of the fee due when you get the car".
+- **Terms check:** no robots rules beyond the Google Sites default and no terms page (its Documentation page is empty).
+- **Sources (`CMP-TN-01`, `CMP-HUB-33`, `CMP-RF-19`):** the home page only. The package names in the review's table ("Popular", "Full", "Commercial", "Custom") are ours, and the note under the table says so. Its name for its fee promise uses a phrase the validator bans, so the pages describe it without naming it. Left out: ratings, savings claims and staff credentials.
+- **Monthly recheck:** the four prices and the $350 rule.
 
 ## For Mason: decisions and notes from December 7, 2026
 
