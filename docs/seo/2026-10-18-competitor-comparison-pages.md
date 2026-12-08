@@ -289,9 +289,15 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **TrueCar's filings:** TrueCar completed a merger in January 2026 (8-K filed January 22, 2026, after a Form 25 delisting notice on January 21) and no longer files reports, so the September 2025 10-Q stays its latest public account. `caredge-vs-truecar.html` already says so.
 - **Query map value:** the CarGurus and PenFed vs Navy Federal rows use a new `release_constraint` value, `competitor_facts_rechecked_quarterly`, matching their quarterly recheck here.
 
+## Update 2026-12-07 (night): Delivrd vs Car Pal
+
+- **Page:** `/delivrd-vs-car-pal.html`, titled "Delivrd vs Car Pal: Fees, Refunds and Which Cars Each Covers". In `competitorPages`; the hub's Car Pal entry and every competitor page's Related line link it.
+- **Sources (`CMP-DC-01` to `08`):** the same December 7 reads as `CMP-CD-02`/`03` and `CMP-QA-02` (Delivrd Insta-Pay page, service agreement, about page) and `CMP-CP-01`, `02`, `04` to `06` (Car Pal pricing, FAQ, terms, deposit and balance pages). No new site reads. Delivrd's start window isn't quoted, since its page shows 3–5 business days while older markup says 5–8.
+- **Monthly recheck:** Delivrd's $1,000, "New Cars Only", refund and change fees; Car Pal's $1,195 and $1,695, the surcharge, the $495 retainer and balance timing, and the FAQ's coverage line. Our $395 and $695 are covered by the January 15 find-and-replace.
+
 ## For Mason: decisions and notes from December 7, 2026
 
-- **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). If you want either covered, read their pages yourself and say so.
+- **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. If you want any of them covered, read their pages yourself and say so.
 - **CarGurus:** its terms bar systematic automated extraction except under the Robots Exclusion Protocol (`/about/` isn't disallowed), and say Site Content may not be reproduced or publicly displayed except as they allow. The page uses short attributed quotes like every page in this family. Pull it if you read the terms differently.
 - **Rolo Rides:** a small Austin competitor whose review names its founder, Andrew Eder, from his own FAQ. Pull it if you'd rather not run it.
 - **December 31 list grew:** `caredge-vs-costco-auto-program.html` joins the CarEdge sale removals.
