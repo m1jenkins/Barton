@@ -523,6 +523,10 @@ Before writing a competitor page, write the claim into its row first. The audit 
 
 `carmax-vs-cargurus.html` compares a used-car retailer with a dealer listings site. It passed the pairing checks: both sides have December 7 rows (copied into `CMP-MG-01` to `09` from `CMP-KM-01` to `07` and `CMP-CG-01` and `02`), a search for "carmax vs cargurus" returns several pages titled with that pairing, and the page says something neither review does: CarMax's written seven-day appraisal offer as a number to take to a CarGurus dealer. Dated December 7 to match the reads. Recheck quarterly.
 
+## Update 2026-12-08: TrueCar vs CarMax
+
+`truecar-vs-carmax.html` compares a dealer-offer marketplace with a set-price used-car retailer. It passed the pairing checks, though only just: both sides have recent rows (copied into `CMP-TK-01` to `08` from `CMP-TC-03`, `CMP-TC-04`, `CMP-TR-03` and `CMP-KM-01`, `02`, `03`, `05`, `06`), a search for "truecar vs carmax" returns a few pages titled with that pairing, and the page says something neither review does: when a set price beats a dealer offer and when it doesn't. truecar.com blocks our reads, so every TrueCar fact comes from its SEC filings and Navy Federal's program page. TrueCar filed to end its SEC registration on February 2, 2026, so its last 10-Q is the newest filing there will be. Dated December 7 to match the reads. Recheck quarterly.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
