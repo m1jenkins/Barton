@@ -356,6 +356,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sources (`CMP-CA-01` to `08`):** CarEdge's pricing page (Concierge $999 flat per car, buying or leasing, new or used, AI Buying Agent $49.99 beta, FAQ refund rule) and dealer pricing page (Certified and Assistant from $500 a month per rooftop, Certified dealers get CarEdge shoppers first, no dealer commissions), both reread in a browser on December 7; Authority Auto rows are copies of the same night's `CMP-DA-04` to `09`. The page says CarEdge shows a year-end sale price through December 31, 2026 without giving the figure, so it isn't on the December 31 removal list. The CarEdge refund answer sits in an expandable FAQ and the page's FAQPage data.
 - **Monthly recheck:** CarEdge's $999 card, its refund FAQ and the dealer plan prices; Authority Auto's $200 retainer, deal-review split and FAQ dealer line. After December 31, reread the sale sentence and drop it if the sale is gone.
 
+## Update 2026-12-07 (night): Delivrd vs Costco Auto Program
+
+- **Page:** `/delivrd-vs-costco-auto-program.html`, titled "Delivrd vs Costco Auto Program: Which One Negotiates for You". Costco Auto Program (23) and Delivrd (20) were among the most-named services in non-brand answers in the [December 6 baseline](2026-12-06-ai-answer-baseline.md). Built on the CarEdge vs Costco layout. In `competitorPages`; every competitor page's Related line links it. No hub entry. Only the head-to-head searches map to it; "costco auto program" searches stay on the Costco review.
+- **Sources (`CMP-DO-01` to `05`):** copies of the same night's Delivrd reads (`CMP-DA-01` to `03`: deal page, service agreement, about page) and Costco reads (`CMP-EC-03`, `04`: homepage, privacy policy). No new site reads.
+- **Monthly recheck:** with the Delivrd and Costco brand pages; change this page the same day if either changes.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
