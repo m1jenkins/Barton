@@ -13,6 +13,7 @@
 .dr .guide-body li { margin:8px 0; }
 .dr .guide-body .highlight-box { background:var(--sage); padding:22px 26px; margin:30px 0; border-radius:24px; }
 .dr .guide-body .highlight-box p { margin:0; }
+.dr .guide-body .highlight-box p + p { margin-top:12px; }
 .dr .guide-body blockquote { border-left:2px solid var(--line); padding:12px 24px; margin:24px 0; font-size:19px; }
 .dr .guide-body nav { font-size:14px; line-height:2; padding-bottom:12px; border-bottom:1px solid var(--line); }
 .dr .guide-body table { display:block; width:100%; max-width:100%; overflow:auto; border-collapse:collapse; margin:28px 0; font-size:14px; }
