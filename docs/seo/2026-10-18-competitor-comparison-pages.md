@@ -302,6 +302,14 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Monthly recheck:** the $600 fee and Stripe payment line, the non-refundable line in the terms, the guarantee wording and its new-car-only scope, the $199 Finance Office Prep, and "No dealer commissions or referral fees". The $600 appears in the page's title, description and table, the `blog.html` card, the hub entry and row, and `llms.txt`; change them together.
 - **January 15:** our $395 and $695 on the page are covered by the find-and-replace. The page never subtracts our price from Deal Drvn's, so nothing else changes.
 
+## Update 2026-12-07 (night): Car Concierge review
+
+- **Page:** `/car-concierge-vs-steer-me-right.html`, titled "Car Concierge Review: $900 Car Buying Service vs Steer Me Right". Car Concierge (gocarconcierge.com) came up in four AI answers in the [December 6 baseline](2026-12-06-ai-answer-baseline.md). In `competitorPages`; the hub has a Car Concierge entry after Deal Drvn and a table row (`CMP-HUB-25`), and every competitor page's Related line links the review. It links our `car-buying-concierge.html`; "car buying concierge" stays mapped there, and this page takes only the brand queries.
+- **Sources (`CMP-GC-01` to `03`), read in a browser December 7:** its pricing page (price tables read from the markup), FAQ and terms (updated April 25, 2025; no bar on automated reads, robots.txt allows all). Its savings claims and client-outcome counts aren't repeated, and the page names no founder. The page points out that its terms list a $500 completion payment while its FAQ says "the rest" is due at delivery, and that the FAQ's "no deadline" sits beside a 12-month termination right in the terms.
+- **Other names:** "Car Concierge Pro" in the baseline is a different site. The page says which Car Concierge it covers and doesn't claim anything about the other.
+- **Monthly recheck:** the $900, $1,000 and $1,200 tiers, the $300 ($400) retainer and balance timing, the "licensed auto broker" line, "never takes money from dealerships", and whether the terms still say $500. The tiers appear in the page's title, description and table, the `blog.html` card, the hub entry and row, and `llms.txt`.
+- **January 15:** after the price rise, Steer Me Right Pro ($895) is $5 under Car Concierge's $900 tier, and the page says we're "a lower flat fee". That stays true, but reread the fit section and CTA that day.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. If you want any of them covered, read their pages yourself and say so.
@@ -309,6 +317,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Rolo Rides:** a small Austin competitor whose review names its founder, Andrew Eder, from his own FAQ. Pull it if you'd rather not run it.
 - **Delivrd "up front":** the hub, `caredge-vs-delivrd.html` and `delivrd-vs-car-pal.html` say Delivrd is paid up front, from `CMP-HUB-13`'s paraphrase of its service agreement. A December 7 read of that agreement found no payment-timing words (only the refund-before-work rule), and the Insta-Pay page is the checkout. Worth a look when you next read Delivrd's pages.
 - **Deal Drvn:** a $600 competitor that came up in AI answers. Its review describes its new-car guarantee in its own words and doesn't name its founder.
+- **Car Concierge (gocarconcierge.com):** calls itself a licensed auto broker. Its review contrasts that with Steer Me Right not being a broker, and flags the $500-versus-balance mismatch between its terms and FAQ.
 - **December 31 list grew:** `caredge-vs-costco-auto-program.html` joins the CarEdge sale removals.
 - **Compare page edits during the measurement window:** listed under "Leave alone" in [the Gemini review](2026-12-06-gemini-ai-search-review.md).
 - **Still open:** whether the $395 and $695 plans negotiate leases (no lease claims until you say), and CarSaver's Walmart tie (only in 2018–2019 press, left out).
