@@ -86,7 +86,7 @@ From the [December 2 version](https://developers.google.com/search/docs/fundamen
 
 - New price, vs, city or competitor pages: still gated on the Dec 13–27 re-measure.
 - The compare page's title and copy: retitled Nov 25 and measured from Nov 26. It already lists Steer Me Right first; the omission comes from missing outside evidence, not the page.
-  - **Changed December 7, 2026 at the owner's request (more competitor pages):** the title is unchanged, but the body gained an "Other programs and platforms" list (Sam's Club, CarSaver, Capital One, Carvana and CarMax, CarBargains, Vroom), a link to the questions guide, a Rolo Rides entry and table row, and a longer trademark line. Count these when reading the Dec 13–27 re-measure.
+  - **Changed December 7, 2026 at the owner's request (more competitor pages):** the title is unchanged, but the body gained an "Other programs and platforms" list (Sam's Club, CarSaver, Capital One, Carvana and CarMax, CarBargains, Vroom), a link to the questions guide, a Rolo Rides entry and table row, a CarGurus item in the platforms list, and a longer trademark line. Count these when reading the Dec 13–27 re-measure.
 - `ads.txt` and `apple-app-site-association` 404s.
 
 ## Bing
