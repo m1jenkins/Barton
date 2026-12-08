@@ -428,6 +428,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Query map:** "truecar alternatives", "does truecar negotiate for you" and "how does truecar make money" moved here from `caredge-vs-truecar.html`, which keeps the CarEdge-versus rows. New rows: truecar review(s), is truecar worth it, legit, free, price negotiable, do dealers pay truecar.
 - **Recheck quarterly** with the other TrueCar pages. If truecar.com becomes readable, add its own pages here first.
 
+## Update 2026-12-07 (night): Costco Auto Program vs TrueCar
+
+- **Page:** `/costco-auto-program-vs-truecar.html`, titled "Costco Auto Program vs TrueCar (2026): Price, Who Pays, Used Cars". Costco and TrueCar are two of the three most-named brands in the AI-answer baseline, and the Costco review only answered "is it the same as TrueCar" in one FAQ. In `competitorPages`; every competitor page's Related line links it, and the Costco review's TrueCar FAQ links it. No hub change.
+- **No new reads:** `CMP-CT-01` to `04` copy `CMP-CC-01`/`02` (Costco program home page and privacy policy) and `CMP-TC-03`/`04` (TrueCar's Q3 2025 10-Q and filing list) with their original dates. The page says only that Costco isn't on TrueCar's partner list and that Affinity Auto Programs operates Costco's program, both from those rows.
+- **Query map:** "costco auto program vs truecar", "costco vs truecar car buying" and "is costco car buying truecar" moved here from the Costco review. New rows: costco or truecar, does costco use truecar, truecar vs costco.
+- **Recheck quarterly** with the Costco and TrueCar pages.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
