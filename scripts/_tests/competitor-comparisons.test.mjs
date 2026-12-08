@@ -7,7 +7,7 @@ const root = new URL('../../', import.meta.url);
 const read = name => readFile(new URL(name, root), 'utf8');
 const origin = 'https://www.steermeright.com';
 const hub = 'compare-car-buying-services.html';
-const competitorPages = [hub, 'caredge-alternatives.html', 'delivrd-alternatives.html', 'used-car-buying-service.html', 'is-caredge-concierge-worth-it.html', 'delivrd-review.html', 'caredge-vs-delivrd.html', 'caredge-vs-truecar.html', 'costco-auto-program-vs-car-buying-service.html', 'car-pal-vs-steer-me-right.html', 'navy-federal-vs-usaa-car-buying-service.html', 'aaa-vs-costco-auto-buying-program.html', 'authority-auto-vs-steer-me-right.html', 'consumer-reports-build-and-buy-vs-car-buying-service.html', 'car-buying-program-vs-car-buying-service.html', 'carvana-vs-car-buying-service.html', 'carmax-vs-car-buying-service.html'];
+const competitorPages = [hub, 'caredge-alternatives.html', 'delivrd-alternatives.html', 'used-car-buying-service.html', 'is-caredge-concierge-worth-it.html', 'delivrd-review.html', 'caredge-vs-delivrd.html', 'caredge-vs-truecar.html', 'costco-auto-program-vs-car-buying-service.html', 'car-pal-vs-steer-me-right.html', 'navy-federal-vs-usaa-car-buying-service.html', 'aaa-vs-costco-auto-buying-program.html', 'authority-auto-vs-steer-me-right.html', 'consumer-reports-build-and-buy-vs-car-buying-service.html', 'car-buying-program-vs-car-buying-service.html', 'carvana-vs-car-buying-service.html', 'carmax-vs-car-buying-service.html', 'sams-club-vs-costco-auto-buying-program.html'];
 const servicePages = ['car-negotiation-service.html', 'car-buyers-advocate.html', 'car-buying-service-cost.html', 'car-broker-vs-car-buying-service.html', 'car-buying-service-worth-it.html'];
 const pages = [...competitorPages, ...servicePages];
 

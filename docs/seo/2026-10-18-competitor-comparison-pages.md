@@ -216,3 +216,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Return window:** the help article's page title says 30 days, but its answer and the 10-K both say 10 days. The page states 10 days. Recheck if CarMax fixes the title.
 - **Fairness:** CarMax charges no doc or processing fees and pays consultants a flat per-car commission. The page says so plainly; don't imply it adds dealer fees.
 - The Carvana page, hub line and every competitor page's Related line link it.
+
+## Update 2026-12-07 (night): Sam's Club vs Costco page
+
+`/sams-club-vs-costco-auto-buying-program.html` ("Sam's Club vs Costco Auto Buying Program: Who Sets the Price") owns the Sam's Club program searches and the Costco-or-Sam's-Club question.
+
+- **Sam's Club source:** samsclub.com's own program page returns an error page to our browser, so the page uses the program’s site on TrueCar’s domain, `samsclub.truecar.com` (`CMP-SC-01`), which TrueCar operates. It says neither TrueCar nor Sam's Club brokers or sells cars, the lowest price is not guaranteed, and the member incentive needs 60 days of membership. If samsclub.com loads on a later check, read it and add a row.
+- We found nothing saying whether Sam's Club itself is paid by TrueCar, so the page doesn't say it is.
+- Costco rows (`CMP-SC-03`, `04`) reuse the AAA vs Costco wording. The hub's Costco section and the programs roundup link the page.
+- The programs roundup now has a Sam's Club row (source `CMP-PG-10`, same page as `CMP-SC-01`), so its TrueCar count reads "five of the six".
+- **Open item for Mason:** whether the $395 and $695 plans negotiate leases. The homepage only lists a lease check on Private Client. Until Mason says, no lease-broker comparison page.
