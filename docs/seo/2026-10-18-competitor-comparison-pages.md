@@ -155,3 +155,20 @@ Mason asked on December 7, 2026, while away for the day, for more pages to captu
   - CarEdge's dealer page (`caredge.com/for-dealers`) no longer says enrollment "bills a card" or that certified dealers "show up first". Its new pricing for dealers page says Certified and Assistant start at $500 a month per rooftop ($5,000 a year), Certified dealers "Get CarEdge shoppers first", and "We take no dealer commissions, and we don't sell grades." The hub, `caredge-alternatives.html` and `is-caredge-concierge-worth-it.html` now quote that page, and `CMP-HUB-19`, `CMP-CE-07` and `CMP-CW-03` point to it.
 - **Not built:** an Automatch Consulting page. Its site states the $499 and $599 packages, coverage and founder, but nothing about who negotiates, refunds, payment timing or dealer money, which is too thin for a fair review. Revisit if it publishes terms or Search Console shows demand.
 - **Measure** with the December 27 pull: the query-map rows above, and whether `caredge-vs-truecar.html` takes "caredge vs truecar" from the hub.
+
+## Update 2026-12-07 (evening): Navy Federal vs USAA and AAA vs Costco pages
+
+Same instruction as above. These target the member car-buying programs (credit unions, clubs and warehouse clubs) that buyers search for by name, none of which had a page.
+
+| URL | Owns | Title |
+| --- | --- | --- |
+| `/navy-federal-vs-usaa-car-buying-service.html` | navy federal car buying service (review), usaa car buying service, does USAA have one, navy federal vs usaa | Navy Federal vs USAA Car Buying Service (2026): Who Pays |
+| `/aaa-vs-costco-auto-buying-program.html` | aaa car buying service (review), aaa vs costco car buying, does AAA negotiate, aaa auto buying program | AAA vs Costco Car Buying (2026): Who Sets the Price, Who Pays |
+
+- **Navy Federal** (`CMP-NF-01`): its Car Buying Service page, read in a browser. It says TrueCar operates the service, "Each dealer sets its own pricing", and "Navy Federal Credit Union receives compensation from TRUECar when members purchase vehicles". The page's average-below-MSRP figure, "up to" incentive and military-benefit amounts and loan rates are not repeated. `navyfederal.truecar.com` returns 403, so the program's own terms weren't read.
+- **USAA** (`CMP-NF-03` to `05`): TrueCar's filings say the partnership ended September 30, 2020. USAA's auto loan page and its "Is a car buying service right for you?" article (updated September 23, 2025), read in a browser on December 7, name no USAA program, and the old program URL returns 404. The page says "not one we could find" rather than "USAA has none". If USAA launches a program, rewrite the USAA section and the hub's USAA FAQ together.
+- **AAA** (`CMP-AC-01` to `03`): AAA is a federation of regional clubs, so the page names the club for every quote: ace.aaa.com ("free", "managed by TrueCar, Inc.", Estimated Dealer Price, coverage limits) and AAA Northeast ("TrueCar does not broker, sell or lease motor vehicles. Each Certified Dealer sets its own pricing", the steps, the buyer bonus without its amount). Dealer fees come from TrueCar's September 2025 10-Q. The Mercedes-Benz bonus cash is time-limited and not used.
+- **Costco** facts on the AAA page (`CMP-AC-04`, `05`) reuse the Costco review's sources and wording; change both pages together.
+- **Sam's Club not built:** samsclub.com and help.samsclub.com returned 403 or a bot check, in scripts and in the browser, so there was nothing first-hand to quote. TrueCar's 10-Q naming Sam's Club as a partner is already on `caredge-vs-truecar.html`. Revisit if its pages become readable.
+- **Wiring:** both are in `competitorPages`, so every competitor page links them (Related lines); the hub links them from its Costco section and its USAA FAQ. Resources cards and ItemList (now 125 entries), sitemap, `llms.txt`, inventory, query-map (`SEO-2026-12-07-CMP`) and `COMPARISON-PAGES-2026-10-18` updated. `AGENTS.md` now points at the test's page lists instead of repeating them.
+- **Measure** with the December 27 pull, alongside the three pages above.
