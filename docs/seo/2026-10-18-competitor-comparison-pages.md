@@ -481,6 +481,18 @@ A second read checked every sentence on the CarBuy.ing, TrueCar, Costco vs TrueC
 
 Before adding a claim to these pages, put it in a new dated row first (the registry is append-only).
 
+## Update 2026-12-08: source audit of every page published December 7
+
+Four read-only passes checked every competitor sentence on the other 38 pages first published December 7 against that page's `CMP-*` rows, then applied the fixes (no new facts, no new rows). What changed, so later edits don't bring it back:
+
+- **Founders and staff are no longer named** (Rolo Rides, Car Pal, Authority Auto), and founders get no gendered pronouns.
+- **No unrecorded absence claims.** "Its pages describe no one negotiating for you", "no shopper fee listed", "doesn't publish", "we found nothing on ... about doc fees" are gone unless a row's notes record the check. Pages say the positive fact instead (Costco "does not ... negotiate individual transactions", the TrueCar-run programs say each dealer sets its own price), or "Ask the company" in a table cell.
+- **Details past the row were cut:** channels ("by message", "by phone and email"), timing ("when you sign up"), brand names ("Honda"), "footnote" placement, inferences ("won't show up", "usually means checking twice") and characterizations ("real company", "main selling point").
+- **Vroom** no longer restates Carvana and CarMax facts it has no rows for. It links our Carvana and CarMax pages, and its side-by-side table is gone. `CMP-VR-03` was confirmed as a Form 8-K on EDGAR.
+- Kept on purpose: general process lines ("you finish the deal with the dealer"), the Costco program being for members, and prices in the refund guide backed by another page's row.
+
+Before writing a competitor page, write the claim into its row first. The audit brief is reusable: read the page body, check each competitor sentence against `claim_scope` and `notes`, flag anything past them.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
