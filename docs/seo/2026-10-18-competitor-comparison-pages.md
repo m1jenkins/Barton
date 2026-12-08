@@ -457,6 +457,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sitemap check:** its page and product sitemaps list only the info pages and per-model buyer's guides, no paid negotiation service. The FAQ still scopes "doesn't negotiate" to the pages read.
 - **Monthly recheck:** the $69.95 and $20 prices and whether terms or a refund policy appear.
 
+## Update 2026-12-07 (night): CarEdge vs Car Pal
+
+- **Page:** `/caredge-vs-car-pal.html`, titled "CarEdge vs Car Pal: Fees, Refunds and Who Pays Them". It is the one pairing of the three best-known paid negotiators we didn't have (CarEdge vs Delivrd and Delivrd vs Car Pal already existed). It compares fee, when you pay, refunds, cars, inspections and shipping, and money from dealers. CarEdge's paid Certified dealer program is the main contrast with Car Pal's "does not receive compensation from sellers".
+- **Sources:** `CMP-EK-01` to `07` are copies of `CMP-CD-01`, `CMP-EC-02` and `CMP-DC-04` to `08`, with their original dates. No new reads.
+- **On December 31, 2026:** remove the $699 sale figure (short answer is clean, but the cost section, table, FAQ and its `llms.txt` line carry it), then update the page's dates, sitemap `lastmod` and `CMP-EK-01`. Same day as the other CarEdge sale removals above.
+- Wired like the others: `competitorPages`, every Related line, blog card and ItemList (164), sitemap, `llms.txt`, inventory, claims and four exploratory query rows.
+
 ## Update 2026-12-07 (night): source audit of the last five pages
 
 A second read checked every sentence on the CarBuy.ing, TrueCar, Costco vs TrueCar, CarGurus vs TrueCar and Fighting Chance pages, plus the new hub and refund-guide entries, against their `CMP-*` rows. Wording that went past a row was narrowed, not re-sourced:
