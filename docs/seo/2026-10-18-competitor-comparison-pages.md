@@ -457,6 +457,17 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sitemap check:** its page and product sitemaps list only the info pages and per-model buyer's guides, no paid negotiation service. The FAQ still scopes "doesn't negotiate" to the pages read.
 - **Monthly recheck:** the $69.95 and $20 prices and whether terms or a refund policy appear.
 
+## Update 2026-12-07 (night): source audit of the last five pages
+
+A second read checked every sentence on the CarBuy.ing, TrueCar, Costco vs TrueCar, CarGurus vs TrueCar and Fighting Chance pages, plus the new hub and refund-guide entries, against their `CMP-*` rows. Wording that went past a row was narrowed, not re-sourced:
+
+- **No absence claims from filings.** TrueCar's 10-Q says nothing about shopper fees or negotiating, so the pages no longer say "its filings describe no shopper fee" or "it doesn't negotiate". They say what the rows hold: dealers and automakers supply its revenue, it introduces you to Certified Dealers, and Navy Federal's TrueCar-run page shows no member fee. Tables say "Who works the deal" instead of "Who talks to the dealer".
+- **CarBuy.ing's refund line** follows its terms: no refund once active sourcing or negotiations begin, unless the law requires it. The how-it-works copy now lists only what CI-01 holds (no checklist, no "you pick the car").
+- **Costco:** the privacy policy is the program's (Affinity Auto Programs), and Costco "isn't on the partner list we read" in TrueCar's report rather than "isn't a partner".
+- **Hub and refund guide:** AutoPriceNow is no longer called independent and its "availability after you pay" line is gone; National Auto Deal Negotiators shows "No refund page found"; payment-timing cells say "not stated" where the row has no timing.
+
+Before adding a claim to these pages, put it in a new dated row first (the registry is append-only).
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
