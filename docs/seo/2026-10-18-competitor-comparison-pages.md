@@ -292,14 +292,23 @@ Same instruction as above. These target the member car-buying programs (credit u
 ## Update 2026-12-07 (night): Delivrd vs Car Pal
 
 - **Page:** `/delivrd-vs-car-pal.html`, titled "Delivrd vs Car Pal: Fees, Refunds and Which Cars Each Covers". In `competitorPages`; the hub's Car Pal entry and every competitor page's Related line link it.
-- **Sources (`CMP-DC-01` to `08`):** the same December 7 reads as `CMP-CD-02`/`03` and `CMP-QA-02` (Delivrd Insta-Pay page, service agreement, about page) and `CMP-CP-01`, `02`, `04` to `06` (Car Pal pricing, FAQ, terms, deposit and balance pages). No new site reads. Delivrd's start window isn't quoted, since its page shows 3–5 business days while older markup says 5–8.
+- **Sources (`CMP-DC-01` to `09`):** the same December 7 reads as `CMP-CD-02`/`03`, `CMP-QA-02` and `CMP-HUB-13` (Delivrd Insta-Pay page, service agreement, about page) and `CMP-CP-01`, `02`, `04` to `06` (Car Pal pricing, FAQ, terms, deposit and balance pages). No new site reads. Delivrd's start window isn't quoted, since its page shows 3–5 business days while older markup says 5–8.
 - **Monthly recheck:** Delivrd's $1,000, "New Cars Only", refund and change fees; Car Pal's $1,195 and $1,695, the surcharge, the $495 retainer and balance timing, and the FAQ's coverage line. Our $395 and $695 are covered by the January 15 find-and-replace.
+
+## Update 2026-12-07 (night): Deal Drvn review
+
+- **Page:** `/deal-drvn-vs-steer-me-right.html`, titled "Deal Drvn Review: $600 Car Negotiation Service vs Steer Me Right". Deal Drvn ($600) came up in two AI answers in the [December 6 baseline](2026-12-06-ai-answer-baseline.md). In `competitorPages`; the hub has a Deal Drvn entry before Authority Auto and a table row (`CMP-HUB-24`), and every competitor page's Related line links the review.
+- **Sources (`CMP-DD-01` to `04`), read in a browser December 7:** its pricing page, terms (last updated August 25, 2026; no bar on automated reads, robots.txt allows all), homepage and FAQ. Its average-savings figures, deal counts, ratings, client stories and the before-and-after deal on its about page aren't repeated, and the page doesn't name its founder. The validator bans the phrase "savings guarantee" site-wide, so the page says "new-car guarantee" or "its guarantee".
+- **Monthly recheck:** the $600 fee and Stripe payment line, the non-refundable line in the terms, the guarantee wording and its new-car-only scope, the $199 Finance Office Prep, and "No dealer commissions or referral fees". The $600 appears in the page's title, description and table, the `blog.html` card, the hub entry and row, and `llms.txt`; change them together.
+- **January 15:** our $395 and $695 on the page are covered by the find-and-replace. The page never subtracts our price from Deal Drvn's, so nothing else changes.
 
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. If you want any of them covered, read their pages yourself and say so.
 - **CarGurus:** its terms bar systematic automated extraction except under the Robots Exclusion Protocol (`/about/` isn't disallowed), and say Site Content may not be reproduced or publicly displayed except as they allow. The page uses short attributed quotes like every page in this family. Pull it if you read the terms differently.
 - **Rolo Rides:** a small Austin competitor whose review names its founder, Andrew Eder, from his own FAQ. Pull it if you'd rather not run it.
+- **Delivrd "up front":** the hub, `caredge-vs-delivrd.html` and `delivrd-vs-car-pal.html` say Delivrd is paid up front, from `CMP-HUB-13`'s paraphrase of its service agreement. A December 7 read of that agreement found no payment-timing words (only the refund-before-work rule), and the Insta-Pay page is the checkout. Worth a look when you next read Delivrd's pages.
+- **Deal Drvn:** a $600 competitor that came up in AI answers. Its review describes its new-car guarantee in its own words and doesn't name its founder.
 - **December 31 list grew:** `caredge-vs-costco-auto-program.html` joins the CarEdge sale removals.
 - **Compare page edits during the measurement window:** listed under "Leave alone" in [the Gemini review](2026-12-06-gemini-ai-search-review.md).
 - **Still open:** whether the $395 and $695 plans negotiate leases (no lease claims until you say), and CarSaver's Walmart tie (only in 2018–2019 press, left out).
