@@ -501,6 +501,15 @@ Before writing a competitor page, write the claim into its row first. The audit 
 - **On December 31, 2026:** remove CarEdge's $699 sale price from the CarEdge paragraph and table row, and from the page's `llms.txt` line.
 - Recheck monthly with the other December 7 rows. The query-map rows target "car buying service hidden fees", "extra fees" and trade-in fee searches.
 
+## Update 2026-12-08: Automatch Consulting review
+
+`automatch-consulting-vs-steer-me-right.html` reviews Automatch Consulting, which had a hub row but no page of its own. The home, payments and contact pages were read in a browser on December 8 (`CMP-AM-01` to `03`), 30 seconds apart to respect its robots.txt crawl delay. None of them links a terms or refund page, so the refund cell says "Ask the company".
+
+- The page doesn't name the founder (the home page does). It mentions the founder's Jalopnik columns because the home page states them.
+- The comparison table leaves out a specialty-car row. Our Private Client plan prices cars of $100,000 or more differently, and competitor pages never mention it.
+- The hub's Automatch paragraph no longer names the founder, and its who-pays cell now says "Ask the company" with a link to the review, replacing an unrecorded "no statement either way".
+- Recheck monthly.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
