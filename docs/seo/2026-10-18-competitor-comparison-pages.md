@@ -510,6 +510,15 @@ Before writing a competitor page, write the claim into its row first. The audit 
 - The hub's Automatch paragraph no longer names the founder, and its who-pays cell now says "Ask the company" with a link to the review, replacing an unrecorded "no statement either way".
 - Recheck monthly.
 
+## Update 2026-12-08: who pays car buying services
+
+`car-buying-service-who-pays.html` groups 23 companies by who pays them: dealers (Costco Auto Program, TrueCar and the programs it runs, CarGurus), buyers plus a dealer program (CarEdge), sellers (Carvana, CarMax), and buyers only (14 flat-fee services, us included). Every quote comes from an existing row, copied into `CMP-WP-01` to `28`. Most are December 7 reads. CarEdge's terms (October 18) and Experian's guide (November 15) are older, and the page says so. It's dated December 7 to match the "checked" date, like the extra-fees guide.
+
+- It makes no claims about AAA or Sam's Club being paid. Their rows only say TrueCar manages or operates their programs.
+- The questions page (section 1) and the hub's who-pays table now link it.
+- Cartelligent was read again by mistake on December 8 before the earlier terms note was found. Its terms bar automated use and crawling, so nothing from that read was used.
+- Recheck monthly.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
