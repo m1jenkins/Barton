@@ -151,8 +151,8 @@ test('marketing nav lists three sections, and every header leads to the plan car
       assert.match(header, /<a class="wz-btn wz-btn--forest wz-btn--sm" href="#plans" data-cta-location="header">Get started<\/a>/);
       continue;
     }
-    if (file === 'about.html') {
-      // About uses the homepage's header (2026-10-30), with Pricing and Get started leading to the homepage's plans.
+    if (file === 'about.html' || file === 'how-it-works.html') {
+      // About and How It Works use the homepage's header, with Pricing and Get started leading to the homepage's plans.
       const header = html.match(/<header class="site-header wz-header">([\s\S]*?)<\/header>/)?.[1] ?? '';
       const nav = header.match(/<nav class="wz-nav" aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1] ?? '';
       assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(([, href]) => href), ['/how-it-works.html', '/#plans', '/about.html']);

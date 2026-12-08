@@ -1,4 +1,4 @@
-/* Homepage and About page, Wise-style layout. Scoped to body.dr.wz so it outranks the shared .dr rules
+/* Homepage, About and How It Works pages, Wise-style layout. Scoped to body.dr.wz so it outranks the shared .dr rules
    in drive-right.css without editing that file (its hash is pinned on other pages). */
 
 .dr.wz {
@@ -327,7 +327,11 @@
 .dr.wz .wz-more span { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--wz-sign); color:var(--wz-on-sign); }
 
 .dr.wz .wz-notes-wrap { padding-top:0; }
-.dr.wz .wz-notes { display:grid; gap:16px; padding:32px; border-radius:24px; background:#fff; font-size:14px; line-height:21px; color:var(--wz-ink); }
+.dr.wz .wz-notes { display:grid; gap:24px; padding:32px; border-radius:24px; background:#fff; font-size:15px; line-height:24px; color:var(--wz-body); }
+.dr.wz .wz-notes > div + div { padding-top:24px; border-top:1px solid var(--wz-line); }
+.dr.wz .wz-notes h3 { margin:0 0 8px; font:600 18px/26px var(--wz-sans); color:var(--wz-ink); letter-spacing:-.01em; }
+.dr.wz .wz-notes p + p { margin-top:12px; }
+.dr.wz .wz-notes ul { display:grid; gap:8px; margin:0; padding-left:20px; }
 
 /* Footer */
 .dr.wz .site-footer.wz-footer { max-width:none; margin:0; padding:56px 0 40px; background:var(--wz-tint); border:0; color:var(--wz-navy); }

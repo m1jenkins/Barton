@@ -19,12 +19,19 @@ test('active server, browser, registry, visible cards and schema agree on the th
  for(const tier of NEW_CHECKOUT_TIERS)assert.equal(plans[tier].fee*100,SERVICE_TIERS[tier].amount);
  for(const file of ['index.html','how-it-works.html']) {
   const html=await read(file),doc=htmlDocument(html);
-  // The homepage is the only plans page since 2026-11-27, when schedule.html was retired behind a 301 to it. It carries
-  // all three cards, each with its own checkout: side by side on wide screens, stacked on phones with every included
-  // line showing (no swipe row, no arrows, no "What's included" fold), plus a free "Talk to Mason" band.
-  if(file==='index.html'){const ids=[...html.matchAll(/<article class="wz-plan[^"]*" id="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(ids,['full-service','concierge','private-client']);for(const id of ids)assert.match(html,new RegExp(`<ul class="wz-plan-list" role="list" id="${id}-includes">`));assert.match(html,/<div class="wz-plan-grid wz-plan-grid--three">/);assert.doesNotMatch(html,/wz-plan-row|wz-plan-more|wz-plan-nav|wz-plan-private|data-includes-toggle|data-plans-nav|See what’s included/);assert.equal((html.match(/class="wz-plan(?: [^"]*)?"/g)||[]).length,3);assert.deepEqual([...html.matchAll(/<article class="wz-plan[\s\S]*?<\/article>/g)].map(([card])=>card.match(/data-plan="([^"]+)"/)[1]),NEW_CHECKOUT_TIERS);assert.match(html,/<div class="wz-plan-band">[\s\S]*?data-open-inquiry data-cta-location="plans">Talk to Mason first<\/button>/);assert.doesNotMatch(html,/schedule\.html/);}
-  else assert.equal((html.match(/class="plan-card"/g)||[]).length,2);
-  // The January 15, 2027 price-rise notice on the homepage cards is the only place $495 may appear (owner, 2026-11-28).
+  // Both index.html and how-it-works.html carry all three plan cards, each with its own checkout: side by side on wide
+  // screens, stacked on phones with every included line showing (no swipe row, no arrows, no "What's included" fold),
+  // plus a free "Talk to Mason" band.
+  const ids=[...html.matchAll(/<article class="wz-plan[^"]*" id="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(ids,['full-service','concierge','private-client'],file);
+  for(const id of ids)assert.match(html,new RegExp(`<ul class="wz-plan-list" role="list" id="${id}-includes">`),file);
+  assert.match(html,/<div class="wz-plan-grid wz-plan-grid--three">/,file);
+  assert.doesNotMatch(html,/wz-plan-row|wz-plan-more|wz-plan-nav|wz-plan-private|data-includes-toggle|data-plans-nav|See what’s included/,file);
+  assert.equal((html.match(/class="wz-plan(?: [^"]*)?"/g)||[]).length,3,file);
+  assert.deepEqual([...html.matchAll(/<article class="wz-plan[\s\S]*?<\/article>/g)].map(([card])=>card.match(/data-plan="([^"]+)"/)[1]),NEW_CHECKOUT_TIERS,file);
+  assert.match(html,/<div class="wz-plan-band">[\s\S]*?data-open-inquiry data-cta-location="plans">Talk to Mason first<\/button>/,file);
+  assert.doesNotMatch(html,/schedule\.html/,file);
+  // The January 15, 2027 price-rise notice on the plan cards is the only place $495 may appear (owner, 2026-11-28).
   assert.doesNotMatch(html.replace(RISE_NOTICE,''),/data-(?:plan|service-tier)="consultation"|#service-consultation|\$495|\$195/);
   assert.match(doc.visibleText,/\$395/);assert.match(doc.visibleText,/\$695/);assert.match(doc.visibleText,/\$1,995/);
  }
