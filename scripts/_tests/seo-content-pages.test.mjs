@@ -34,7 +34,8 @@ test('service-intent pages publish current prices without retired or unapproved 
   assert.equal([...heroSection.matchAll(/class="wz-greviews-top"[^\n]*class="wz-google-g"/g)].length, 14);
   assert.doesNotMatch(heroSection, /former name|share\.google/);
   assert.doesNotMatch(heroSection, /data-quote-tool/);
-  assert.match(homepageHtml, /Dealers pay us nothing\./);
+  // Said in the FAQ since the fees lead paragraph was removed (owner request, 2026-12-08).
+  assert.match(homepageHtml, /Dealers and lenders pay us nothing\./);
   // The homepage no longer promises a reply time or carries the fee/competitor notes block (owner request, 2026-11-26).
   assert.doesNotMatch(homepageHtml, /reply within one business day|Competitor fees are each company/);
   assert.match(homepageHtml, /<dialog id="car-search-inquiry"/);
