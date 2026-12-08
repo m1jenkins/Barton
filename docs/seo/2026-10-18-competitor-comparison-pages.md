@@ -464,6 +464,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **On December 31, 2026:** remove the $699 sale figure (short answer is clean, but the cost section, table, FAQ and its `llms.txt` line carry it), then update the page's dates, sitemap `lastmod` and `CMP-EK-01`. Same day as the other CarEdge sale removals above.
 - Wired like the others: `competitorPages`, every Related line, blog card and ItemList (164), sitemap, `llms.txt`, inventory, claims and four exploratory query rows.
 
+## Update 2026-12-07 (night): CarGurus vs Carvana
+
+- **Page:** `/cargurus-vs-carvana.html`, titled "CarGurus vs Carvana (2026): Who Sells the Car, Price and Fees". A listings site against an online seller: who sells the car, haggling, the out-the-door total and shipping, returns and trade-ins, and who pays each. The Steer Me Right pitch is Pro for a used car.
+- **Sources:** `CMP-GV-01` to `08` are copies of `CMP-CG-01`, `CMP-CG-02` and `CMP-CV-01` to `06`, all read December 7, 2026. Recheck quarterly with the other CarGurus and Carvana pages (next review 2027-03-07).
+- Return terms on CarGurus are described only as the dealer's, since CarGurus says the dealer completes the sale. No absence claim about CarGurus returns.
+
 ## Update 2026-12-07 (night): source audit of the last five pages
 
 A second read checked every sentence on the CarBuy.ing, TrueCar, Costco vs TrueCar, CarGurus vs TrueCar and Fighting Chance pages, plus the new hub and refund-guide entries, against their `CMP-*` rows. Wording that went past a row was narrowed, not re-sourced:
