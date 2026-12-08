@@ -587,3 +587,8 @@ Before writing a competitor page, write the claim into its row first. The audit 
 - **December 31 list grew:** `caredge-vs-costco-auto-program.html` joins the CarEdge sale removals.
 - **Compare page edits during the measurement window:** listed under "Leave alone" in [the Gemini review](2026-12-06-gemini-ai-search-review.md).
 - **Still open:** whether the $395 and $695 plans negotiate leases (no lease claims until you say), and CarSaver's Walmart tie (only in 2018–2019 press, left out).
+
+## Update 2026-12-08: Chicago Auto Consulting review removed
+
+- **Owner decision (Mason, December 8, 2026):** Chicago Auto Consulting is too small and unknown to deserve a page, and a review only adds to its credibility. `/chicago-auto-consulting-vs-steer-me-right.html` is deleted and 301s to `/compare-car-buying-services.html` (`vercel.json`).
+- Every mention is gone too: the hub table row and profile, the cost, extra-fees and who-pays pages (now ten and 22 companies), the "dozen smaller services" lines on the CarEdge and Delivrd alternatives pages, the blog card and ItemList, every "More comparisons" list, `llms.txt`, the sitemap, the content inventory, the query map, and the four `chiautoconsulting.us` source-registry rows (the test fails on registered sources that no page links).

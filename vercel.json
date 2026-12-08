@@ -229,6 +229,11 @@
       "statusCode": 301
     },
     {
+      "source": "/chicago-auto-consulting-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
       "source": "/schedule",
       "destination": "/",
       "statusCode": 301
