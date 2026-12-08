@@ -304,6 +304,30 @@
 .dr.wz .wz-review--photo { padding:0; overflow:hidden; background:var(--wz-tint); }
 .dr.wz .wz-review--photo picture, .dr.wz .wz-review--photo img { display:block; width:100%; height:100%; object-fit:cover; }
 
+/* Follow on Reddit */
+.dr.wz .wz-reddit { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:48px 56px; align-items:center; }
+.dr.wz .wz-reddit-eyebrow { display:inline-flex; align-items:center; gap:10px; margin-bottom:14px; font-size:15px; line-height:22px; font-weight:600; color:var(--wz-ink); }
+.dr.wz .wz-reddit-eyebrow img { display:block; width:24px; height:24px; flex:none; }
+.dr.wz .wz-reddit-copy .wz-lead { margin:16px 0 28px; }
+.dr.wz .wz-reddit-card { display:flex; flex-direction:column; gap:16px; padding:28px; border-radius:24px; background:var(--wz-tint); box-sizing:border-box; }
+.dr.wz .wz-reddit-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; }
+.dr.wz .wz-reddit-sub { display:inline-block; padding:4px 10px; border:1px solid var(--wz-line); border-radius:6px; background:#fff; font-size:13px; line-height:18px; font-weight:600; color:var(--wz-ink); }
+.dr.wz .wz-reddit-label { font-size:14px; line-height:20px; color:var(--wz-body); }
+.dr.wz .wz-reddit-q { font:600 18px/26px var(--wz-sans); letter-spacing:-.01em; color:var(--wz-ink); }
+.dr.wz .wz-reddit-reply { display:flex; flex-direction:column; gap:12px; padding:20px; border:1px solid var(--wz-line); border-radius:16px; background:#fff; }
+.dr.wz .wz-reddit-author { display:flex; align-items:center; gap:10px; }
+.dr.wz .wz-reddit-author picture { display:block; flex:none; }
+.dr.wz .wz-reddit-author img { display:block; width:38px; height:38px; border-radius:50%; object-fit:cover; }
+.dr.wz .wz-reddit-author strong { display:block; font-size:14px; line-height:18px; font-weight:600; color:var(--wz-ink); }
+.dr.wz .wz-reddit-author small { display:block; font-size:13px; line-height:18px; color:var(--wz-body); }
+.dr.wz .wz-reddit-reply blockquote { display:grid; gap:10px; margin:0; }
+.dr.wz .wz-reddit-reply blockquote p { font-size:15px; line-height:24px; color:var(--wz-ink); }
+.dr.wz .wz-reddit-foot { display:flex; align-items:center; justify-content:flex-start; }
+.dr.wz .wz-reddit-link { display:inline-flex; align-items:center; gap:6px; color:var(--wz-navy); font:600 15px/22px var(--wz-sans); text-decoration:underline; text-underline-offset:4px; }
+.dr.wz .wz-reddit-link svg { width:16px; height:16px; transition:transform .15s ease; }
+.dr.wz .wz-reddit-link:hover { color:var(--wz-sign); }
+.dr.wz .wz-reddit-link:hover svg { transform:translateX(3px); }
+
 /* Closing band (Wise's "Take Wise everywhere you go") */
 .dr.wz .wz-band { position:relative; padding:64px 0; overflow:hidden; }
 .dr.wz .wz-band-bg { position:absolute; inset:0; }
@@ -377,6 +401,7 @@
   .dr.wz #pro .wz-split-photo { order:2; }
   .dr.wz .wz-footer-cols { grid-template-columns:1fr 1fr; }
   .dr.wz .wz-footer-cols #contact { grid-column:1 / -1; }
+  .dr.wz .wz-reddit { grid-template-columns:1fr; gap:32px; }
 }
 @media (max-width:760px) {
   .dr.wz .wz-header-row { height:64px; gap:12px; }
@@ -434,8 +459,11 @@
   .dr.wz .wz-notes { padding:20px; }
   .dr.wz .wz-sticky { display:grid; }
   .dr.wz .wz-stack { left:12px; bottom:12px; }
+  .dr.wz .wz-reddit-copy .wz-btn { width:100%; }
+  .dr.wz .wz-reddit-card { padding:20px; border-radius:20px; }
+  .dr.wz .wz-reddit-reply { padding:16px; }
 }
-@media (prefers-reduced-motion:reduce) { .dr.wz .wz-sticky, .dr.wz .wz-dir-list a svg, .dr.wz .wz-dir-all svg { transition:none; } .dr.wz .wz-dir-list a:hover svg, .dr.wz .wz-dir-all:hover svg { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .dr.wz .wz-sticky, .dr.wz .wz-dir-list a svg, .dr.wz .wz-dir-all svg, .dr.wz .wz-reddit-link svg { transition:none; } .dr.wz .wz-dir-list a:hover svg, .dr.wz .wz-dir-all:hover svg, .dr.wz .wz-reddit-link:hover svg { transform:none; } }
 .dr.wz .wz-header-actions .wz-btn { white-space:nowrap; }
 @media (max-width:420px) {
   .dr.wz .site-header .wordmark { font-size:20px; }
