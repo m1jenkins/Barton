@@ -280,3 +280,20 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sources (`CMP-EC-01` to `04`):** the same December 7 browser reads as `CMP-TC-01`/`02` (CarEdge pricing, including the client-rendered sale, and dealer pricing) and `CMP-CC-01`/`02` (Costco Auto Program homepage and privacy policy). No new site reads.
 - **On December 31, 2026:** remove the $699 sale figure from this page (short answer, cost section and table) and its `llms.txt` line, and update the page's dates, sitemap `lastmod` and `CMP-EC-01`. Same day as the other CarEdge sale removals above.
 - **Monthly recheck:** CarEdge's fee, refund rule and dealer plan line; Costco's "do not negotiate" and participation-fee lines. Our $395 and $695 on the page are covered by the January 15 find-and-replace.
+
+## Update 2026-12-07 (night): PenFed vs Navy Federal car buying service
+
+- **Page:** `/penfed-vs-navy-federal-car-buying-service.html`, titled "PenFed vs Navy Federal Car Buying Service: Both Run on TrueCar". In `competitorPages`; the programs roundup's PenFed perk line and every competitor page's Related line link it. "penfed car buying service" stays mapped to the programs roundup.
+- **Sources (`CMP-PN-01` to `03`):** PenFed's car buying service page, read in a browser December 7 (penfed.org returns 403 to plain fetches; it has no website terms page and its robots.txt allows `/auto`), and the same December 7 reads as `CMP-NF-01` (Navy Federal) and `CMP-NF-02` (TrueCar's September 2025 10-Q). Rates, average-savings figures and bonus or reimbursement amounts aren't repeated. PenFed's page doesn't say whether TrueCar pays PenFed, so the page says so.
+- **Quarterly recheck:** PenFed's TrueCar line, rate-discount fine print and 60-day rule; Navy Federal's compensation line and military package; TrueCar's dealer-fee sentence when a newer 10-Q or 10-K is out. Our $395 and $695 are covered by the January 15 find-and-replace.
+- **TrueCar's filings:** TrueCar completed a merger in January 2026 (8-K filed January 22, 2026, after a Form 25 delisting notice on January 21) and no longer files reports, so the September 2025 10-Q stays its latest public account. `caredge-vs-truecar.html` already says so.
+- **Query map value:** the CarGurus and PenFed vs Navy Federal rows use a new `release_constraint` value, `competitor_facts_rechecked_quarterly`, matching their quarterly recheck here.
+
+## For Mason: decisions and notes from December 7, 2026
+
+- **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). If you want either covered, read their pages yourself and say so.
+- **CarGurus:** its terms bar systematic automated extraction except under the Robots Exclusion Protocol (`/about/` isn't disallowed), and say Site Content may not be reproduced or publicly displayed except as they allow. The page uses short attributed quotes like every page in this family. Pull it if you read the terms differently.
+- **Rolo Rides:** a small Austin competitor whose review names its founder, Andrew Eder, from his own FAQ. Pull it if you'd rather not run it.
+- **December 31 list grew:** `caredge-vs-costco-auto-program.html` joins the CarEdge sale removals.
+- **Compare page edits during the measurement window:** listed under "Leave alone" in [the Gemini review](2026-12-06-gemini-ai-search-review.md).
+- **Still open:** whether the $395 and $695 plans negotiate leases (no lease claims until you say), and CarSaver's Walmart tie (only in 2018–2019 press, left out).
