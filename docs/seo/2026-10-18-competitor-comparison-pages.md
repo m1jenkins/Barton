@@ -323,6 +323,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Grew to ten services the same night:** Car Concierge Pro was added under "Non-refundable early" and to the table (`CMP-RF-13` to `15`, copies of `CMP-CX-05`, `CMP-CX-03` and `CMP-CX-02`: bylaws, refund policy and terms). The title is now "Car Buying Service Refund Policies: 10 Services Compared", and the "nine" lines on the blog card, `llms.txt`, the questions, cost and concierge pages now say ten.
 - **Grew to 11 services the same night:** Car Haggle Helper was added under "A refund tied to the result" and to the table (`CMP-RF-16`, a copy of `CMP-HH-01`). The title is now "Car Buying Service Refund Policies: 11 Services Compared", and the blog card, `llms.txt`, the questions, cost and concierge pages say 11.
 - **Grew to 12 services the same night:** Car Buying Buddy was added under "Most of the fee due when you get the car" and to the table (`CMP-RF-17`, a copy of `CMP-BB-01`). The title is now "Car Buying Service Refund Policies: 12 Services Compared", and the description, short answer, FAQ, `llms.txt`, the questions, cost and concierge pages now say 12.
+- **Grew to 13 services the same night:** Real Deal Coach was added under "Non-refundable early" and to the table (`CMP-RF-18`, a copy of `CMP-RD-02`). The short answer no longer names Car Buying Buddy twice. The title, description, short answer, FAQ, `llms.txt`, the questions, cost and concierge pages now say 13.
 - **Monthly recheck:** every refund line in the table, with the brand pages they copy. If any brand page's refund wording changes, change this page the same day. Our $395 and $695 are covered by the January 15 find-and-replace, and the CarEdge $699 sale isn't on this page.
 
 ## Update 2026-12-07 (night): Delivrd vs Authority Auto
@@ -390,6 +391,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Terms check:** robots.txt allows all but `/api/`. The site is one page (its sitemap lists only the home page) with no terms, privacy or refund page.
 - **Sources (`CMP-CH-01`, `CMP-HUB-31`):** the packages and FAQ, with the FAQ answers expanded in the browser: the three fees and what each includes, the $395 credit on upgrade, transport and inspections at cost, Stripe checkout, new, used, CPO and leases, out-of-state sourcing, no dealer pay. Left out: the founder's name, the market and junk-fee statistics, and the hours claim.
 - **Monthly recheck:** the three fees, the upgrade credit and whether a refund policy has appeared.
+
+## Update 2026-12-07 (night): Real Deal Coach review
+
+- **Page:** `/real-deal-coach-vs-steer-me-right.html`, titled "Real Deal Coach Review: $299 to $799 vs Steer Me Right". Real Deal Coach (realdealcoach.com, Gulf Coast Ventures LLC in Florida, nationwide) sells $299 coaching where you get the quotes, $699 negotiation and $799 negotiation with a trade-in. In `competitorPages`; the hub has an entry and a table row after Chicago Auto Consulting, every competitor page's Related line links it, the cost page's flat-fee model names it, and the refund guide (now 13 services) lists it under "Non-refundable early".
+- **Terms check:** robots.txt allows all. Its terms of use (last updated January 3, 2026) were read first; they bar copying its content and tools without permission but say nothing about automated reading, so the page quotes one short line and paraphrases the rest. Its FAQ page shows only question titles, so nothing comes from it.
+- **Sources (`CMP-RD-01`, `02`, `CMP-HUB-32`, `CMP-RF-18`):** the home page (four options and what the VIP plans do) and the terms (fees due at booking, consulting time non-refundable once a session starts, unused services case by case, no guarantees, not a dealer or broker). It doesn't say whether it handles used cars, so the hub's car cell says "Not specified". Left out: the savings average, satisfaction claims, testimonials and years in the business.
+- **Monthly recheck:** the four prices, the refund terms and the terms' "Last Updated" date.
 
 ## For Mason: decisions and notes from December 7, 2026
 
