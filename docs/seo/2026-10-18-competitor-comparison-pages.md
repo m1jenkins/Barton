@@ -493,6 +493,14 @@ Four read-only passes checked every competitor sentence on the other 38 pages fi
 
 Before writing a competitor page, write the claim into its row first. The audit brief is reusable: read the page body, check each competitor sentence against `claim_scope` and `notes`, flag anything past them.
 
+## Update 2026-12-08: car buying service extra fees
+
+`car-buying-service-extra-fees.html` lists what eleven services charge beyond the headline fee: change fees, trade-in add-ons, surcharges for scarce or pricey cars, inspections and shipping, and extra vehicles. Every figure comes from an existing December 7 read, copied into `CMP-XF-01` to `13` (CarEdge's pricing page was first read November 30). The page is dated December 7, the day of those reads, because the comparison test ties the page date to the "checked" date.
+
+- It leaves out any "one price whatever the car costs" line, since Private Client prices cars of $100,000 or more differently and competitor pages never mention it.
+- **On December 31, 2026:** remove CarEdge's $699 sale price from the CarEdge paragraph and table row, and from the page's `llms.txt` line.
+- Recheck monthly with the other December 7 rows. The query-map rows target "car buying service hidden fees", "extra fees" and trade-in fee searches.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
