@@ -172,3 +172,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sam's Club not built:** samsclub.com and help.samsclub.com returned 403 or a bot check, in scripts and in the browser, so there was nothing first-hand to quote. TrueCar's 10-Q naming Sam's Club as a partner is already on `caredge-vs-truecar.html`. Revisit if its pages become readable.
 - **Wiring:** both are in `competitorPages`, so every competitor page links them (Related lines); the hub links them from its Costco section and its USAA FAQ. Resources cards and ItemList (now 125 entries), sitemap, `llms.txt`, inventory, query-map (`SEO-2026-12-07-CMP`) and `COMPARISON-PAGES-2026-10-18` updated. `AGENTS.md` now points at the test's page lists instead of repeating them.
 - **Measure** with the December 27 pull, alongside the three pages above.
+
+## Update 2026-12-07 (night): Authority Auto review
+
+`/authority-auto-vs-steer-me-right.html` ("Authority Auto Review (2026): Fees, Deal Review, Who Pays") owns authority auto reviews, fee, free deal review and alternatives. It was the one service on the hub with sources but no page of its own.
+
+- **Sources** (`CMP-AU-01` to `06`): About, Full Service, Free Car Deal Review, Beat the Dealer Yourself, Make a Payment and FAQ pages, read in a browser on December 7. Full Service is quoted by phone; the payment page asks for a "$200 up front fee" once you are ready to hire it, then a balance. The deal review page says it splits the improvement (its own example: $2,000 better, $1,000 fee), while the FAQ calls it "a percentage of what we save you, up to $2,000"; the page quotes both and tells readers to ask which applies. Packages are $200, $300 and $500. It says it never accepts dealer commissions.
+- **Not on the pages read** (11, including the homepage, contact and testimonials, scanned for prices, refund and cancel): a Full Service price and any refund or cancellation terms. Its Terms of Use (`/full-service-0-0`) cover website use only. The page says so and tells readers to get both in writing; recheck each quarter in case they appear.
+- **Broker wording:** its page titles say "Full Service Car Brokers", "Car Lease Brokers" and "Auto Broker Specialists", but its FAQ answers "Is Authority Auto a broker?" with "No." The page reports both without guessing why.
+- **Not repeated:** deals-negotiated and total-savings figures, testimonials and the media and Edmunds endorsements its pages cite.
+- **Wiring** as for the pages above: `competitorPages`, Related lines on every comparison page, a hub link from its Authority Auto section, Resources card and ItemList (126 entries), sitemap, `llms.txt`, inventory, query-map and `COMPARISON-PAGES-2026-10-18`.
