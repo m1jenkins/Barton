@@ -161,7 +161,7 @@ ${market.mapSvg ? `<figure class="market-map">\n${market.mapSvg}<figcaption>${ma
 <h2 id="faq">Common questions</h2>
 ${faq([
     ...market.faq,
-    [`How much does a car buying service cost in ${market.name}?`, `Steer Me Right charges the same flat fee everywhere: $395 for one model or $695 for up to three. Most services where a person negotiates for you charge $999 or more, by their own published prices; see <a href="/compare-car-buying-services.html">car buying services compared</a>.`],
+    [`How much does a car buying service cost in ${market.name}?`, `Steer Me Right charges the same flat fee everywhere: $395 for one model or $695 for up to three. Several services where a person negotiates for you charge $999 or more, by their own published prices, and <a href="/compare-car-buying-services.html">car buying services compared</a> lists each fee.`],
     ['Do dealers pay you?', 'No. Dealers and lenders pay us nothing. You’re the only one we work for.'],
     ['What if I change my mind?', 'Cancel before negotiations begin and you get a full refund. During negotiations, refund eligibility depends on the work already done. Read the <a href="/policy.html#refund-policy">refund policy</a>.'],
   ])}
