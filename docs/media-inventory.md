@@ -78,6 +78,18 @@ JPEG fallback: `mason-headshot-1200.jpg` — 1200×1600, 222,580 bytes (mozjpeg 
 
 Avatar, added 2026-10-07 for the homepage “Talk to Mason first” button: a square face crop of `mason-headshot-1200.jpg` (left 90, top 390, 740×740), resized to 96×96 with `sharp`. No retouching; metadata is not written. `assets/buying/mason-avatar-96.avif` (AVIF quality 58, 1,770 bytes) and `assets/buying/mason-avatar-96.webp` (WebP quality 80, 2,270 bytes).
 
+### Founder park cutout and avatar
+
+Owner-supplied photos of Mason (`Mason1.HEIC` and cropped `mason_close.HEIC`), provided on 2026-12-07 to vary Mason’s portraits across the homepage alongside the existing mountain selfie. Background removal for the waist-up cutout combined macOS Vision foreground instance and person segmentation masks; metadata (EXIF, XMP, ICC) is stripped from all derivatives.
+
+| Width | AVIF bytes | WebP bytes |
+|---|---:|---:|
+| 480×640 | `mason-cutout-480.avif` — 19,015 | `mason-cutout-480.webp` — 31,310 |
+| 800×1067 | `mason-cutout-800.avif` — 37,799 | `mason-cutout-800.webp` — 61,452 |
+| 1200×1600 | `mason-cutout-1200.avif` — 65,282 | `mason-cutout-1200.webp` — 103,588 |
+
+Park close-up avatar (centered 840×840 face crop of `mason_close.HEIC`, resized to 160×160 for retina 56×56 display in the homepage “Not sure which plan you need?” band): `assets/buying/mason-park-avatar-160.avif` (2,730 bytes) and `assets/buying/mason-park-avatar-160.webp` (4,670 bytes). All files are under `assets/buying/`.
+
 ### Search review panel
 
 Selected by the owner in the 2026-10-01 photo review: a white Mercedes-Benz E-Class outdoors, photographed by Muhammet Raşit Kaplan. Source: [Pexels photo 17233277](https://www.pexels.com/photo/white-mercedes-e-class-17233277/), downloaded from Pexels at 5086×3391 (1,751,019 bytes). The [Pexels license](https://www.pexels.com/license/) permits free website use and modifications; attribution is optional. This is decorative stock imagery, with no statement of brand endorsement.

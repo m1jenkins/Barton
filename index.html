@@ -280,7 +280,7 @@
     <script defer src="accessibility.js"></script>
     <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
     <link rel="stylesheet" href="/buying/inquiry.css?v=871fcd8e9289">
-    <link rel="stylesheet" href="/buying/home-wise.css?v=99455978e004">
+    <link rel="stylesheet" href="/buying/home-wise.css?v=69cfd91ca950">
     <script>
       // Logo intro: the Miata drives in on the first page of a visit (logo-motion.js). Without it, the logo shows after 2.5s.
       try { if (!sessionStorage.getItem('dr-logo-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) { document.documentElement.classList.add('logo-intro'); window.driveRightLogoFallback = setTimeout(() => document.documentElement.classList.remove('logo-intro'), 2500); } } catch {}
@@ -517,7 +517,7 @@
         </article>
       </div>
       <div class="wz-plan-band">
-        <img src="/assets/buying/mason-avatar-96.webp" alt="Mason, founder of Steer Me Right, smiling outdoors" width="56" height="56">
+        <picture><source type="image/avif" srcset="/assets/buying/mason-park-avatar-160.avif"><img src="/assets/buying/mason-park-avatar-160.webp" alt="Mason, founder of Steer Me Right, smiling outdoors in a dark overshirt" width="56" height="56" loading="lazy" decoding="async"></picture>
         <div class="wz-plan-band-text">
           <h3>Not sure which plan you need?</h3>
           <p>Tell us your situation and we’ll tell you which plan fits.</p>
@@ -593,8 +593,8 @@
 
   <section class="wz-section" aria-labelledby="side-title">
     <div class="wz-wrap wz-split">
-      <figure class="wz-split-photo">
-        <picture><source type="image/avif" srcset="/assets/buying/mason-headshot-480.avif 480w, /assets/buying/mason-headshot-800.avif 800w" sizes="(max-width: 760px) calc(100vw - 32px), 480px"><source type="image/webp" srcset="/assets/buying/mason-headshot-480.webp 480w, /assets/buying/mason-headshot-800.webp 800w" sizes="(max-width: 760px) calc(100vw - 32px), 480px"><img src="/assets/buying/mason-headshot-1200.jpg" alt="Mason, founder of Steer Me Right" width="1200" height="1600" loading="lazy" decoding="async"></picture>
+      <figure class="wz-split-photo wz-split-photo--cutout">
+        <picture><source type="image/avif" srcset="/assets/buying/mason-cutout-480.avif 480w, /assets/buying/mason-cutout-800.avif 800w, /assets/buying/mason-cutout-1200.avif 1200w" sizes="(max-width: 760px) calc(100vw - 32px), 480px"><source type="image/webp" srcset="/assets/buying/mason-cutout-480.webp 480w, /assets/buying/mason-cutout-800.webp 800w, /assets/buying/mason-cutout-1200.webp 1200w" sizes="(max-width: 760px) calc(100vw - 32px), 480px"><img src="/assets/buying/mason-cutout-800.webp" alt="Mason, founder of Steer Me Right, smiling in a dark overshirt and white tee" width="1200" height="1600" loading="lazy" decoding="async"></picture>
         <figcaption class="wz-float-pill wz-float-pill--low"><span class="wz-float-pill-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><span><strong>Mason</strong><small>Founder and lead advisor</small></span></figcaption>
       </figure>
       <div class="wz-split-copy">
