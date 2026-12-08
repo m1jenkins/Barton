@@ -75,6 +75,7 @@ Every price guide has a "What Reddit says" section after the review scores, buil
 3. **Incentives expire.** The 0% offer ended November 16 in most regions and the rest end November 30, 2026. The page needs a refresh in the first days of each month or it will show dead offers.
 4. **Figures read through a page summary, not line by line**: the add-on examples (CarEdge dealer page) and the Raptor R markup reports (Ford Raptor Forum). The page states them loosely for that reason. Open both before tightening the wording.
 5. **Listings connector quota.** Every call returned "Monthly API quota exhausted" on November 15, with a reset around December 1. No connector data is on this page, and a paid car search before the reset will hit the same error.
+6. **CarWhere's terms (found December 7, 2026).** CarWhere's Terms of Service (last updated October 17, 2026, section 6a) bar AI systems and scripts from systematically reading the site, bar republishing its data or using it "in or for a competing product or service", and claim liquidated damages per record. CarWhere now sells a $1,000 concierge, so it competes with us. 43 root pages cite CarWhere figures (about 128 `source-registry.csv` rows, retrieved November 15 to December 6). Nothing was removed. Until you decide (keep and accept the risk, ask CarWhere for permission, or swap the figures for other sources), add no new CarWhere reads, and drop CarWhere figures when a page is next refreshed if another source covers them.
 
 ## Toyota RAV4 (added November 15, 2026)
 
