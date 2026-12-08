@@ -84,14 +84,57 @@ From the [December 2 version](https://developers.google.com/search/docs/fundamen
 
 ### Leave alone
 
-- New price, vs, city or competitor pages: still gated on the Dec 13–27 re-measure.
+- New price, vs, city or competitor pages: still gated on the Dec 13–27 re-measure, except trucks. Mason lifted the hold for truck pages on December 6, with the guides Google isn't showing (below) to be worked out first. The Ford Maverick price guide was built the same evening; its problems and hybrid pages wait on open items in the vehicle price pages doc.
 - The compare page's title and copy: retitled Nov 25 and measured from Nov 26. It already lists Steer Me Right first; the omission comes from missing outside evidence, not the page.
   - **Changed December 7, 2026 at the owner's request (more competitor pages):** the title is unchanged, but the body gained an "Other programs and platforms" list (Sam's Club, CarSaver, Capital One, Carvana and CarMax, CarBargains, Vroom), a link to the questions guide, a Rolo Rides entry and table row, a CarGurus item in the platforms list, a CarEdge vs Costco link in the Costco entry, a Delivrd vs Car Pal link in the Car Pal entry, and a longer trademark line. Count these when reading the Dec 13–27 re-measure.
 - `ads.txt` and `apple-app-site-association` 404s.
 
 ## Bing
 
-Pending: Bing Webmaster Tools site scan, started December 6. Bing feeds Copilot and part of ChatGPT search.
+Read in the built-in browser on December 6, 2026, signed in as the owner. Read only, apart from one Live URL test; nothing was submitted or changed. Bing feeds Copilot and part of ChatGPT search.
+
+| Report | What it showed | Tag |
+|---|---|---|
+| Property | `https://steermeright.com/`, imported from Search Console on December 4 (step 8 in the [brand search doc](2026-11-07-brand-search-visibility.md)). It covers the `www` URLs the site serves (URL Inspection accepts them). `www.driverightcarbuying.com` is also in the account | OBSERVED |
+| Search Performance | "Please check back in 48 hours" on both properties: no clicks, queries or pages yet. Bing gives no date; if it is still empty around December 13, find out why | OBSERVED |
+| Site scan (Dec 6, 150 pages) | 0 errors, 78 warnings, all "Alt attribute for images is missing". Exactly 78 root pages contain `alt=""`, on decorative make logos and plan icons, which the [alt-text rules](2026-12-03-titles-descriptions-alt.md) require. Bing counts an empty alt as missing. No action | OBSERVED |
+| URL Inspection, 9 pages sampled | "Indexed successfully": homepage, `compare-car-buying-services.html`, RAV4 price, RAV4 vs CR-V, F-150 hybrid vs gas, Ranger problems, Denver, the used-EV guide. Bing's stored copies of the two RAV4 pages still carry the title and description errors fixed on December 3; a Live URL test of RAV4 vs CR-V shows them gone, so a recrawl clears them | OBSERVED |
+| `car-buying-service-results.html` | "URL cannot appear on Bing": discovered December 6, crawl attempted at 15:52 with "Indexing allowed? No". The live page, fetched as a browser and as Bingbot, returns 200 with `index, follow` and no `X-Robots-Tag`. Vercel created that commit's production deploy at 15:51:52 (all times Mountain), and the IndexNow ping went out at 15:52, so Bing probably fetched the page before it was live. Re-run `npm run indexnow` now that it is | OBSERVED / HYPOTHESIS for the cause |
+| Sitemaps | `sitemap.xml` submitted December 4, success, 122 URLs discovered (the live file now has 124) | OBSERVED |
+| IndexNow | Submissions arriving (source "Self", December 6 at 15:52): `npm run indexnow` works, but run it only once the deploy is READY | OBSERVED |
+| AI Performance | 0 Copilot citations, September 6 to December 5. The [AI answer baseline](2026-12-06-ai-answer-baseline.md) saw Copilot Search name us the same day, so the report probably lags a new property | OBSERVED / HYPOTHESIS |
+| Recommendations, Site Explorer, Backlinks | "No data available". The steermeright.com dashboard shows no Top Recommendations card; the "not enough inbound links" banner seen at first came with findapumptech.com's numbers, another property in the same account | OBSERVED |
+
+Vercel shows bing.com sent 10 visitors from November 6 to December 6 (google.com 183).
+
+**Keyword Research.** Bing impressions, all countries, September 6 to December 3. Car-model long-tail terms ("ford f-150 price", "f150 hybrid vs gas") return "not enough data", so only broad terms have numbers. The tool rate-limits after a few lookups. [OBSERVED]
+
+| Keyword | Impressions (US) | Related terms |
+|---|---|---|
+| car buying service | 142 (112) | penfed 339, aaa 281, usaa 258, navy federal 257, costco 25 (each "… car buying service") |
+| car broker | 341 (157) | |
+| costco auto program | 15.6K (15.4K) | costco auto 3.8K, costco auto buying program 2.9K, costco car buying 2.7K, costcoauto.com 1.3K, costco car buying program 1.1K, costco auto program website 987, … login 489. "costco auto program review" and "is costco auto program worth it": not enough data |
+| caredge | 7.2K (7K) | |
+| truecar | 41.1K (39.3K) | navigational |
+| new car deals | 28.7K (17.6K) | deals on new cars 6.5K, best new car deals 1.9K, new car deals near me 1.6K |
+| best compact suv | 1K (815) | compact suv 2.6K, best small suv 2.2K, small suv 1.9K |
+
+What it says:
+
+- **Membership car-buying programs get more searches than "car buying service", but most are navigational.** The Costco terms are mostly people heading to Costco's own site (costcoauto.com, "website", "login"), and the evaluation terms are too small for Bing to count. USAA is smaller but better matched: "usaa car buying service" (256 US) finds a program that ended in 2020 (TrueCar's 10-Q, already in the [competitor doc](2026-10-18-competitor-comparison-pages.md)), and every top result is a "what to use instead" page (CarEdge, CarWhere, The Military Wallet). PenFed, AAA and Navy Federal each draw about as much. A USAA-alternatives page is the strongest new-page candidate Bing shows; a Costco page is second. Both are competitor pages, so they wait for the December 13–27 re-measure and follow the competitor rules (never "broker", dated `CMP-*` rows). [OBSERVED / HYPOTHESIS for intent]
+- **Deal searches are large, and the site captures almost none of them.** `new-car-deals-this-month.html` is the second most-viewed page in Vercel (81 visitors, November 6 to December 6), but only 1 came from Google and 2 from Bing, Yahoo, DuckDuckGo or ChatGPT combined; the rest arrived with no referrer. Both deal pages are on December. [OBSERVED]
+
+## Price guides Google isn't showing
+
+Read in Search Console on December 6, 2026 (Performance, November 5 to December 4, unfiltered Pages table; URL Inspection). Mason asked why the Tundra and Ram guides get almost nothing while the F-150 and Tacoma lead.
+
+- **Three of the 22 guides are invisible, not only trucks:** Tundra 1 impression (position 100), Ram 1500 2, Elantra 1. F-150 has 795, Tacoma 726, and the other seven guides from the same November 18 batch 189 to 480. [OBSERVED]
+- **Nothing on our side separates them** from the Ranger and Colorado guides, launched within ten minutes of them in that batch: same `index, follow`, self canonical (Google's chosen canonical is the page itself), title and description pattern, H1, fifteen sections, word count and JSON-LD; same day into `sitemap.xml` and `llms.txt`; as many internal links at launch (Tundra and Ram 6 each, Ranger 5, Colorado 4) and now (10 each, against 9). Google's render failed to load 25 of 43 resources on Ram and 22 of 42 on Colorado (trackers, fonts and images), so that is normal. No other page of ours ranks for their searches either: all Tundra queries together gave the site 43 impressions at position 79, all Ram 1500 queries 64 at 83. [OBSERVED]
+- **What the three share:** each was crawled once within two days of launch (Tundra and Ram November 19, Elantra November 20) and never again, and Google still holds that launch HTML (title "… Price: MSRP, Discounts and What to Pay | Steer Me Right"). The ranking guides checked were crawled again later: Colorado November 22, F-150 December 5, Ranger December 6. The missing recrawl may follow from Google not valuing the page rather than cause it. [OBSERVED / HYPOTHESIS]
+- **Ruled out as causes:** the homepage "Car prices" tab (added November 25, after the F-150 and Tacoma were already ranking; the Sierra, which is in it, had zero impressions November 23–30) and the F-150 guide's direct link to Ram (in place when Google crawled Ram; the November 22 comparison-pages commit swapped it for the F-150 vs Ram page). [OBSERVED]
+- **The November 23 drop was not the new layout.** The price guides together fell from about 800–900 impressions a day at position ~24 (November 21–22) to 259 at ~62 on November 23, the day after `351e63b` (less text, logos, a pick card, a rivals chart) went live at 2:33 PM Mountain on November 22. Google's crawl log (Crawl stats, HTML examples) shows most of the guides that dropped had not been fetched since before that deploy, so Google was still ranking their old layout: Corolla (485 → 73 impressions, November 20–22 against 23–25; last fetched November 20), CX-5 (208 → 18; November 19), RAV4 (200 → 77; 5:25 AM November 22), Forester, Camry, Sportage and Civic (November 20–21). Of the guides fetched after the deploy, Sierra (5:02 PM) went to zero and Tucson fell, but Tacoma (fetched November 23) held. Pages other than price guides fell too that day (365 → 238). The drop came from Google's side, and going back to the old layout would not undo it. They are back to about 520 a day at ~44. [OBSERVED] Mason decided on December 6 to keep the current layout: no revert, no split test.
+- **Scale:** even the leaders are small: F-150 6 clicks, Tacoma 4, Sierra 0. About a third of the F-150's and Tacoma's impressions by November 25 came from AI features ([traffic review](2026-11-27-search-console-traffic-review.md)).
+- **Next, as tests:** request indexing for the three in Search Console (Mason's say), add them to the homepage "Car prices" tab, and link the full-size truck guides to each other directly. Read their impressions again around December 20.
 
 ## Re-measure
 

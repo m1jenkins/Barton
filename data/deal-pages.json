@@ -20,10 +20,10 @@
     },
     {
       "id": "few",
-      "count": 8,
+      "count": 9,
       "min": 3,
       "heading": "A few percent under: 3% to 5%",
-      "intro": "Cars, crossovers and the Ranger, five of them with a hybrid on the pick. A fair deal here takes roughly $1,050 to $1,750 off a $35,000 car. Hyundai, Kia and Nissan add manufacturer money this month: see <a href=\"/new-car-deals-this-month.html\">new-car deals this month</a>."
+      "intro": "Cars, crossovers, the Ranger and the Maverick, six of them with a hybrid on the pick. A fair deal here takes roughly $1,050 to $1,750 off a $35,000 car. Hyundai, Kia and Nissan add manufacturer money this month: see <a href=\"/new-car-deals-this-month.html\">new-car deals this month</a>."
     },
     {
       "id": "near",
@@ -98,6 +98,11 @@
       "brand": "Ford", "segment": "Pickups", "payRow": 0, "prices": ["VEH-RANGER-07", "VEH-RANGER-09"],
       "line": "Edmunds puts the average buyer about $1,362 under MSRP before Ford’s cash, and Ford carries 112 days of supply against 87 for the industry.",
       "needs": ["about $1,362 under MSRP before cash", "112 days of supply for the brand in October against 87 for the industry"]
+    },
+    "ford-maverick": {
+      "brand": "Ford", "segment": "Pickups", "payRow": 1, "prices": ["VEH-MAVERICK-12", "VEH-MAVERICK-16"],
+      "line": "Edmunds’ Colorado prices run 4.2–4.5% under sticker on a 2027 XLT or Lariat, and CarWhere’s seven verified buyers paid a median 8.1% under before rebates.",
+      "needs": ["run 4.2–4.5% under", "paid a median 8.1% under"]
     },
     "toyota-corolla": {
       "brand": "Toyota", "segment": "Cars", "payRow": 1, "prices": ["VEH-COROLLA-11", "VEH-COROLLA-17"],
@@ -374,7 +379,9 @@
       { "id": "VEH-DEAL-61", "from": "VEH-ROGUE-11" },
       { "id": "VEH-DEAL-62", "from": "VEH-ROGUE-17" },
       { "id": "VEH-DEAL-63", "from": "VEH-ROGUE-12" },
-      { "id": "VEH-DEAL-64", "from": "VEH-ROGUE-09" }
+      { "id": "VEH-DEAL-64", "from": "VEH-ROGUE-09" },
+      { "id": "VEH-DEAL-65", "from": "VEH-MAVERICK-12" },
+      { "id": "VEH-DEAL-66", "from": "VEH-MAVERICK-16" }
     ],
     "deals": [
       { "id": "VEH-INC-01", "from": "VEH-F150-03" },

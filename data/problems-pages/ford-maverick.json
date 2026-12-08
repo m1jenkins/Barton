@@ -1,0 +1,277 @@
+{
+  "key": "ford-maverick",
+  "name": "Ford Maverick",
+  "status": "stub",
+  "short": "Maverick",
+  "make": "Ford",
+  "firstSold": 2022,
+  "nhtsa": {
+    "make": "FORD",
+    "years": [
+      2016,
+      2026
+    ],
+    "listings": [
+      "MAVERICK",
+      "MAVERICK HEV"
+    ],
+    "models": [
+      "MAVERICK"
+    ],
+    "recallModels": [
+      "MAVERICK"
+    ],
+    "investigationTerms": [
+      "Maverick"
+    ],
+    "readOn": "2026-12-06",
+    "byYear": {
+      "2016": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2017": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2018": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2019": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2020": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2021": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": []
+      },
+      "2022": {
+        "complaints": 620,
+        "crashes": 15,
+        "fires": 5,
+        "components": {
+          "ELECTRICAL SYSTEM": 201,
+          "POWER TRAIN": 181,
+          "ENGINE": 165,
+          "SERVICE BRAKES": 109,
+          "UNKNOWN OR OTHER": 69,
+          "FORWARD COLLISION AVOIDANCE": 28,
+          "VEHICLE SPEED CONTROL": 27,
+          "FUEL/PROPULSION SYSTEM": 25,
+          "AIR BAGS": 24,
+          "STRUCTURE": 21,
+          "STEERING": 20,
+          "SUSPENSION": 20,
+          "EXTERIOR LIGHTING": 16,
+          "BACK OVER PREVENTION": 14,
+          "LANE DEPARTURE": 6,
+          "SEAT BELTS": 6,
+          "WHEELS": 5,
+          "VISIBILITY": 4,
+          "SEATS": 3,
+          "TIRES": 2,
+          "FIRERELATED": 1,
+          "LATCHES/LOCKS/LINKAGES": 1
+        },
+        "recalls": [
+          "21V-976",
+          "21V-979",
+          "22V-193",
+          "22V-484",
+          "22V-594",
+          "22V-730",
+          "23V-380",
+          "23V-848",
+          "24V-140",
+          "24V-267",
+          "24V-293",
+          "24V-330",
+          "24V-590",
+          "24V-684",
+          "25V-019",
+          "25V-094",
+          "25V-095",
+          "25V-123",
+          "25V-124",
+          "25V-127",
+          "25V-132",
+          "25V-133",
+          "25V-158",
+          "25V-345",
+          "25V-442",
+          "25V-685",
+          "26V-104",
+          "26V-340"
+        ]
+      },
+      "2023": {
+        "complaints": 354,
+        "crashes": 12,
+        "fires": 1,
+        "components": {
+          "POWER TRAIN": 134,
+          "ELECTRICAL SYSTEM": 100,
+          "ENGINE": 86,
+          "UNKNOWN OR OTHER": 52,
+          "SERVICE BRAKES": 39,
+          "FORWARD COLLISION AVOIDANCE": 35,
+          "VEHICLE SPEED CONTROL": 32,
+          "FUEL/PROPULSION SYSTEM": 19,
+          "SUSPENSION": 19,
+          "BACK OVER PREVENTION": 15,
+          "VISIBILITY": 14,
+          "STRUCTURE": 13,
+          "STEERING": 12,
+          "EXTERIOR LIGHTING": 11,
+          "LANE DEPARTURE": 5,
+          "WHEELS": 5,
+          "AIR BAGS": 4,
+          "SEATS": 4,
+          "TIRES": 4,
+          "SEAT BELTS": 2,
+          "EQUIPMENT": 1,
+          "FIRERELATED": 1,
+          "LATCHES/LOCKS/LINKAGES": 1,
+          "TRAILER HITCHES": 1
+        },
+        "recalls": [
+          "23V-160",
+          "23V-380",
+          "23V-848",
+          "24V-140",
+          "24V-223",
+          "24V-267",
+          "24V-293",
+          "24V-330",
+          "24V-594",
+          "24V-684",
+          "25V-019",
+          "25V-094",
+          "25V-095",
+          "25V-123",
+          "25V-133",
+          "25V-158",
+          "25V-345",
+          "25V-442",
+          "25V-685",
+          "26V-104",
+          "26V-340"
+        ]
+      },
+      "2024": {
+        "complaints": 188,
+        "crashes": 13,
+        "fires": 0,
+        "components": {
+          "ELECTRICAL SYSTEM": 52,
+          "POWER TRAIN": 48,
+          "UNKNOWN OR OTHER": 36,
+          "ENGINE": 28,
+          "SERVICE BRAKES": 26,
+          "VEHICLE SPEED CONTROL": 17,
+          "FORWARD COLLISION AVOIDANCE": 14,
+          "BACK OVER PREVENTION": 12,
+          "STEERING": 12,
+          "FUEL/PROPULSION SYSTEM": 8,
+          "SUSPENSION": 8,
+          "VISIBILITY": 7,
+          "WHEELS": 7,
+          "EXTERIOR LIGHTING": 6,
+          "STRUCTURE": 6,
+          "AIR BAGS": 3,
+          "EQUIPMENT": 1,
+          "LANE DEPARTURE": 1,
+          "SEAT BELTS": 1,
+          "TIRES": 1
+        },
+        "recalls": [
+          "23V-848",
+          "24V-185",
+          "24V-266",
+          "24V-293",
+          "24V-330",
+          "24V-594",
+          "24V-684",
+          "24V-778",
+          "25V-094",
+          "25V-095",
+          "25V-133",
+          "25V-442",
+          "25V-685",
+          "26V-104",
+          "26V-340"
+        ]
+      },
+      "2025": {
+        "complaints": 0,
+        "crashes": 0,
+        "fires": 0,
+        "components": {},
+        "recalls": [
+          "25V-343",
+          "25V-350",
+          "25V-787",
+          "25V-828",
+          "25V-863",
+          "25V-884",
+          "26V-104",
+          "26V-122",
+          "26V-157",
+          "26V-201",
+          "26V-239",
+          "26V-340"
+        ]
+      },
+      "2026": {
+        "complaints": 17,
+        "crashes": 2,
+        "fires": 1,
+        "components": {
+          "SERVICE BRAKES": 6,
+          "ELECTRICAL SYSTEM": 5,
+          "UNKNOWN OR OTHER": 5,
+          "VISIBILITY": 3,
+          "FORWARD COLLISION AVOIDANCE": 2,
+          "AIR BAGS": 1,
+          "BACK OVER PREVENTION": 1,
+          "POWER TRAIN": 1,
+          "STEERING": 1,
+          "SUSPENSION": 1,
+          "VEHICLE SPEED CONTROL": 1
+        },
+        "recalls": [
+          "25V-863",
+          "25V-884",
+          "26V-104",
+          "26V-157",
+          "26V-201",
+          "26V-340",
+          "26V-550"
+        ]
+      }
+    }
+  }
+}

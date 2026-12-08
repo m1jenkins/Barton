@@ -152,6 +152,7 @@ Which years to buy used and which to skip, from NHTSA owner complaints and recal
 - [Toyota Tacoma Problems by Year](https://www.steermeright.com/toyota-tacoma-problems.html): Which Tacoma model years to buy used and which to skip, with NHTSA complaints per 100,000 sold, recalls by year and what owners report. (checked 2026-11-21).
 - [Toyota Tundra Problems by Year](https://www.steermeright.com/toyota-tundra-problems.html): Which Tundra model years to buy used and which to skip, with NHTSA complaints per 100,000 sold, the engine recalls by year and what owners report. (checked 2026-11-21).
 - [Nissan Rogue Price](https://www.steermeright.com/nissan-rogue-price.html): MSRP by trim for the 2026 and 2027 gas Rogue and the new 2027 Rogue Hybrid (from $35,490, 38 mpg Nissan-estimated, on sale as the SR Technology with the other trims due in January 2027), how far under sticker dealers sell them, Nissan’s current offers by region, new versus used versus CPO, and the trim we’d buy (checked 2026-11-21).
+- [Ford Maverick Price](https://www.steermeright.com/ford-maverick-price.html): MSRP by trim for the 2027 and 2026 Maverick, hybrid and EcoBoost, with the price of AWD on each, how far under sticker dealers sell it, Ford’s current offers by region, new versus used versus CPO, and the trim we’d buy (checked 2026-12-06).
 
 ## Cities
 Steer Me Right has one office, in Austin, Texas, and no office in the cities below. Listing counts are dealer listings within 50 miles of each city center, pulled 2026-11-15.

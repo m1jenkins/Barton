@@ -21187,6 +21187,932 @@
         "strip": true,
         "focus": "hybrid"
       }
+    },
+    {
+      "slug": "ford-maverick-price.html",
+      "name": "Ford Maverick",
+      "modelYear": 2027,
+      "published": "2026-12-06",
+      "checkedOn": "2026-12-06",
+      "pricesCheckedOn": "2026-12-06",
+      "title": "2027 Ford Maverick Price: {from} MSRP and What to Pay",
+      "description": "The 2027 Ford Maverick starts at {from}, $1,000 more than a gas 2026 XL. MSRP by trim for both years, how far under sticker to aim, and Ford’s offers.",
+      "h1": "2027 Ford Maverick price: what to pay and how far under MSRP to aim",
+      "glance": [
+        {
+          "label": "Starting MSRP",
+          "value": "$28,145 <small>to $37,155</small>",
+          "section": "trims"
+        },
+        {
+          "label": "Realistic discount",
+          "value": "3–5% <small>under MSRP</small>",
+          "section": "pay"
+        },
+        {
+          "label": "Ford incentives",
+          "value": "<small>Up to</small> $2,500 <small>cash on a 2026</small>",
+          "section": "incentives"
+        },
+        {
+          "label": "Trim we’d buy",
+          "value": "2027 XLT hybrid",
+          "section": "pick"
+        },
+        {
+          "label": "New, used or CPO",
+          "value": "New",
+          "section": "new-used"
+        }
+      ],
+      "summary": "Reviewers rank the Maverick first among compact pickups, and the one to price is a 2027 XLT hybrid, rated 38 mpg combined. Expect 3–5% off sticker; Ford’s cash covers only the 2026. The 2027 Ford Maverick starts at $28,145 before destination, $1,000 more than a 2026 XL, because the cheaper gas engine is gone.",
+      "trims": {
+        "columns": [
+          "2027 MSRP",
+          "2026 MSRP"
+        ],
+        "rows": [
+          {
+            "name": "XL",
+            "gets": "Work truck: hybrid, 13.2-inch touchscreen, 17-inch steel wheels, cloth seats",
+            "prices": [
+              28145,
+              27145
+            ],
+            "engine": "2.5L hybrid, FWD, 38 mpg combined; AWD adds $3,395 (37 mpg)",
+            "short": "Work truck"
+          },
+          {
+            "name": "XLT",
+            "gets": "Push-button start, 17-inch alloy wheels, power tailgate lock; opens the AWD hybrid and the 4K Tow Package",
+            "prices": [
+              30745,
+              29645
+            ],
+            "engine": "2.5L hybrid, FWD, 38 mpg combined; AWD hybrid adds $2,395 (37 mpg); 2.0L EcoBoost AWD $800 (23 mpg with FX4)",
+            "short": "The value pick",
+            "pick": true
+          },
+          {
+            "name": "Lobo",
+            "gets": "Lowered street truck: torque-vectoring AWD, sport-tuned steering and suspension, 19-inch black wheels",
+            "prices": [
+              32155,
+              35930
+            ],
+            "engine": "2.0L EcoBoost turbo, 250 hp, 7-speed, AWD, 24 mpg combined",
+            "short": "Street truck"
+          },
+          {
+            "name": "Lariat",
+            "gets": "360-degree camera, heated seats and steering wheel, Pro Trailer Backup Assist; FWD at base for 2027",
+            "prices": [
+              34760,
+              35870
+            ],
+            "engine": "2.5L hybrid, FWD (no EPA rating yet); AWD adds $2,395 (36 mpg combined)",
+            "short": "Comfort and tech"
+          },
+          {
+            "name": "Tremor",
+            "gets": "Off-road kit: 1-inch lift, locking rear differential, all-terrain tires, skid plates, Trail Control",
+            "prices": [
+              37155,
+              40645
+            ],
+            "engine": "2.0L EcoBoost turbo, 250 hp, 8-speed, AWD, 22 mpg combined",
+            "short": "Off-roader"
+          },
+          {
+            "name": "Lobo Premium",
+            "gets": "The Lobo with the Lariat Luxury Package; the 2026 price is the Lobo’s 702A package",
+            "prices": [
+              37155,
+              41425
+            ],
+            "engine": "2.0L EcoBoost turbo, 250 hp, 7-speed, AWD, 24 mpg combined (EPA’s Lobo rating)",
+            "short": "Loaded Lobo"
+          }
+        ],
+        "after": [
+          "Add $1,845 destination. Ford’s cheapest 2026 builds are gas; a hybrid cost $1,000 extra on an XL or XLT and $2,220 on a Lariat. AWD and a $995 tow package double towing to 4,000 pounds, except on the Lobo and Tremor."
+        ]
+      },
+      "pick": {
+        "trim": "2027 XLT hybrid",
+        "reasons": [
+          "Push-button start, alloy wheels and a power tailgate lock over the XL",
+          "The trim Edmunds recommends for most Maverick buyers",
+          "Opens the AWD hybrid ($2,395) and the 4K Tow Package ($995)",
+          "Rated 38 mpg combined with FWD, 37 with AWD"
+        ],
+        "text": "Add AWD if you see snow or want to tow 4,000 pounds: the 4K Tow Package needs it.",
+        "also": [
+          {
+            "label": "Step up",
+            "name": "Lariat",
+            "price": "$34,760",
+            "text": "Adds the 360-degree camera and heated seats and steering wheel. It’s FWD at base for 2027, $4,015 more than an XLT."
+          },
+          {
+            "label": "Skip",
+            "name": "2.0L EcoBoost on the XLT",
+            "text": "Unless you want its 250 hp. It costs $1,595 less than the AWD hybrid, but the EPA rates the FX4 version 23 mpg combined against 37."
+          },
+          {
+            "label": "Check offers",
+            "name": "Leftover 2026 XLT hybrid",
+            "price": "$30,645",
+            "text": "Ford has $1,000 cash on it through December 9. Edmunds’ Colorado prices put it about $1,150 below a 2027 XLT and may already count that cash."
+          }
+        ]
+      },
+      "pay": {
+        "intro": [
+          "Mavericks now sell under sticker, though invoice sits only about 2% under MSRP by iSeeCars’ figures. Edmunds’ Colorado prices put the 2027 at 3.9–4.5% under, with no Ford cash on it yet."
+        ],
+        "tableTitle": "Dealer discount by trim",
+        "rows": [
+          {
+            "trims": "XL",
+            "example": "XL",
+            "fair": "2–4% under",
+            "strong": "5% or more",
+            "why": "Invoice is about 2% under MSRP. Edmunds’ Colorado price runs 3.9% under."
+          },
+          {
+            "trims": "XLT, Lariat",
+            "example": "XLT",
+            "fair": "3–5% under",
+            "strong": "7% or more",
+            "why": "Edmunds’ prices run 4.2–4.5% under. CarWhere’s seven verified buyers paid a median 8.1% under."
+          },
+          {
+            "trims": "Lobo, Lobo Premium, Tremor",
+            "example": "Lobo",
+            "fair": "3–4% under",
+            "strong": "5% or more",
+            "why": "Edmunds’ prices run 4.0–4.3% under. A 2026 adds $2,500 of Ford cash through December 9."
+          }
+        ],
+        "evidence": {
+          "intro": [
+            "CarWhere’s seven verified buyers of 2025 and 2026 trucks, from December 2025 to July 2026, paid a median 8.1% ($2,500) under MSRP before rebates; the middle half paid 1.9–9.4% under, and none paid over. Edmunds’ suggested prices, from Colorado sales through November 23 and including destination, run 3.9–4.5% under on the 2027, which has no Ford cash, and 2.9% under on a 2026 XL. iSeeCars puts invoice about 2% under MSRP on every base trim and 2.3–2.5% under on AWD hybrids, so expect the least room on the cheapest trucks."
+          ],
+          "rows": [
+            {
+              "trims": "XL",
+              "why": "Invoice is $563 under MSRP on a 2027 XL. Edmunds’ Colorado price is 3.9% under on the 2027 and 2.9% under on the 2026, which has no Ford cash."
+            },
+            {
+              "trims": "XLT, Lariat",
+              "why": "Edmunds’ Colorado prices run 4.2% under on a 2027 XLT and 4.5% on a Lariat. CarWhere’s seven verified buyers, whose trucks had a median MSRP of $30,300, paid a median 8.1% under before rebates."
+            },
+            {
+              "trims": "Lobo, Lobo Premium, Tremor",
+              "why": "Edmunds’ Colorado prices run 4.3% under on a 2027 Lobo and 4.0% on a Tremor. The 2026 Lobo and Tremor carry $2,500 of Ford cash through December 9."
+            }
+          ]
+        },
+        "note": "Checked December 6, 2026, mostly on the 2027.",
+        "after": [
+          "Not sure what a specific truck should cost? Send us the window sticker or the dealer’s quote and we’ll tell you what we’d aim for. No payment needed to ask, and we reply within one business day. Email <a href=\"mailto:hello@steermeright.com\">hello@steermeright.com</a> or use “Talk to Mason” on the <a href=\"/#plans\">pricing page</a>."
+        ],
+        "walk": {
+          "title": "What that looks like on a 2027 XLT",
+          "sticker": 32590,
+          "stickerLabel": "Sticker with destination",
+          "steps": [
+            {
+              "label": "Dealer discount, 4%",
+              "amount": 1300
+            }
+          ],
+          "total": 31290,
+          "totalLabel": "Your price before tax and fees"
+        }
+      },
+      "incentives": {
+        "intro": [
+          "Ford’s offers cover only the 2026, and most end December 9: $2,500 cash on a Lobo or Tremor, $1,000 on an XLT, or 4.9% for 60 months. No region we checked had a 2027 offer."
+        ],
+        "rows": [
+          {
+            "offer": "$2,500 cash back",
+            "detail": "$2,000 Retail Customer Cash plus $500 Holiday Open Bonus Cash. Ford lists the cash and the 4.9% rate as separate offers and doesn’t say whether they combine.",
+            "applies": "2026 Lobo and Tremor, in all four regions; Los Angeles runs it to January 4. Residency restrictions apply.",
+            "ends": "December 9, 2026"
+          },
+          {
+            "offer": "$1,000 cash back",
+            "detail": "$500 Retail Customer Cash plus $500 Holiday Open Bonus Cash",
+            "applies": "2026 XLT, in all four regions",
+            "ends": "December 9, 2026"
+          },
+          {
+            "offer": "4.9% APR for 60 months",
+            "detail": "Through Ford Credit, for qualified buyers",
+            "applies": "Every 2026 trim, in all four regions",
+            "ends": "December 9, 2026"
+          },
+          {
+            "offer": "2.9% APR for 36 months",
+            "detail": "Through Ford Credit, for qualified buyers",
+            "applies": "2026 Maverick, Los Angeles only",
+            "ends": "January 4, 2027"
+          },
+          {
+            "offer": "XLT EcoBoost lease",
+            "detail": "$329 a month for 36 months, $3,499 due at signing in Chicago and $3,509 in Los Angeles, 10,500 miles a year",
+            "applies": "2026 XLT with the 2.0L EcoBoost and AWD (Equipment Group 302A). Not shown in Dallas or New York.",
+            "ends": "January 4, 2027"
+          },
+          {
+            "offer": "XLT hybrid lease",
+            "detail": "$399 a month for 36 months, $1,398 due at signing, 10,500 miles a year",
+            "applies": "2026 XLT hybrid (Equipment Group 300A), Chicago only",
+            "ends": "January 4, 2027"
+          },
+          {
+            "offer": "Military, first responder and college",
+            "detail": "Ford’s recognition programs. Kelley Blue Book lists $500 for military members and first responders and $750 for recent graduates on a 2027 XLT; Ford shows the amount only after you verify eligibility.",
+            "applies": "New Fords, including the 2027 Maverick",
+            "ends": "January 4, 2027"
+          },
+          {
+            "offer": "2027 Maverick",
+            "detail": "No public offers",
+            "applies": "All 2027 trims, in all four regions",
+            "ends": ""
+          }
+        ],
+        "note": "From <a href=\"https://www.ford.com/trucks/maverick/2026/incentives-and-offers/\" rel=\"noopener\">Ford’s offers page</a> on December 6, 2026, in Chicago, Dallas, Los Angeles and New York. Offers vary by region, need Ford Credit approval for the rates and the leases, and “ends” is the delivery date.",
+        "cards": [
+          {
+            "offer": "$2,500 cash back",
+            "detail": "$2,000 Retail Customer Cash plus $500 Holiday Open Bonus Cash",
+            "applies": "2026 Lobo and Tremor",
+            "ends": "December 9, 2026",
+            "label": "Cash back",
+            "figure": "$2,500",
+            "word": "cash back",
+            "text": "On a 2026 Lobo or Tremor. Ends December 9 (January 4 in Los Angeles)."
+          },
+          {
+            "offer": "$1,000 cash back",
+            "detail": "$500 Retail Customer Cash plus $500 Holiday Open Bonus Cash",
+            "applies": "2026 XLT",
+            "ends": "December 9, 2026",
+            "label": "Cash back",
+            "figure": "$1,000",
+            "word": "cash back",
+            "text": "On a 2026 XLT, in all four regions. Ends December 9."
+          },
+          {
+            "offer": "4.9% APR for 60 months",
+            "detail": "Through Ford Credit",
+            "applies": "Every 2026 trim",
+            "ends": "December 9, 2026",
+            "label": "Financing",
+            "figure": "4.9%",
+            "word": "APR",
+            "text": "60 months on any 2026 trim. Ends December 9."
+          },
+          {
+            "offer": "XLT EcoBoost lease",
+            "detail": "$329 a month for 36 months, $3,499 due at signing",
+            "applies": "2026 XLT EcoBoost AWD, Chicago and Los Angeles",
+            "ends": "January 4, 2027",
+            "label": "Lease",
+            "figure": "$329",
+            "word": "a month",
+            "text": "2026 XLT EcoBoost AWD, 36 months, $3,499 due in Chicago. Ends January 4."
+          }
+        ],
+        "addons": [
+          {
+            "title": "Military, first responder or graduate?",
+            "text": "Kelley Blue Book lists $500 for military members and first responders and $750 for recent graduates toward a 2027 Maverick. Ford shows the amount only after you verify eligibility.",
+            "figure": "$500",
+            "unit": "to $750",
+            "detail": "Through January 4, 2027",
+            "href": "/#plans",
+            "link": "Ask us"
+          }
+        ],
+        "choice": {
+          "eyebrow": "Cash or 4.9%",
+          "title": "On a 2026 XLT, 4.9% and the $1,000 cash land about $150 apart",
+          "text": "Ford lists the XLT’s $1,000 and the 4.9% rate as separate offers, so this compares each on its own. Each bar is how much less you pay in total than at the 6.35% average new-car rate, on a $32,500 XLT over 60 months. Top-credit borrowers averaged 4.41%, so get your bank’s rate first.",
+          "price": 32500,
+          "months": 60,
+          "baseRate": 6.35,
+          "options": [
+            {
+              "name": "4.9% APR",
+              "detail": "60 months, Ford Credit",
+              "rate": 4.9,
+              "cash": 0
+            },
+            {
+              "name": "$1,000 cash",
+              "detail": "at 6.35%",
+              "rate": 6.35,
+              "cash": 1000
+            }
+          ]
+        },
+        "models": "2026 models"
+      },
+      "condition": {
+        "intro": [
+          "<strong>Our take: buy new.</strong> A three-year-old Maverick has lost just 4.5% of its value by iSeeCars’ count, against 25.4% for the average vehicle, and a used 2025 still asks a median $31,112. Used loans also run nearly 5 points higher."
+        ],
+        "rows": [
+          {
+            "route": "New 2027",
+            "when": "Most buyers. The 2027 Lobo and Tremor list $3,490 to $3,775 below the 2026 and an AWD hybrid Lariat $935 below; the XL and XLT hybrids cost the same or $100 more.",
+            "check": "The window sticker: Ford moved equipment between trims and packages for 2027, and there is no Ford cash on it yet."
+          },
+          {
+            "route": "New 2026",
+            "when": "You find an XLT, Lobo or Tremor before December 9 and want Ford’s $1,000 or $2,500 cash.",
+            "check": "That the truck is a 2026, and that the same trim as a 2027 doesn’t cost less after the cash."
+          },
+          {
+            "route": "CPO (Ford Blue Advantage Gold)",
+            "when": "You want a 2024 or 2025 with a warranty and the gap to new is worth it to you.",
+            "check": "That it is Gold Certified, not Blue. Gold covers trucks up to 6 years old and under 80,000 miles with a 12-month/12,000-mile comprehensive warranty and 7-year/100,000-mile powertrain coverage. Blue gives 90 days or 4,000 miles."
+          },
+          {
+            "route": "Used, not certified",
+            "when": "Your budget is under about $26,000, which buys a 2022 or 2023.",
+            "check": "Open recalls by VIN, and the drivetrain: a 2022 to 2024 hybrid is FWD only, since Ford added the AWD hybrid for 2025."
+          }
+        ],
+        "after": [
+          "If you buy used, the 2022 and 2023 carry the most recalls, 28 and 21 NHTSA campaigns. Ford covers hybrid parts for 8 years or 100,000 miles from the first sale."
+        ],
+        "charts": [
+          {
+            "title": "Value lost in three years",
+            "bars": [
+              {
+                "label": "Maverick",
+                "value": 4.5,
+                "display": "4.5%"
+              },
+              {
+                "label": "Compact pickups",
+                "value": 11.8,
+                "display": "11.8%"
+              },
+              {
+                "label": "Average vehicle",
+                "value": 25.4,
+                "display": "25.4%"
+              }
+            ],
+            "source": "iSeeCars"
+          },
+          {
+            "title": "Average loan rate",
+            "bars": [
+              {
+                "label": "New",
+                "value": 6.35,
+                "display": "6.35%"
+              },
+              {
+                "label": "Used",
+                "value": 11.19,
+                "display": "11.19%"
+              }
+            ],
+            "source": "Experian, Q2 2026"
+          },
+          {
+            "title": "Median asking price, used",
+            "bars": [
+              {
+                "label": "2022",
+                "value": 23858,
+                "display": "$23,858"
+              },
+              {
+                "label": "2023",
+                "value": 25865,
+                "display": "$25,865"
+              },
+              {
+                "label": "2024",
+                "value": 27999,
+                "display": "$27,999"
+              },
+              {
+                "label": "2025",
+                "value": 31112,
+                "display": "$31,112"
+              },
+              {
+                "label": "2026",
+                "value": 32513,
+                "display": "$32,513"
+              }
+            ],
+            "source": "CarWhere, November 14"
+          }
+        ]
+      },
+      "watch": [
+        "<strong>The model year.</strong> A 2026 and a 2027 look alike on the lot. Ford’s cash and 4.9% cover only the 2026, yet the 2027 Lobo, Lariat and Tremor cost less.",
+        "<strong>The powertrain on the quote.</strong> An XLT comes as a FWD hybrid, an AWD hybrid ($2,395 more) or an AWD EcoBoost ($800 more). Check which one the dealer priced.",
+        "<strong>Dealer add-ons.</strong> Bed covers, bedliners and tint are the dealer’s products; Ford prices a dealer-installed retractable bed cover at $2,530. Refuse or negotiate them.",
+        "<strong>The Ford Credit requirement.</strong> The 4.9% and 2.9% rates and the leases need Ford Credit approval. Top-credit borrowers averaged 4.41% elsewhere, so get your bank’s rate first.",
+        "<strong>Fees.</strong> Documentation and dealer fees aren’t on the window sticker. Compare out-the-door prices."
+      ],
+      "faq": [
+        [
+          "Is the Ford Maverick a good truck?",
+          "Reviewers think so. U.S. News scores the 2026 a 9.1 out of 10 and first of three compact pickups, and Edmunds rates the 2027 a 7.9, first of two small trucks. Edmunds faults the bumpy ride and the cheap-feeling cabin."
+        ],
+        [
+          "How much under MSRP can you get a Ford Maverick?",
+          "On a 2027 XLT or Lariat, 3–5% under MSRP is fair and 7% or more strong, by our read of Edmunds’ Colorado prices and CarWhere’s verified deals. The XL has the least room, about 2–4%."
+        ],
+        [
+          "Should I buy a 2026 or a 2027 Maverick?",
+          "It depends on the trim. A 2027 Lobo or Tremor lists $3,490 to $3,775 below the 2026. A 2026 XLT hybrid came out about $1,150 below a 2027 in Edmunds’ Colorado prices, which may count Ford’s $1,000 cash (it ends December 9)."
+        ],
+        [
+          "What is the destination charge on a Maverick?",
+          "$1,845 on both the 2026 and the 2027. Ford’s starting prices leave it out, so a $28,145 XL is $29,990 on the window sticker."
+        ],
+        [
+          "Is the Maverick hybrid worth it?",
+          "For most buyers, yes. It’s standard on the XL, XLT and Lariat, rated 38 mpg combined with FWD, and with AWD and the $995 tow package it tows 4,000 pounds, the same as the EcoBoost. Ford covers hybrid parts for 8 years/100,000 miles."
+        ],
+        [
+          "Can you get the Maverick hybrid with AWD?",
+          "Yes, since 2025. On a 2027 it adds $2,395 to an XLT or Lariat and $3,395 to an XL. The EPA rates it 37 mpg combined on the XL and XLT and 36 on the Lariat, against 38 with FWD."
+        ],
+        [
+          "Is a used Maverick a better deal than new?",
+          "Rarely. iSeeCars has a three-year-old Maverick down just 4.5%, and CarWhere’s median asking price for a used 2025 is $31,112, against a $32,590 sticker for a new 2027 XLT. Used loans averaged 11.19% against 6.35% new."
+        ]
+      ],
+      "sources": [
+        {
+          "id": "VEH-MAVERICK-01",
+          "title": "Ford: 2027 Maverick",
+          "url": "https://www.ford.com/trucks/maverick/",
+          "scope": "2027 Maverick trims, starting MSRP excluding destination, hybrid output, towing, payload and bed size",
+          "note": "2027 trims, starting prices and specs"
+        },
+        {
+          "id": "VEH-MAVERICK-02",
+          "title": "Ford: 2027 Maverick Build & Price",
+          "url": "https://www.ford.com/build-price/maverick/",
+          "scope": "2027 Maverick models including the Lobo Premium, powertrain and AWD equipment-group prices, 4K Tow Package price, destination charge and dealer-installed accessory prices",
+          "note": "2027 powertrain, AWD and package prices"
+        },
+        {
+          "id": "VEH-MAVERICK-03",
+          "title": "Ford: 2026 Maverick",
+          "url": "https://www.ford.com/trucks/maverick/2026/",
+          "scope": "2026 Maverick trims and hybrid starting MSRP excluding destination",
+          "note": "2026 hybrid starting prices"
+        },
+        {
+          "id": "VEH-MAVERICK-04",
+          "title": "Ford: 2026 Maverick Build & Price",
+          "url": "https://www.ford.com/build-price/maverick/2026/",
+          "scope": "2026 Maverick lowest-priced builds by trim, hybrid and AWD steps, and the Lobo 702A package price",
+          "note": "2026 build prices by powertrain"
+        },
+        {
+          "id": "VEH-MAVERICK-05",
+          "title": "Ford: 2026 Maverick incentives and offers",
+          "url": "https://www.ford.com/trucks/maverick/2026/incentives-and-offers/",
+          "scope": "Ford cash, bonus cash, APR and lease offers on the 2026 Maverick at ZIPs 60601, 75201, 90012 and 10001, read on 2026-12-06",
+          "note": "2026 offers by region"
+        },
+        {
+          "id": "VEH-MAVERICK-06",
+          "title": "Ford: 2027 Maverick incentives and offers",
+          "url": "https://www.ford.com/trucks/maverick/incentives-and-offers/",
+          "scope": "Ford offers on the 2027 Maverick at ZIPs 60601, 75201, 90012 and 10001 (none listed), read on 2026-12-06",
+          "note": "no 2027 offers"
+        },
+        {
+          "id": "VEH-MAVERICK-07",
+          "title": "Ford: 2027 Maverick Lobo",
+          "url": "https://www.ford.com/trucks/maverick/models/lobo/",
+          "scope": "2027 Lobo engine output, transmission, towing and payload",
+          "note": "Lobo output, towing and payload"
+        },
+        {
+          "id": "VEH-MAVERICK-08",
+          "title": "Ford: 2027 Maverick Tremor",
+          "url": "https://www.ford.com/trucks/maverick/models/tremor/",
+          "scope": "2027 Tremor transmission, towing, payload and EPA city and highway ratings",
+          "note": "Tremor towing and payload"
+        },
+        {
+          "id": "VEH-MAVERICK-09",
+          "title": "Ford: New Vehicle Limited Warranty",
+          "url": "https://www.ford.com/support/how-tos/warranty/warranties-and-coverage/what-is-the-ford-new-vehicle-limited-warranty/",
+          "scope": "Ford new-vehicle, powertrain and hybrid unique component warranty terms",
+          "note": "hybrid component warranty"
+        },
+        {
+          "id": "VEH-MAVERICK-10",
+          "title": "FuelEconomy.gov: 2027 Ford Maverick",
+          "url": "https://www.fueleconomy.gov/feg/bymodel/2027_Ford_Maverick.shtml",
+          "scope": "EPA city, highway and combined mpg by 2027 Maverick version (vehicle ids 51127, 51131, 51132, 51133, 51134, 51135)",
+          "note": "2027 EPA ratings"
+        },
+        {
+          "id": "VEH-MAVERICK-11",
+          "title": "FuelEconomy.gov: 2026 Ford Maverick",
+          "url": "https://www.fueleconomy.gov/feg/bymodel/2026_Ford_Maverick.shtml",
+          "scope": "EPA city, highway and combined mpg by 2026 Maverick version (vehicle ids 50077, 50078, 50082, 50083, 50084, 50085, 50086)",
+          "note": "2026 EPA ratings"
+        },
+        {
+          "id": "VEH-MAVERICK-12",
+          "title": "Edmunds: 2027 Ford Maverick",
+          "url": "https://www.edmunds.com/ford/maverick/2027/",
+          "scope": "Edmunds expert rating, small-truck rank, recommended trim, cons and suggested prices by 2027 trim from Colorado sales through 2026-11-23",
+          "note": "review score, recommended trim and suggested prices"
+        },
+        {
+          "id": "VEH-MAVERICK-13",
+          "title": "Edmunds: 2026 Ford Maverick",
+          "url": "https://www.edmunds.com/ford/maverick/2026/",
+          "scope": "Edmunds suggested prices for the 2026 XL and XLT from Colorado sales through 2026-11-23",
+          "note": "2026 suggested prices"
+        },
+        {
+          "id": "VEH-MAVERICK-14",
+          "title": "iSeeCars: 2027 Ford Maverick price",
+          "url": "https://www.iseecars.com/car/2027-ford-maverick-price",
+          "scope": "Dealer invoice against MSRP by 2027 Maverick style",
+          "note": "2027 dealer invoice"
+        },
+        {
+          "id": "VEH-MAVERICK-15",
+          "title": "iSeeCars: 2026 Ford Maverick price",
+          "url": "https://www.iseecars.com/car/2026-ford-maverick-price",
+          "scope": "Dealer invoice against MSRP by 2026 Maverick style",
+          "note": "2026 dealer invoice"
+        },
+        {
+          "id": "VEH-MAVERICK-16",
+          "title": "CarWhere: Ford Maverick price",
+          "url": "https://www.carwhere.com/price/ford/maverick",
+          "scope": "Median price paid against MSRP by 7 verified 2025 and 2026 Maverick buyers, December 2025 to July 2026",
+          "note": "verified buyers’ discounts"
+        },
+        {
+          "id": "VEH-MAVERICK-17",
+          "title": "iSeeCars: Ford Maverick resale value",
+          "url": "https://www.iseecars.com/car/ford-maverick/resale-value",
+          "scope": "Maverick and Maverick hybrid depreciation at three and five years against compact pickups and all vehicles",
+          "note": "depreciation"
+        },
+        {
+          "id": "VEH-MAVERICK-18",
+          "title": "CarWhere: used Ford Maverick prices",
+          "url": "https://www.carwhere.com/used-car-prices/ford/maverick",
+          "scope": "Median used Maverick asking price by model year, updated 2026-11-14",
+          "note": "used asking prices by model year"
+        },
+        {
+          "id": "VEH-MAVERICK-19",
+          "title": "Experian: auto loan rates",
+          "url": "https://www.experian.com/blogs/ask-experian/auto-loan-rates-financing/",
+          "scope": "Average new and used auto loan rates and the super-prime new-car rate, Q2 2026",
+          "note": "average loan rates"
+        },
+        {
+          "id": "VEH-MAVERICK-20",
+          "title": "Ford Blue Advantage: certified used",
+          "url": "https://www.ford.com/used/about-certified/ford-blue-advantage/",
+          "scope": "Ford Blue Advantage Gold and Blue Certified age, mileage and warranty terms",
+          "note": "CPO terms"
+        },
+        {
+          "id": "VEH-MAVERICK-21",
+          "title": "NHTSA: recalls by vehicle, Ford Maverick",
+          "url": "https://api.nhtsa.gov/recalls/recallsByVehicle?make=FORD&model=MAVERICK&modelYear=2022",
+          "scope": "Recall campaign counts by Maverick model year, 2022 to 2027",
+          "note": "Read December 6, 2026 for each model year with scripts/nhtsa-problems.mjs; counts only"
+        },
+        {
+          "id": "VEH-MAVERICK-22",
+          "title": "NHTSA: recalls",
+          "url": "https://www.nhtsa.gov/recalls",
+          "scope": "Recall lookup by VIN",
+          "note": "check a truck’s open recalls by VIN"
+        },
+        {
+          "id": "VEH-MAVERICK-23",
+          "title": "IIHS: 2026 Ford Maverick crew cab",
+          "url": "https://www.iihs.org/ratings/vehicle/ford/maverick-crew-cab-pickup/2026",
+          "scope": "IIHS crash test, headlight, front crash prevention and LATCH ratings for the Maverick crew cab",
+          "note": "crash-test ratings"
+        },
+        {
+          "id": "VEH-MAVERICK-24",
+          "title": "Consumer Reports: 2026 Ford Maverick reliability",
+          "url": "https://www.consumerreports.org/cars/ford/maverick/2026/reliability",
+          "scope": "Consumer Reports reliability verdict for the 2026 Maverick",
+          "note": "reliability"
+        },
+        {
+          "id": "VEH-MAVERICK-25",
+          "title": "Kelley Blue Book: 2027 Ford Maverick",
+          "url": "https://www.kbb.com/ford/maverick/2027/",
+          "scope": "KBB expert rating and consumer rating for the 2027 Maverick",
+          "note": "review score"
+        },
+        {
+          "id": "VEH-MAVERICK-26",
+          "title": "Kelley Blue Book: 2027 Maverick XLT options",
+          "url": "https://www.kbb.com/ford/maverick/2027/xlt/options/?intent=buy-new&vehicleid=483791&category=pickup",
+          "scope": "Ford military, college graduate and first responder cash amounts and end date KBB lists for a 2027 XLT at ZIP 60601",
+          "note": "recognition cash amounts"
+        },
+        {
+          "id": "VEH-MAVERICK-27",
+          "title": "U.S. News: 2026 Ford Maverick",
+          "url": "https://cars.usnews.com/cars-trucks/ford/maverick",
+          "scope": "U.S. News overall score and compact pickup rank for the 2026 Maverick",
+          "note": "review score"
+        },
+        {
+          "id": "VEH-MAVERICK-28",
+          "title": "J.D. Power: 2026 Ford Maverick",
+          "url": "https://www.jdpower.com/cars/2026/ford/maverick",
+          "scope": "J.D. Power owner score, category scores and midsize pickup rank for the 2026 Maverick",
+          "note": "review score"
+        },
+        {
+          "id": "VEH-MAVERICK-29",
+          "title": "Hyundai: 2027 Santa Cruz",
+          "url": "https://www.hyundaiusa.com/us/en/vehicles/santa-cruz",
+          "scope": "2027 Santa Cruz SE starting MSRP",
+          "note": "rival price"
+        },
+        {
+          "id": "VEH-MAVERICK-30",
+          "title": "Toyota: 2027 Tacoma",
+          "url": "https://www.toyota.com/vehicles/tacoma/2027",
+          "scope": "2027 Tacoma SR starting MSRP",
+          "note": "rival price"
+        },
+        {
+          "id": "VEH-MAVERICK-31",
+          "title": "Ford: 2026 Ranger",
+          "url": "https://www.ford.com/trucks/ranger/",
+          "scope": "2026 Ranger XL starting MSRP",
+          "note": "rival price"
+        },
+        {
+          "id": "VEH-MAVERICK-32",
+          "title": "FuelEconomy.gov: Maverick and rivals",
+          "url": "https://www.fueleconomy.gov/feg/Find.do?action=sbs&id=51127&id=50529&id=51130&id=50095",
+          "scope": "EPA combined mpg for the 2027 Maverick hybrid FWD, 2027 Santa Cruz FWD, 2027 Tacoma 2WD and 2026 Ranger 2WD",
+          "note": "rival mpg"
+        },
+        {
+          "id": "VEH-MAVERICK-33",
+          "title": "NHTSA: 5-Star Safety Ratings, 2027 Ford Maverick",
+          "url": "https://www.nhtsa.gov/ratings",
+          "scope": "Overall, frontal, side and rollover stars for the 2027 Maverick hybrid (FWD and AWD)",
+          "note": "Read December 6, 2026 through NHTSA’s SafetyRatings API (vehicle ids 23160 and 23159)"
+        }
+      ],
+      "photo": {
+        "file": "vehicle-ford-maverick-xlt",
+        "width": 1920,
+        "height": 1351,
+        "alt": "White Ford Maverick XLT with black wheels and a hexagon-pattern grille, front three-quarter view on a lot",
+        "caption": "A 2025 Maverick XLT with the FX4 package.",
+        "author": "Kevauto",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Ford_Maverick_XLT_FX4,_front_4.15.25.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "pros": [
+        "Rated 38 mpg combined as a FWD hybrid",
+        "Starts $2,255 below a Hyundai Santa Cruz",
+        "Hybrid tows 4,000 pounds with AWD and the tow package",
+        "Lost only 4.5% of its value in three years"
+      ],
+      "cons": [
+        "Edmunds faults its bumpy ride",
+        "Marginal IIHS grade for rear-seat protection",
+        "28 recalls on 2022 trucks, 21 on 2023"
+      ],
+      "rivals": {
+        "statLabel": "EPA combined",
+        "self": {
+          "name": "Maverick XL",
+          "price": 28145,
+          "stat": "38 mpg",
+          "text": "$29,990 on the window sticker with destination"
+        },
+        "cars": [
+          {
+            "name": "Hyundai Santa Cruz",
+            "price": 30400,
+            "stat": "25 mpg",
+            "text": "$2,255 more for an SE; second to the Maverick at Edmunds"
+          },
+          {
+            "name": "Toyota Tacoma",
+            "price": 32725,
+            "stat": "23 mpg",
+            "text": "$4,580 more for a 2027 SR, a midsize truck"
+          },
+          {
+            "name": "Ford Ranger",
+            "price": 33550,
+            "stat": "23 mpg",
+            "text": "$5,405 more for a 2026 XL, Ford’s midsize truck"
+          }
+        ],
+        "note": "Starting prices before destination, from each maker’s site on December 6, 2026. Mpg is the EPA’s for each base truck with two-wheel drive."
+      },
+      "scores": {
+        "cards": [
+          {
+            "source": "Edmunds",
+            "url": "https://www.edmunds.com/ford/maverick/2027/",
+            "value": 7.9,
+            "scale": 10,
+            "display": "7.9",
+            "detail": "Ranked 1st of 2 small trucks; faults the bumpy ride"
+          },
+          {
+            "source": "Kelley Blue Book",
+            "url": "https://www.kbb.com/ford/maverick/2027/",
+            "value": 4.5,
+            "scale": 5,
+            "display": "4.5",
+            "detail": "Owners give it 4.2 out of 5 (56 reviews)"
+          },
+          {
+            "source": "U.S. News",
+            "url": "https://cars.usnews.com/cars-trucks/ford/maverick",
+            "value": 9.1,
+            "scale": 10,
+            "display": "9.1",
+            "detail": "2026 model; ranked 1st of 3 compact pickups"
+          },
+          {
+            "source": "J.D. Power",
+            "url": "https://www.jdpower.com/cars/2026/ford/maverick",
+            "value": 82,
+            "scale": 100,
+            "display": "82",
+            "detail": "2026 owner score; tied 3rd among midsize pickups"
+          }
+        ],
+        "note": "Edmunds and Kelley Blue Book scores are for the 2027, U.S. News and J.D. Power for the 2026, as published on December 6, 2026. They are not Steer Me Right ratings, and we have not averaged them."
+      },
+      "safety": {
+        "overall": 5,
+        "label": "NHTSA overall crash rating",
+        "vehicle": "2027 Maverick hybrid",
+        "rows": [
+          {
+            "label": "Frontal crash",
+            "stars": 5,
+            "note": "Driver 5, passenger 4"
+          },
+          {
+            "label": "Side crash",
+            "stars": 5
+          },
+          {
+            "label": "Rollover",
+            "stars": 4,
+            "note": "16.9% rollover risk, FWD hybrid"
+          },
+          {
+            "label": "IIHS small overlap front",
+            "grade": "Good"
+          },
+          {
+            "label": "IIHS moderate overlap front",
+            "grade": "Marginal",
+            "note": "Rear-seat passenger"
+          },
+          {
+            "label": "IIHS side",
+            "grade": "Good",
+            "note": "Updated test"
+          },
+          {
+            "label": "IIHS headlights",
+            "grade": "Acceptable",
+            "note": "XL and XLT; Good on Lobo, Lariat and Tremor"
+          },
+          {
+            "label": "IIHS crash prevention, vehicles",
+            "grade": "Acceptable"
+          },
+          {
+            "label": "IIHS crash prevention, pedestrians",
+            "grade": "Good"
+          },
+          {
+            "label": "IIHS child seat anchors (LATCH)",
+            "grade": "Acceptable"
+          }
+        ],
+        "recallsTitle": "Recalls by model year",
+        "recalls": [
+          {
+            "label": "2022",
+            "value": 28
+          },
+          {
+            "label": "2023",
+            "value": 21
+          },
+          {
+            "label": "2024",
+            "value": 15
+          },
+          {
+            "label": "2025",
+            "value": 12
+          },
+          {
+            "label": "2026",
+            "value": 7
+          },
+          {
+            "label": "2027",
+            "value": 0
+          }
+        ],
+        "reliability": "Consumer Reports rates the 2026 <a href=\"https://www.consumerreports.org/cars/ford/maverick/2026/reliability\" rel=\"noopener\">much more reliable than the average 2026 car</a>, from its owner survey.",
+        "note": "Crash ratings from <a href=\"https://www.nhtsa.gov/ratings\" rel=\"noopener\">NHTSA</a> and <a href=\"https://www.iihs.org/ratings/vehicle/ford/maverick-crew-cab-pickup/2026\" rel=\"noopener\">IIHS</a>, read December 6, 2026; NHTSA gives the AWD hybrid the same stars. Recall counts are NHTSA campaigns by model year, and several are shared with other Ford models. Check any used Maverick’s open recalls by VIN at <a href=\"https://www.nhtsa.gov/recalls\" rel=\"noopener\">NHTSA</a>."
+      },
+      "gallery": [
+        {
+          "file": "vehicle-ford-maverick-rear",
+          "width": 1920,
+          "height": 1302,
+          "alt": "White Ford Maverick XLT FX4, rear three-quarter view showing the stamped tailgate and the bed",
+          "caption": "XLT FX4, rear",
+          "author": "Kevauto",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Ford_Maverick_XLT_FX4,_rear_4.15.25.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "file": "vehicle-ford-maverick-tremor",
+          "width": 1920,
+          "height": 1081,
+          "alt": "Blue-gray Ford Maverick Tremor with orange accents and all-terrain tires, parked by an iron fence",
+          "caption": "2026 Tremor, Chilean market",
+          "author": "RL GNZLZ",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Maverick_Tremor_2026.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "note": "plate blurred"
+        },
+        {
+          "file": "vehicle-ford-maverick-interior",
+          "width": 1920,
+          "height": 1080,
+          "alt": "Ford Maverick dashboard with a center touchscreen, round climate knobs and a rotary gear selector",
+          "caption": "2022 cabin; the 2027 has a 13.2-inch screen",
+          "author": "deathpallie325",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Ford_Maverick_interior.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "note": "faces blurred"
+        },
+        {
+          "file": "vehicle-ford-maverick-lobo",
+          "width": 1920,
+          "height": 1180,
+          "alt": "Dark gray Ford Maverick Lobo with a black grille and black wheels on an auto show stand",
+          "caption": "2025 Lobo",
+          "author": "Kevauto",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Ford_Maverick_Lobo,_front_NYIAS_2025.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "note": "face blurred"
+        }
+      ]
     }
   ]
 }

@@ -1186,17 +1186,18 @@
           "Cancel before negotiations begin and you get a full refund. During negotiations, refund eligibility depends on the work already done. Read the <a href=\"/policy.html#refund-policy\">refund policy</a>."
         ]
       ],
-      "sourcesNote": "Trim-by-trim contents come from each price guide, or from U.S. News’s reviews for the trucks we have no guide for. The Frontier SV’s price is a 2026 figure from U.S. News; Nissan’s own page gave only the 2027 S King Cab. Our price guides cover the Tacoma, Colorado, Ranger, Silverado, Sierra, F-150, Tundra and Ram.",
+      "sourcesNote": "Trim-by-trim contents come from each price guide, or from U.S. News’s reviews for the trucks we have no guide for. The Frontier SV’s price is a 2026 figure from U.S. News; Nissan’s own page gave only the 2027 S King Cab. Our price guides cover the Maverick, Tacoma, Colorado, Ranger, Silverado, Sierra, F-150, Tundra and Ram.",
       "related": "<a href=\"/compare-car-quotes.html\">quote comparison worksheet</a>, <a href=\"/car-negotiation-service.html\">car negotiation service</a> and <a href=\"/blog-dealership-addons-complete-guide.html\">dealership add-ons guide</a>",
       "entries": [
         {
           "key": "maverick",
           "name": "Ford Maverick",
           "cls": "Compact",
-          "guide": null,
+          "guide": "ford-maverick-price.html",
           "year": "2027",
           "dest": 1845,
           "mpg": "38 combined",
+          "payRow": 0,
           "base": {
             "trim": "XL hybrid, FWD SuperCrew",
             "msrp": 28145

@@ -1,0 +1,603 @@
+{
+  "car": "Ford Maverick",
+  "key": "ford-maverick",
+  "checkedOn": "2026-12-06",
+  "purpose": "Powertrain facts for the Maverick price guide and a later \"is the Maverick hybrid worth it?\" page. Every figure carries the URL it was read from and the date.",
+  "epaMenu": {
+    "2026": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2026&make=Ford&model=<model>",
+    "2027": "https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=2027&make=Ford&model=<model>",
+    "models2026": [
+      "Maverick FWD",
+      "Maverick AWD",
+      "Maverick HEV FWD",
+      "Maverick HEV AWD",
+      "Maverick Lariat HEV AWD",
+      "Maverick Lobo AWD",
+      "Maverick Tremor AWD"
+    ],
+    "models2027": [
+      "Maverick HEV FWD",
+      "Maverick HEV AWD",
+      "Maverick Lariat HEV AWD",
+      "Maverick AWD FX4",
+      "Maverick Lobo AWD",
+      "Maverick Tremor AWD"
+    ],
+    "read": "2026-12-06"
+  },
+  "powertrains": {
+    "hybrid": {
+      "name": "2.5L full hybrid (Atkinson-cycle four-cylinder plus electric motor), power-split eCVT",
+      "horsepower": {
+        "value": 184,
+        "source": "https://www.ford.com/trucks/maverick/",
+        "read": "2026-12-06",
+        "note": "Ford’s 2027 FAQ: \"184 (combined)\". KBB (https://www.kbb.com/ford/maverick/2027/), U.S. News and J.D. Power list 191 hp; not reconciled."
+      },
+      "horsepowerOtherSources": {
+        "value": 191,
+        "source": "https://www.kbb.com/ford/maverick/2027/",
+        "read": "2026-12-06",
+        "note": "KBB styles table: 191 @ 5600 rpm, every hybrid style"
+      },
+      "torque": {
+        "value": null,
+        "source": null,
+        "read": "2026-12-06",
+        "note": "Not stated on any ford.com Maverick page read; Ford’s media spec sheets (fromtheroad.ford.com) refused scripted reads (HTTP 403). Open item."
+      },
+      "drive": [
+        "FWD",
+        "AWD (since the 2025 model year; 2022–2024 hybrids were FWD only)"
+      ],
+      "driveSource": {
+        "value": "AWD hybrid available since 2025",
+        "source": "https://www.ford.com/trucks/maverick/",
+        "read": "2026-12-06",
+        "note": "Ford FAQ on the 2027 page"
+      },
+      "fuelTank": {
+        "value": "13.8 gallons",
+        "source": "https://www.ford.com/trucks/maverick/models/xl/",
+        "read": "2026-12-06",
+        "note": "XL model page, Power and Handling"
+      },
+      "warranty": {
+        "value": "Hybrid/Electric Unique Components: 8 years/100,000 miles (basic 3 years/36,000; powertrain 5 years/60,000)",
+        "source": "https://www.ford.com/support/how-tos/warranty/warranties-and-coverage/what-is-the-ford-new-vehicle-limited-warranty/",
+        "read": "2026-12-06",
+        "note": "Ford New Vehicle Limited Warranty page; whichever comes first, from the warranty start date"
+      }
+    },
+    "ecoboost": {
+      "name": "2.0L EcoBoost turbo four-cylinder",
+      "horsepower": {
+        "value": 250,
+        "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+        "read": "2026-12-06",
+        "note": "Lobo page; also \"250 hp\" on the Tremor and Lobo cards on the 2027 overview"
+      },
+      "torque": {
+        "value": "280 lb-ft",
+        "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+        "read": "2026-12-06",
+        "note": "Lobo page: \"250 horsepower, with an equally powerful 280 lb-ft of torque\""
+      },
+      "transmissions": {
+        "XLT 302A and FX4": {
+          "value": "8-speed automatic",
+          "source": "https://www.ford.com/build-price/maverick/",
+          "read": "2026-12-06",
+          "note": "Build & Price, 2027 XLT 302A"
+        },
+        "Tremor": {
+          "value": "8-speed automatic",
+          "source": "https://www.ford.com/trucks/maverick/models/tremor/",
+          "read": "2026-12-06",
+          "note": "Tremor page and Build & Price"
+        },
+        "Lobo, Lobo Premium": {
+          "value": "7-speed quick shift transmission with paddle shifters",
+          "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+          "read": "2026-12-06",
+          "note": "Ford (Lobo page and Build & Price, 2026 and 2027). The EPA lists both the 2026 and 2027 Lobo as \"Automatic (S8)\" (ids 50084, 51133); not reconciled."
+        }
+      },
+      "drive": "AWD on the XLT (302A); Advanced 4WD with twin-clutch rear drive unit on the Lobo, Lobo Premium and Tremor (locking rear differential on the Tremor)",
+      "fuelTank": {
+        "value": "16.5 gallons",
+        "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+        "read": "2026-12-06",
+        "note": "Lobo and Tremor model pages"
+      }
+    }
+  },
+  "availability2027": {
+    "source": "https://www.ford.com/build-price/maverick/",
+    "read": "2026-12-06",
+    "note": "Build & Price at ZIP 90012. The 2027 XL model page still lists a 2.0L EcoBoost AWD among XL engines, but Build & Price offers only the hybrid on the XL and Lariat; Edmunds (https://www.edmunds.com/ford/maverick/2027/) also says the XL and Lariat are hybrid only for 2027.",
+    "trims": [
+      {
+        "trim": "XL",
+        "msrp": 28145,
+        "powertrains": [
+          {
+            "powertrain": "2.5L hybrid, eCVT, FWD",
+            "group": "100A",
+            "price": 0
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "101A",
+            "price": 3395,
+            "note": "101A adds only the hybrid AWD drivetrain"
+          }
+        ]
+      },
+      {
+        "trim": "XLT",
+        "msrp": 30745,
+        "powertrains": [
+          {
+            "powertrain": "2.5L hybrid, eCVT, FWD",
+            "group": "300A",
+            "price": 0
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "301A",
+            "price": 2395
+          },
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, AWD",
+            "group": "302A",
+            "price": 800,
+            "note": "FX4 Off-Road Package requires the EcoBoost"
+          }
+        ]
+      },
+      {
+        "trim": "Lobo",
+        "msrp": 32155,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 7-speed quick shift, Advanced 4WD",
+            "group": "Lobo",
+            "price": 0
+          }
+        ]
+      },
+      {
+        "trim": "Lariat",
+        "msrp": 34760,
+        "powertrains": [
+          {
+            "powertrain": "2.5L hybrid, eCVT, FWD",
+            "group": "500A",
+            "price": 0,
+            "note": "\"All-new front-wheel-drive option (500A)\" per the 2027 overview"
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "501A",
+            "price": 2395
+          }
+        ]
+      },
+      {
+        "trim": "Tremor",
+        "msrp": 37155,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, Advanced 4WD with locking rear differential",
+            "group": "602A",
+            "price": 0,
+            "note": "Lariat Luxury Package shown as included"
+          }
+        ]
+      },
+      {
+        "trim": "Lobo Premium",
+        "msrp": 37155,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 7-speed quick shift, Advanced 4WD",
+            "group": "Lobo Premium",
+            "price": 0,
+            "note": "Only in Build & Price; overview lists five trims. Lariat Luxury Package shown as included."
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "value": {
+          "4K Tow Package": 995,
+          "appliesTo": "AWD builds (read on the 2027 XL AWD and XLT AWD hybrid); not on Lobo or Tremor"
+        },
+        "source": "https://www.ford.com/build-price/maverick/",
+        "read": "2026-12-06",
+        "note": "Lariat AWD price not read; KBB lists $995 for the XLT with either engine (https://www.kbb.com/ford/maverick/2027/xlt/options/?intent=buy-new&vehicleid=483791&category=pickup)"
+      },
+      {
+        "value": {
+          "XLT Luxury Package": 1995,
+          "Lariat Luxury Package": 1595,
+          "Ford Co-Pilot360 (XLT)": 995
+        },
+        "source": "https://www.ford.com/build-price/maverick/",
+        "read": "2026-12-06"
+      }
+    ],
+    "destination": {
+      "value": 1845,
+      "source": "https://www.ford.com/build-price/maverick/",
+      "read": "2026-12-06",
+      "note": "Ford’s \"Total MSRP\" adds a $695 lease acquisition fee; ignored"
+    }
+  },
+  "availability2026": {
+    "source": "https://www.ford.com/build-price/maverick/2026/",
+    "read": "2026-12-06",
+    "note": "Ford’s 2026 overview (https://www.ford.com/trucks/maverick/2026/) prices the hybrid builds (XL $28,145, XLT $30,645, Lariat $38,090) and says the hybrid is standard on XL, XLT and Lariat; Build & Price starts from cheaper 2.0L EcoBoost builds.",
+    "trims": [
+      {
+        "trim": "XL",
+        "msrp": 27145,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, FWD",
+            "price": 0
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, FWD",
+            "price": 1000
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "101A",
+            "price": 3220,
+            "note": "$1,000 hybrid plus $2,220 for 101A; the EcoBoost is FWD only on the 2026 XL"
+          }
+        ]
+      },
+      {
+        "trim": "XLT",
+        "msrp": 29645,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, FWD",
+            "group": "300A",
+            "price": 0
+          },
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, AWD",
+            "group": "302A",
+            "price": 1000,
+            "note": "Build tool dialog: removes 300A, +$1,000"
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, FWD",
+            "price": 1000
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "301A",
+            "price": 3220,
+            "note": "301A listed at $2,220 over the hybrid FWD build ($30,645 + $2,220 = $32,865, matching iSeeCars’ 2026 AWD XLT)"
+          }
+        ]
+      },
+      {
+        "trim": "Lobo",
+        "msrp": 35930,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 7-speed quick shift, Advanced 4WD",
+            "group": "402A",
+            "price": 0
+          },
+          {
+            "powertrain": "same, with Equipment Group 702A (Lobo High)",
+            "group": "702A",
+            "price": 5495,
+            "note": "702A build totals $41,425"
+          }
+        ]
+      },
+      {
+        "trim": "Lariat",
+        "msrp": 35870,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, AWD",
+            "group": "502A",
+            "price": 0
+          },
+          {
+            "powertrain": "2.5L hybrid, eCVT, AWD",
+            "group": "501A",
+            "price": 2220
+          }
+        ],
+        "note": "AWD only in 2026"
+      },
+      {
+        "trim": "Tremor",
+        "msrp": 40645,
+        "powertrains": [
+          {
+            "powertrain": "2.0L EcoBoost, 8-speed, Advanced 4WD",
+            "group": "602A",
+            "price": 0
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "value": {
+          "4K Tow Package (Lariat EcoBoost)": 745,
+          "XLT Luxury Package": 1890,
+          "Ford Co-Pilot360 (XL, XLT)": 795
+        },
+        "source": "https://www.ford.com/build-price/maverick/2026/",
+        "read": "2026-12-06"
+      }
+    ],
+    "destination": {
+      "value": 1845,
+      "source": "https://www.ford.com/build-price/maverick/2026/",
+      "read": "2026-12-06"
+    }
+  },
+  "epa": [
+    {
+      "year": 2027,
+      "epaId": 51127,
+      "label": "Maverick HEV FWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "FWD",
+      "city": 42,
+      "highway": 35,
+      "combined": 38,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51127",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2027,
+      "epaId": 51132,
+      "label": "Maverick HEV AWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "AWD",
+      "city": 40,
+      "highway": 34,
+      "combined": 37,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51132",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2027,
+      "epaId": 51135,
+      "label": "Maverick Lariat HEV AWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "AWD",
+      "city": 39,
+      "highway": 32,
+      "combined": 36,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51135",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2027,
+      "epaId": 51131,
+      "label": "Maverick AWD FX4",
+      "powertrain": "2.0L EcoBoost, 8-speed",
+      "drive": "AWD",
+      "city": 20,
+      "highway": 28,
+      "combined": 23,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51131",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2027,
+      "epaId": 51133,
+      "label": "Maverick Lobo AWD",
+      "powertrain": "2.0L EcoBoost, Auto (S8) per EPA",
+      "drive": "AWD",
+      "city": 21,
+      "highway": 29,
+      "combined": 24,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51133",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2027,
+      "epaId": 51134,
+      "label": "Maverick Tremor AWD",
+      "powertrain": "2.0L EcoBoost, Auto (S8)",
+      "drive": "AWD",
+      "city": 20,
+      "highway": 26,
+      "combined": 22,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/51134",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50078,
+      "label": "Maverick HEV FWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "FWD",
+      "city": 42,
+      "highway": 35,
+      "combined": 38,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50078",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50083,
+      "label": "Maverick HEV AWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "AWD",
+      "city": 40,
+      "highway": 34,
+      "combined": 37,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50083",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50086,
+      "label": "Maverick Lariat HEV AWD",
+      "powertrain": "2.5L hybrid, eCVT",
+      "drive": "AWD",
+      "city": 39,
+      "highway": 32,
+      "combined": 36,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50086",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50077,
+      "label": "Maverick FWD",
+      "powertrain": "2.0L EcoBoost, 8-speed",
+      "drive": "FWD",
+      "city": 23,
+      "highway": 32,
+      "combined": 26,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50077",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50082,
+      "label": "Maverick AWD",
+      "powertrain": "2.0L EcoBoost, 8-speed",
+      "drive": "AWD",
+      "city": 22,
+      "highway": 30,
+      "combined": 25,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50082",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50084,
+      "label": "Maverick Lobo AWD",
+      "powertrain": "2.0L EcoBoost, Auto (S8) per EPA",
+      "drive": "AWD",
+      "city": 21,
+      "highway": 30,
+      "combined": 24,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50084",
+      "read": "2026-12-06"
+    },
+    {
+      "year": 2026,
+      "epaId": 50085,
+      "label": "Maverick Tremor AWD",
+      "powertrain": "2.0L EcoBoost, Auto (S8)",
+      "drive": "AWD",
+      "city": 21,
+      "highway": 27,
+      "combined": 23,
+      "source": "https://www.fueleconomy.gov/ws/rest/vehicle/50085",
+      "read": "2026-12-06"
+    }
+  ],
+  "epaGaps": "No 2027 EPA row for the XLT 2.0L EcoBoost AWD without FX4 (the 2026 was 22/30/25) or for the new 2027 Lariat FWD hybrid. The 2027 rows were created 2026-11-19. Ford’s site disclosures quote both 42/36/39 and 42/35/38 for the hybrid; the EPA says 42/35/38.",
+  "towing": [
+    {
+      "value": {
+        "config": "Any Maverick, standard",
+        "lbs": 2000
+      },
+      "source": "https://www.ford.com/trucks/maverick/",
+      "read": "2026-12-06",
+      "note": "Ford FAQ: standard 2,000 lb"
+    },
+    {
+      "value": {
+        "config": "2.5L hybrid AWD or 2.0L EcoBoost AWD with the 4K Tow Package",
+        "lbs": 4000
+      },
+      "source": "https://www.ford.com/trucks/maverick/",
+      "read": "2026-12-06",
+      "note": "Not available on Lobo or Tremor; 4K Tow requires AWD (Class III hitch)"
+    },
+    {
+      "value": {
+        "config": "Lobo",
+        "lbs": 2000
+      },
+      "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+      "read": "2026-12-06"
+    },
+    {
+      "value": {
+        "config": "Tremor",
+        "lbs": 2000
+      },
+      "source": "https://www.ford.com/trucks/maverick/models/tremor/",
+      "read": "2026-12-06"
+    }
+  ],
+  "payload": [
+    {
+      "value": {
+        "config": "Max, AWD 2.0L EcoBoost and FWD 2.5L hybrid (excludes Lobo, Tremor)",
+        "lbs": 1500
+      },
+      "source": "https://www.ford.com/trucks/maverick/",
+      "read": "2026-12-06",
+      "note": "Ford disclosure; XL, XLT and Lariat model pages also show 1,500 max"
+    },
+    {
+      "value": {
+        "config": "Lobo",
+        "lbs": 1125
+      },
+      "source": "https://www.ford.com/trucks/maverick/models/lobo/",
+      "read": "2026-12-06"
+    },
+    {
+      "value": {
+        "config": "Tremor",
+        "lbs": 1161
+      },
+      "source": "https://www.ford.com/trucks/maverick/models/tremor/",
+      "read": "2026-12-06"
+    },
+    {
+      "value": {
+        "config": "Hybrid AWD",
+        "lbs": null
+      },
+      "source": null,
+      "read": "2026-12-06",
+      "note": "Ford does not state it. KBB’s spec table for a hybrid AWD style shows 1,400 lb (secondary; https://www.kbb.com/ford/maverick/2027/)."
+    }
+  ],
+  "performance": [
+    {
+      "value": {
+        "test": "0–60 mph, Maverick hybrid",
+        "seconds": 8.4
+      },
+      "source": "https://www.edmunds.com/ford/maverick/2027/",
+      "read": "2026-12-06",
+      "note": "Edmunds’ own test, published on its 2027 review page"
+    }
+  ],
+  "conflictsToResolve": [
+    "Hybrid horsepower: Ford FAQ 184 combined vs 191 at KBB, U.S. News and J.D. Power.",
+    "Hybrid torque: not on ford.com consumer pages.",
+    "Lobo transmission: Ford 7-speed quick shift vs EPA Auto (S8).",
+    "2027 XL engines: model page lists 2.0L EcoBoost AWD; Build & Price offers hybrid only.",
+    "2026 starting prices: overview (hybrid) vs Build & Price (gas) for XL, XLT and Lariat."
+  ]
+}
