@@ -182,3 +182,11 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Broker wording:** its page titles say "Full Service Car Brokers", "Car Lease Brokers" and "Auto Broker Specialists", but its FAQ answers "Is Authority Auto a broker?" with "No." The page reports both without guessing why.
 - **Not repeated:** deals-negotiated and total-savings figures, testimonials and the media and Edmunds endorsements its pages cite.
 - **Wiring** as for the pages above: `competitorPages`, Related lines on every comparison page, a hub link from its Authority Auto section, Resources card and ItemList (126 entries), sitemap, `llms.txt`, inventory, query-map and `COMPARISON-PAGES-2026-10-18`.
+
+## Update 2026-12-07 (night): Consumer Reports Build & Buy review
+
+`/consumer-reports-build-and-buy-vs-car-buying-service.html` ("Consumer Reports Build & Buy Review (2026): Who Runs It, Who Pays") owns consumer reports build and buy review, consumer reports car buying service, and whether CR makes money from it. It completes the set of member programs on the hub that now have their own page (Costco, AAA, Navy Federal, CR).
+
+- **Sources** (`CMP-CR-01`, `02`): CR's Build & Buy page, read in a browser (TrueCar provides and operates it; "Consumer Reports collects a fee from TrueCar for vehicles purchased from a TrueCar dealer"; "no financial relationship with any dealer"; "Each dealer sets its own pricing"; membership needed for member-only savings; its own tip to refuse dealer-prep charges), and TrueCar's September 2025 10-Q for the partner list and dealer fees, its wording confirmed verbatim in a browser the same day.
+- **Not repeated:** the page's average-savings figure, dealer count and customer review.
+- **Wiring** as above. The hub links it from its Consumer Reports section. Resources ItemList is now 127 entries.
