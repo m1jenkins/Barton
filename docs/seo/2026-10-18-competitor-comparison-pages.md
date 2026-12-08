@@ -248,3 +248,9 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Page:** `/carbargains-vs-car-buying-service.html`, titled "CarBargains Shut Down: What to Use Instead in 2026", for people still searching for Consumers' Checkbook's dealer-bidding service. In `competitorPages`; the hub's "Is CarBargains still running?" answer and every competitor page's Related line link it.
 - **Source (`CMP-KB-01`), read December 7:** Checkbook's CarBargains URL now redirects to its car buying strategies page, which opens with the closing notice (stopped September 15, 2023; 32 years; dealers bid; closed for lack of demand and changing market conditions). No fee or other old CarBargains detail is stated, since the notice gives none.
 - **Recheck:** quarterly. If Checkbook restarts the service or removes the notice, update the page.
+
+## Update 2026-12-07 (night): Capital One Auto Navigator review
+
+- **Page:** `/capital-one-auto-navigator-vs-car-buying-service.html`, titled "Capital One Auto Navigator Review: Who Pays It and Who Negotiates". In `competitorPages`; the hub's Costco paragraph and every competitor page's Related line link it.
+- **Sources (`CMP-C1-01` to `03`), read in a browser December 7:** the Auto Navigator homepage, FAQ and disclosures. The disclosures carry the money facts: some network dealers pay Capital One and get a "Dealer Partner" badge, some lenders pay it when you finance with them, and the advertised price comes from the dealer. The page only describes Auto Navigator as a shopping and pre-qualification tool and makes no claim that Steer Me Right negotiates financing.
+- **Monthly recheck:** the Dealer Partner and lender-payment sentences in the disclosures, and the FAQ's "not final" and "free to do so" lines.
