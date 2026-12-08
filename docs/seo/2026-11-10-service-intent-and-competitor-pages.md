@@ -78,3 +78,14 @@ Under Mason's December 7 instruction to write articles that capture searches for
 - **What it doesn't say:** whether dealers usually lower the fee (no first-hand claim), or anything about other states.
 - **Query ownership:** "dealer doc fee", "are dealer doc fees negotiable", "texas doc fee limit" and "california doc fee cap" (query-map rows dated 2026-12-08).
 - **Test set:** `servicePages`. Inbound links: Resources card and the Related lines on the negotiation, extra fees, cost, out-of-state and CarMax pages. Recheck quarterly, and watch the Texas Register for the § 84.205 amendments.
+
+## Update 2026-12-08: can you return a car
+
+`can-you-return-a-car.html` answers "can you return a car after buying it" and the 3-day-law searches. It's in `servicePages` in the comparison test and in `web-analytics.js`'s `publicPaths`, which moved `script.js`'s hash on every page and re-pinned `austin.html`.
+
+- **Federal:** the FTC's Cooling-Off Rule page (`CMP-RT-01`), quoted for its own exclusions: sales finished at the seller's permanent place of business, vehicles sold at temporary locations, and sales made entirely online. The page doesn't say "no federal right" flatly.
+- **California:** only the DMV's CARS Act summary (`CMP-RT-02`), with its own hedges ("around 400 miles", $200 to $600, "only a summary of the law"). SB 766 itself couldn't be read (leginfo's robots.txt). The page makes no claim about whether the right reaches online retailers or leases, and quotes no restocking percentage.
+- **Retailers:** CarMax's 10-day FAQ was reread December 8 (`CMP-RT-03`; its browser tab title says 30 days, the answer says 10). Carvana's rows are copies of `CMP-CK-02` and `CMP-CK-04`.
+- **Other states:** no claims. The noindex Texas laws page isn't linked.
+- **Plans:** $395 appears only with new cars, and Pro at $695 with used and CPO.
+- Related lines added on `carvana-vs-carmax.html`, `carmax-vs-car-buying-service.html`, `carvana-vs-car-buying-service.html`, `used-car-buying-service.html` and `carvana-alternatives.html`.

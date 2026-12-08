@@ -14,7 +14,7 @@ const publicPaths = new Set(['/', '/index.html', '/about.html', '/how-it-works.h
   '/car-negotiation-service.html', '/car-buyers-advocate.html', '/car-buying-concierge.html', '/car-finder-service.html',
   '/new-car-buying-service.html', '/car-buying-help.html',
   '/cars-selling-below-msrp.html', '/new-car-deals-this-month.html', '/best-compact-suvs.html',
-  '/best-hybrid-suvs-under-35000.html', '/cheapest-new-pickup-trucks.html', '/dealer-doc-fees.html']);
+  '/best-hybrid-suvs-under-35000.html', '/cheapest-new-pickup-trucks.html', '/dealer-doc-fees.html', '/can-you-return-a-car.html']);
 const publicPathPatterns = [
   /^\/[a-z0-9-]+-price\.html$/, // vehicle price guides
   /^\/(?!blog-)[a-z0-9-]+-vs-[a-z0-9-]+\.html$/, // car-versus-car pages (blog-*-vs-* stay noindex)
