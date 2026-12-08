@@ -226,3 +226,4 @@ Same instruction as above. These target the member car-buying programs (credit u
 - Costco rows (`CMP-SC-03`, `04`) reuse the AAA vs Costco wording. The hub's Costco section and the programs roundup link the page.
 - The programs roundup now has a Sam's Club row (source `CMP-PG-10`, same page as `CMP-SC-01`), so its TrueCar count reads "five of the six".
 - **Open item for Mason:** whether the $395 and $695 plans negotiate leases. The homepage only lists a lease check on Private Client. Until Mason says, no lease-broker comparison page.
+- **Automatch rechecked December 7, 2026 (night):** the homepage still has packages, reviews and advice links but no terms on who negotiates, refunds, payment timing or dealer money. Still no page. Its hub entry stays as is.
