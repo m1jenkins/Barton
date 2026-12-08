@@ -231,3 +231,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 ## Update 2026-12-07 (night): Carvana vs CarMax page
 
 `/carvana-vs-carmax.html` is a head-to-head of the two no-haggle used-car retailers for the "carvana vs carmax" searches. It reuses the Carvana and CarMax sources and adds two new Carvana help answers: the shipping vs delivery fee answer and the warranty answer (100 days or 4,189 miles). Sources are `CMP-CK-01` to `16`. CarMax’s limited warranty varies by state (30 days, or longer in CT, MN, RI, MA, NJ and NY), so the page never says Carvana’s is longer everywhere. Change it together with the two "can you negotiate" pages when either company changes a term. It names no prices for either company's cars.
+
+## Update 2026-12-07 (night): questions-to-ask guide
+
+`car-buying-service-questions.html` is a service page (recorded in [2026-11-10-service-intent-and-competitor-pages.md](2026-11-10-service-intent-and-competitor-pages.md)), but it quotes Authority Auto, Delivrd, Car Pal and CarEdge (`CMP-QA-01` to `08`), so include it in the monthly recheck: Authority Auto's and Delivrd's no-commission lines, Delivrd's change fees, refund rule and "New Cars Only" heading, Car Pal's Beat Your Best Deal split and surcharge, and CarEdge's refund rule, timing and dealer plans. On December 31 it needs no change, since it doesn't quote CarEdge's sale.
