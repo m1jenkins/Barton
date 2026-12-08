@@ -519,6 +519,10 @@ Before writing a competitor page, write the claim into its row first. The audit 
 - Cartelligent was read again by mistake on December 8 before the earlier terms note was found. Its terms bar automated use and crawling, so nothing from that read was used.
 - Recheck prices monthly and the rest quarterly, matching the copied rows' review dates.
 
+## Update 2026-12-08: CarMax vs CarGurus
+
+`carmax-vs-cargurus.html` compares a used-car retailer with a dealer listings site. It passed the pairing checks: both sides have December 7 rows (copied into `CMP-MG-01` to `09` from `CMP-KM-01` to `07` and `CMP-CG-01` and `02`), a search for "carmax vs cargurus" returns several pages titled with that pairing, and the page says something neither review does: CarMax's written seven-day appraisal offer as a number to take to a CarGurus dealer. Dated December 7 to match the reads. Recheck quarterly.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
