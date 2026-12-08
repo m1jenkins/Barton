@@ -278,7 +278,7 @@
     <script defer src="accessibility.js"></script>
     <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
     <link rel="stylesheet" href="/buying/inquiry.css?v=871fcd8e9289">
-    <link rel="stylesheet" href="/buying/home-wise.css?v=4f79b870eee1">
+    <link rel="stylesheet" href="/buying/home-wise.css?v=99455978e004">
     <script>
       // Logo intro: the Miata drives in on the first page of a visit (logo-motion.js). Without it, the logo shows after 2.5s.
       try { if (!sessionStorage.getItem('dr-logo-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) { document.documentElement.classList.add('logo-intro'); window.driveRightLogoFallback = setTimeout(() => document.documentElement.classList.remove('logo-intro'), 2500); } } catch {}
@@ -523,6 +523,69 @@
         <button type="button" class="wz-btn wz-btn--outline" data-open-inquiry data-cta-location="plans">Talk to Mason first</button>
       </div>
       <p class="wz-fine wz-center">The 200 miles are measured from your ZIP code. The fee doesn’t cover the car, taxes or registration. <a href="/policy.html#refund-policy">Refund policy</a></p>
+    </div>
+  </section>
+
+  <section class="wz-section wz-picks" id="masons-picks" aria-labelledby="picks-title">
+    <div class="wz-wrap">
+      <div class="wz-picks-head">
+        <span class="wz-picks-kicker">December 2026 · 2 deals worth watching</span>
+        <h2 id="picks-title" class="wz-display wz-display--md">Mason’s picks of the month</h2>
+        <p class="wz-lead">Two models I’d put at the top of a car search this month based on dealer inventory and real quotes.</p>
+      </div>
+      <div class="wz-picks-grid">
+        <article class="wz-pick">
+          <picture class="wz-pick-photo">
+            <source type="image/avif" srcset="/assets/external/optimized/vehicle-ford-f-150-xlt-640.avif 640w, /assets/external/optimized/vehicle-ford-f-150-xlt-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 72px), 520px">
+            <source type="image/webp" srcset="/assets/external/optimized/vehicle-ford-f-150-xlt-640.webp 640w, /assets/external/optimized/vehicle-ford-f-150-xlt-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 72px), 520px">
+            <img src="/assets/external/optimized/vehicle-ford-f-150-xlt-640.webp" alt="Black Ford F-150 with orange grille accents on an auto show floor" width="640" height="400" loading="lazy" decoding="async">
+          </picture>
+          <div class="wz-pick-head">
+            <h3>2026 Ford F-150 (All Trims)</h3>
+            <span class="wz-pick-tag">Up to $15k off MSRP</span>
+          </div>
+          <div class="wz-pick-note">
+            <div class="wz-pick-author">
+              <img src="/assets/buying/mason-avatar-96.webp" alt="Mason, founder of Steer Me Right, smiling outdoors" width="38" height="38" loading="lazy" decoding="async">
+              <div>
+                <strong>Why Mason picked it</strong>
+                <small>All trims · Clearing out before 2027s arrive</small>
+              </div>
+            </div>
+            <blockquote><p>“The F-150 continues to be the best truck in the half-ton segment with great engine options, technology, and trims for almost every budget. Dealers are doing massive discounts off MSRP to move units before the ’27s start hitting lots. Not unheard of to get $15k off sticker!”</p></blockquote>
+          </div>
+          <div class="wz-pick-actions">
+            <button type="button" class="wz-btn wz-btn--forest wz-btn--sm" data-open-inquiry data-cta-location="masons-picks">Have Mason find one</button>
+            <a href="/ford-f-150-price.html" class="wz-text-link">F-150 price guide</a>
+          </div>
+        </article>
+        <article class="wz-pick">
+          <picture class="wz-pick-photo">
+            <source type="image/avif" srcset="/assets/external/optimized/vehicle-mazda-cx-5-front-640.avif 640w, /assets/external/optimized/vehicle-mazda-cx-5-front-960.avif 960w" sizes="(max-width: 900px) calc(100vw - 72px), 520px">
+            <source type="image/webp" srcset="/assets/external/optimized/vehicle-mazda-cx-5-front-640.webp 640w, /assets/external/optimized/vehicle-mazda-cx-5-front-960.webp 960w" sizes="(max-width: 900px) calc(100vw - 72px), 520px">
+            <img src="/assets/external/optimized/vehicle-mazda-cx-5-front-640.webp" alt="Red Mazda CX-5 parked on a dark showroom floor" width="640" height="400" loading="lazy" decoding="async">
+          </picture>
+          <div class="wz-pick-head">
+            <h3>2026 Mazda CX-5</h3>
+            <span class="wz-pick-tag">4–5% under MSRP</span>
+          </div>
+          <div class="wz-pick-note">
+            <div class="wz-pick-author">
+              <img src="/assets/buying/mason-avatar-96.webp" alt="Mason, founder of Steer Me Right, smiling outdoors" width="38" height="38" loading="lazy" decoding="async">
+              <div>
+                <strong>Why Mason picked it</strong>
+                <small>$1,500–$2,100 off sticker · Well-stocked lots</small>
+              </div>
+            </div>
+            <blockquote><p>“While Toyota and Honda dealers still play markup games on compact SUVs, Mazda lots have real inventory and far fewer mandatory add-ons. It drives better than anything in its class and you can buy one cleanly under sticker.”</p></blockquote>
+          </div>
+          <div class="wz-pick-actions">
+            <button type="button" class="wz-btn wz-btn--forest wz-btn--sm" data-open-inquiry data-cta-location="masons-picks">Have Mason find one</button>
+            <a href="/mazda-cx-5-price.html" class="wz-text-link">CX-5 price guide</a>
+          </div>
+        </article>
+      </div>
+      <p class="wz-picks-foot">Shopping for a different model? <a href="/cars-selling-below-msrp.html">See all cars selling below MSRP</a></p>
     </div>
   </section>
 
