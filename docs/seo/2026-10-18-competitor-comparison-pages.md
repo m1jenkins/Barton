@@ -421,6 +421,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Also:** the query map's "carbuying review" row was dropped, since it reads as a generic car buying review search rather than CarBuy.ing's brand.
 - **Monthly recheck:** the $800 fee and whether a refund rule or terms page has appeared.
 
+## Update 2026-12-07 (night): TrueCar review
+
+- **Page:** `/truecar-vs-car-buying-service.html`, titled "TrueCar Review (2026): Is It Worth It, and Who Pays It?". TrueCar was named in 21 of the AI-answer baseline rows, third after CarEdge and Costco, and had no page of its own. It covers what TrueCar does, who pays it, whether its price is negotiable, the programs that run on it and its 2026 status. The slug follows the `-vs-car-buying-service` pattern, so `web-analytics.js` didn't change. In `competitorPages`; the hub's Consumer Reports entry links it beside CarEdge vs TrueCar, and every competitor page's Related line links it. No hub row, refund-guide or cost-page change, since TrueCar charges shoppers nothing.
+- **No new reads:** truecar.com still blocks automated reads, so nothing was retried. `CMP-TR-01` to `03` copy `CMP-TC-03` (the Q3 2025 10-Q), `CMP-TC-04` (the EDGAR filing list) and `CMP-NF-01` (Navy Federal's page, the source for "Each dealer sets its own pricing"), with their original dates.
+- **Query map:** "truecar alternatives" and "does truecar negotiate for you" moved here from `caredge-vs-truecar.html`, which keeps "how does truecar make money" and the CarEdge-versus rows. New rows: truecar review(s), is truecar worth it, legit, free, price negotiable, do dealers pay truecar.
+- **Recheck quarterly** with the other TrueCar pages. If truecar.com becomes readable, add its own pages here first.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
