@@ -199,3 +199,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Definition** of a car buying program is USAA's own (`CMP-PG-09`).
 - Other rows (`CMP-PG-01` to `04`, `06` to `08`) reuse the sources and wording already registered for the Costco, AAA, Navy Federal, CR and TrueCar pages; change them together.
 - The hub introduces it just above its Costco section. Resources ItemList is now 128 entries.
+
+## Update 2026-12-07 (night): Carvana page
+
+`/carvana-vs-car-buying-service.html` ("Can You Negotiate With Carvana? Carvana vs a Car Buying Service") answers the question people actually type (can you negotiate with Carvana, does Carvana negotiate trade-ins). It is built around the honest answer: nobody can lower a Carvana price, so the service's role is to see whether dealers beat Carvana's total.
+
+- **Sources:** Carvana's help center (`CMP-CV-01` to `05`; answers load client-side, so read them in a browser) and its 2025 Form 10-K (`CMP-CV-06`). Not repeated: the "priced as competitively as possible" claim and the customer rating in the 10-K.
+- **Plans:** used cars are Pro only, so the page compares Carvana with Steer Me Right Pro at $695 and names $395 only as the new-car plan. The used-car inspection is a Private Client feature and is not offered here.
+- **New cars:** don't say Carvana sells only used cars. Its 10-K calls it a used-car platform but also records five franchise dealership purchases in 2025.
+- The hub mentions it in one line after its lower-cost table, not under "How each one works".
