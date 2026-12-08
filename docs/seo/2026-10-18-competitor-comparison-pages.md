@@ -435,10 +435,17 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Query map:** "costco auto program vs truecar", "costco vs truecar car buying" and "is costco car buying truecar" moved here from the Costco review. New rows: costco or truecar, does costco use truecar, truecar vs costco.
 - **Recheck quarterly** with the Costco and TrueCar pages.
 
+## Update 2026-12-07 (night): CarGurus vs TrueCar
+
+- **Page:** `/cargurus-vs-truecar.html`, titled "CarGurus vs TrueCar (2026): Deal Ratings, Prices and Who Pays". A common pairing for shoppers comparing price tools, and both are cited in AI price answers. In `competitorPages`; every competitor page's Related line links it. No hub change.
+- **No new reads:** `CMP-GT-01` to `04` copy `CMP-CG-01`/`02` (CarGurus' how-it-works page and 2025 10-K) and `CMP-TC-03`/`04` (TrueCar's Q3 2025 10-Q and filing list) with their original dates. CarGurus facts are paraphrased with no direct quotes from its site, given its terms (see the CarGurus note below). The page doesn't say CarGurus is free to shoppers, since no row says so.
+- **Query map:** new rows for cargurus vs truecar, truecar vs cargurus, cargurus or truecar, is cargurus better than truecar.
+- **Recheck quarterly** with the CarGurus and TrueCar pages.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
-- **CarGurus:** its terms bar systematic automated extraction except under the Robots Exclusion Protocol (`/about/` isn't disallowed), and say Site Content may not be reproduced or publicly displayed except as they allow. The page uses short attributed quotes like every page in this family. Pull it if you read the terms differently.
+- **CarGurus (also covers `cargurus-vs-truecar.html`):** its terms bar systematic automated extraction except under the Robots Exclusion Protocol (`/about/` isn't disallowed), and say Site Content may not be reproduced or publicly displayed except as they allow. The page uses short attributed quotes like every page in this family. Pull it if you read the terms differently.
 - **Rolo Rides:** a small Austin competitor whose review names its founder, Andrew Eder, from his own FAQ. Pull it if you'd rather not run it.
 - **Delivrd "up front":** the hub, `caredge-vs-delivrd.html` and `delivrd-vs-car-pal.html` say Delivrd is paid up front, from `CMP-HUB-13`'s paraphrase of its service agreement. A December 7 read of that agreement found no payment-timing words (only the refund-before-work rule), and the Insta-Pay page is the checkout. Worth a look when you next read Delivrd's pages.
 - **Deal Drvn:** a $600 competitor that came up in AI answers. Its review describes its new-car guarantee in its own words and doesn't name its founder.
