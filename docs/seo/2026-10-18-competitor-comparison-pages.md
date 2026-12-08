@@ -362,6 +362,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sources (`CMP-DO-01` to `05`):** copies of the same night's Delivrd reads (`CMP-DA-01` to `03`: deal page, service agreement, about page) and Costco reads (`CMP-EC-03`, `04`: homepage, privacy policy). No new site reads.
 - **Monthly recheck:** with the Delivrd and Costco brand pages; change this page the same day if either changes.
 
+## Update 2026-12-07 (night): Delivrd vs TrueCar
+
+- **Page:** `/delivrd-vs-truecar.html`, titled "Delivrd vs TrueCar: Who Negotiates and Who Pays Them". TrueCar (21) and Delivrd (20) were among the most-named services in non-brand answers in the [December 6 baseline](2026-12-06-ai-answer-baseline.md). In `competitorPages`; every competitor page's Related line links it. No hub entry. Only the head-to-head searches map to it; "truecar alternatives" and "does truecar negotiate for you" stay on `caredge-vs-truecar.html`.
+- **Sources (`CMP-DT-01` to `05`):** copies of the same night's Delivrd reads (`CMP-DA-01` to `03`) and TrueCar's SEC rows (`CMP-TC-03`, `04`: the Q3 2025 10-Q and the EDGAR filing index showing its Form 15). truecar.com blocks automated reads, so the page says TrueCar facts come from its filings. It leaves out the merger price and the co-branded partner list.
+- **Monthly recheck:** with the Delivrd brand pages, and EDGAR for any new TrueCar filing.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
