@@ -208,3 +208,11 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Plans:** used cars are Pro only, so the page compares Carvana with Steer Me Right Pro at $695 and names $395 only as the new-car plan. The used-car inspection is a Private Client feature and is not offered here.
 - **New cars:** don't say Carvana sells only used cars. Its 10-K calls it a used-car platform but also records five franchise dealership purchases in 2025.
 - The hub mentions it in one line after its lower-cost table, not under "How each one works".
+
+## Update 2026-12-07 (night): CarMax page
+
+`/carmax-vs-car-buying-service.html` ("Can You Negotiate at CarMax? CarMax vs a Car Buying Service") follows the Carvana page's pattern for the CarMax negotiation, doc fee and return searches. Sources: CarMax's help center (`CMP-KM-01` to `04`) and its Form 10-K for the fiscal year ended February 28, 2026 (`CMP-KM-05`).
+
+- **Return window:** the help article's page title says 30 days, but its answer and the 10-K both say 10 days. The page states 10 days. Recheck if CarMax fixes the title.
+- **Fairness:** CarMax charges no doc or processing fees and pays consultants a flat per-car commission. The page says so plainly; don't imply it adds dealer fees.
+- The Carvana page, hub line and every competitor page's Related line link it.
