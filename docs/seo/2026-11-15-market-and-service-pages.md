@@ -157,3 +157,7 @@ Seventeen city pages now exist, and the site would pass twenty with the next wav
 ## Records
 
 `sitemap.xml`, `llms.txt`, `blog.html` (`ItemList` positions 22 to 39 for the hub and the seventeen cities), `car-buying-service.html` (links), `data/content-inventory.csv` (one row per page), `docs/seo-execution/query-map.csv` (`local_service` and `service_intent` rows, `SEO-2026-11-15`), `data/claims.csv` (`MARKET-PAGES-2026-11-15`, `MARKET-PAGES-2026-11-17`, `MARKET-PAGES-2026-11-17-B`, `MARKET-PAGES-2026-11-18`), `data/source-registry.csv` (`MKT-*`), `data/market-maps/*.svg`, `scripts/_tests/market-pages.test.mjs`, `package.json` and `.github/workflows/checks.yml` (`check:markets`).
+
+## Update 2026-12-08: Related line
+
+The city pages' Related line (in `scripts/render-market-pages.mjs`) now also links `car-buying-service-out-of-state.html`, the out-of-state buying guide. Rebuilt with `npm run build:markets`; only that line changed on each page.
