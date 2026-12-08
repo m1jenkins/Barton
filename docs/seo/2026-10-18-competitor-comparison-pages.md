@@ -415,6 +415,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sources (`CMP-CI-01`, `02`, `CMP-HUB-34`, `35`, `CMP-RF-20`):** the home page with its FAQ expanded, and the terms of service. `CMP-HUB-35` covers the hub's name link to the home page. Left out: reviews, savings claims and the founder's name.
 - **Monthly recheck:** the $1,000 fee, the $500 change-of-scope fee, the refund rule and the terms' "Last updated" date.
 
+## Update 2026-12-07 (night): National Auto Deal Negotiators on the hub
+
+- **Hub only, no review:** National Auto Deal Negotiators (nationalautodealnegotiators.com) is a one-page site with a flat $800 fee, new cars and trade-ins, nationwide and fully remote, and no terms or refund page. That isn't enough for its own page, so it has a hub entry and a table row after CarBuy.ing (`CMP-HUB-36`). Its savings range isn't repeated. No robots.txt.
+- **Also:** the query map's "carbuying review" row was dropped, since it reads as a generic car buying review search rather than CarBuy.ing's brand.
+- **Monthly recheck:** the $800 fee and whether a refund rule or terms page has appeared.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
