@@ -533,6 +533,14 @@ Before writing a competitor page, write the claim into its row first. The audit 
 
 `web-analytics.js` now counts every `-alternatives.html` page by pattern, so later alternatives pages need no hash bump. This one moved `script.js`'s hash on every page and re-pinned `austin.html`. Recheck quarterly.
 
+## For Mason: decisions and notes from December 8, 2026
+
+- **New pages:** `truecar-vs-carmax.html`, `carvana-alternatives.html` and `car-buying-service-out-of-state.html` (that one is logged in the service-intent doc). Pull any you don't want.
+- **Carvana alternatives sells Pro only for used cars.** The comparison test needs every page to name and link the $395 plan, so it appears once as "Shopping new instead?" for new cars within 200 miles.
+- **Analytics:** `web-analytics.js` now counts every `-alternatives.html` page by pattern. That moved `script.js`'s hash on every page once and re-pinned `austin.html`, and later alternatives pages need no bump.
+- **Out-of-state guide sources:** only TxDMV and California's CDTFA. The Texas Comptroller (robots.txt disallows nearly every path), CARB (robots.txt names AI crawlers) and the California DMV fast-facts page (redirects to a PDF) were left out, so the page makes no smog or 49-state claim and no rule for other states. It doesn't say how Texas treats tax paid to another state, because TxDMV's page doesn't say. Tell me if you know and want it added.
+- **Held for the December 27 Search Console pull:** more retailer-versus-retailer pages, CarMax alternatives and any page without query evidence. The November 27 review's other items are done or wait on that pull.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
