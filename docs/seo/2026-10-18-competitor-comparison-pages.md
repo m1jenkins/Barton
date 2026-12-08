@@ -433,7 +433,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 ## Update 2026-12-07 (night): Costco Auto Program vs TrueCar
 
 - **Page:** `/costco-auto-program-vs-truecar.html`, titled "Costco Auto Program vs TrueCar (2026): Prices and Who Pays". Costco and TrueCar are two of the three most-named brands in the AI-answer baseline, and the Costco review only answered "is it the same as TrueCar" in one FAQ. In `competitorPages`; every competitor page's Related line links it, and the Costco review's TrueCar FAQ links it. No hub change.
-- **No new reads:** `CMP-CT-01` to `04` copy `CMP-CC-01`/`02` (Costco program home page and privacy policy) and `CMP-TC-03`/`04` (TrueCar's Q3 2025 10-Q and filing list) with their original dates. The page says only that Costco isn't on TrueCar's partner list and that Affinity Auto Programs operates Costco's program, both from those rows.
+- **No new reads:** `CMP-CT-01` to `04` copy `CMP-CC-01`/`02` (Costco program home page and privacy policy) and `CMP-TC-03`/`04` (TrueCar's Q3 2025 10-Q and filing list) with their original dates. The page says only that Costco isn't among the partners TrueCar's last report names and that Affinity Auto Programs operates Costco's program, both from those rows.
 - **Query map:** "costco auto program vs truecar", "costco vs truecar car buying" and "is costco car buying truecar" moved here from the Costco review. New rows: costco or truecar, does costco use truecar, truecar vs costco.
 - **Recheck quarterly** with the Costco and TrueCar pages.
 
@@ -454,6 +454,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Page:** `/fighting-chance-vs-car-buying-service.html`, titled "Fighting Chance Review: $69.95 Pricing Package vs a Negotiator". Fighting Chance (fightingchance.com) sells a do-it-yourself package, $69.95 per vehicle and $20 for each extra one: invoice and MSRP pricing, incentive information, a target price, scripts and a bidding playbook, with email support. The page frames it as do-it-yourself versus hiring someone, and says plainly that it's much cheaper. In `competitorPages`; every competitor page's Related line links it, and so does a new item in the hub's "Other programs and platforms" list (which also links CarGurus vs TrueCar from its CarGurus item).
 - **Terms check:** robots.txt disallows only account, cart and checkout paths (it lists AI crawlers but blocks them from the same paths only). No terms of service on the site, and the privacy-policy link returned 404, so the page says no refund policy was found.
 - **Sources (`CMP-FC-01`, `02`):** the order page and the how it works page. Left out: savings averages, customer counts, the "invoice hoax" claims and the founder's name.
+- **Sitemap check:** its page and product sitemaps list only the info pages and per-model buyer's guides, no paid negotiation service. The FAQ still scopes "doesn't negotiate" to the pages read.
 - **Monthly recheck:** the $69.95 and $20 prices and whether terms or a refund policy appear.
 
 ## For Mason: decisions and notes from December 7, 2026
