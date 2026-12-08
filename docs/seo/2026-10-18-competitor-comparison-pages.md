@@ -227,3 +227,7 @@ Same instruction as above. These target the member car-buying programs (credit u
 - The programs roundup now has a Sam's Club row (source `CMP-PG-10`, same page as `CMP-SC-01`), so its TrueCar count reads "five of the six".
 - **Open item for Mason:** whether the $395 and $695 plans negotiate leases. The homepage only lists a lease check on Private Client. Until Mason says, no lease-broker comparison page.
 - **Automatch rechecked December 7, 2026 (night):** the homepage still has packages, reviews and advice links but no terms on who negotiates, refunds, payment timing or dealer money. Still no page. Its hub entry stays as is.
+
+## Update 2026-12-07 (night): Carvana vs CarMax page
+
+`/carvana-vs-carmax.html` is a head-to-head of the two no-haggle used-car retailers for the "carvana vs carmax" searches. It reuses the Carvana and CarMax sources and adds two new Carvana help answers: the shipping vs delivery fee answer and the warranty answer (100 days or 4,189 miles). Sources are `CMP-CK-01` to `16`. CarMax’s limited warranty varies by state (30 days, or longer in CT, MN, RI, MA, NJ and NY), so the page never says Carvana’s is longer everywhere. Change it together with the two "can you negotiate" pages when either company changes a term. It names no prices for either company's cars.
