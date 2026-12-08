@@ -22,6 +22,8 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [seo/2026-11-26-plan-reach.md](seo/2026-11-26-plan-reach.md): Steer Me Right limited to dealers within 200 miles, Pro nationwide with shipping quotes and trade-in support, the public $300 upgrade withdrawn, and the Stripe steps for Pro as a checkout add-on.
 - [seo/2026-11-26-private-client-plan.md](seo/2026-11-26-private-client-plan.md): Steer Me Right Private Client, the $1,995 plan for cars with an MSRP of $100,000 or more: what it adds over Pro, the rules, where it lives and the launch steps.
 - [seo/2026-11-27-plans-on-homepage.md](seo/2026-11-27-plans-on-homepage.md): The plans moved onto the homepage and `schedule.html` was retired behind a 301: what moved, how plan links open checkout now, what was left alone and the after-deploy steps.
+- [seo/2026-11-28-price-rise.md](seo/2026-11-28-price-rise.md): Steer Me Right to $495 and Pro to $895 on January 15, 2027: the homepage notice until then, the tests that pin it and the switch-over steps.
+- [seo/2026-11-29-used-cars-pro-only.md](seo/2026-11-29-used-cars-pro-only.md): used and CPO cars moved to Pro only (Private Client still takes them): the decision, its claim row and every string it changed.
 - [content-approval-2026-10-01.md](content-approval-2026-10-01.md): owner approval of all current website content; replaces older pending-review instructions for public copy.
 - [editorial-policy-draft.md](editorial-policy-draft.md): editorial standards for guide content.
 - [release-readiness.md](release-readiness.md): what must be true before a draft page goes public.
@@ -43,6 +45,7 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [seo/2026-11-15-vehicle-price-pages.md](seo/2026-11-15-vehicle-price-pages.md): the per-model price pages and car-versus-car pages; how they are generated, sourcing rules, the monthly incentive refresh and open items.
 - [seo/2026-11-27-search-console-traffic-review.md](seo/2026-11-27-search-console-traffic-review.md): the first Search Console pull for steermeright.com (Nov 5–25) with Vercel referrers: what is automated noise, which pages earn clicks, where to work next and how to re-measure on December 27.
 - [seo/2026-12-06-ai-answer-prompt-suite.md](seo/2026-12-06-ai-answer-prompt-suite.md) and [seo/2026-12-06-ai-answer-baseline.md](seo/2026-12-06-ai-answer-baseline.md) (with its CSV): the 18 frozen buyer questions for checking whether AI answer engines cite and recommend Steer Me Right, how to run them, and the first run's results. The next run is due on or after January 6, 2027.
+- [seo/2026-12-06-gemini-ai-search-review.md](seo/2026-12-06-gemini-ai-search-review.md): what Search Console, AI Mode, Gemini and Bing Webmaster Tools showed on December 6, checked against Google's AI optimization guide, and the tasks that follow. Read it before choosing the next SEO task.
 - [seo/2026-11-30-car-buyers-advocate-and-broker-fees.md](seo/2026-11-30-car-buyers-advocate-and-broker-fees.md): the car buyer's advocate page for the advocate and buying-agent searches, the expanded broker-fee and broker-vs-dealer sections on the cost page, their sources and an open California licensing question for Mason.
 - [seo/2026-12-03-titles-descriptions-alt.md](seo/2026-12-03-titles-descriptions-alt.md): length limits for titles and meta descriptions, how to write photo alt text, where each page family's strings live, and the test that enforces them.
 - [seo/2026-11-21-deal-pages.md](seo/2026-11-21-deal-pages.md), [seo/2026-11-21-roundup-pages.md](seo/2026-11-21-roundup-pages.md), [seo/2026-11-21-hybrid-pages.md](seo/2026-11-21-hybrid-pages.md), [seo/2026-11-21-problems-pages.md](seo/2026-11-21-problems-pages.md): the four page families built from the price guides.
@@ -81,6 +84,7 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 - [seo/2026-10-23-plan-rename.md](seo/2026-10-23-plan-rename.md): Full Service and Ultimate Concierge renamed Drive Right and Drive Right Pro. Its scopes were replaced by the November 26 plan reach doc.
 - [seo/2026-10-23-search-console-queries-and-ad-themes.md](seo/2026-10-23-search-console-queries-and-ad-themes.md): the October 23 Search Console query pull and Google Ads themes. The Google Ads campaign files it cites were removed on October 30.
 - [seo/handoff-ford-vs-sierra-2026-11-19/](seo/handoff-ford-vs-sierra-2026-11-19/): how the F-150 vs Sierra page was finished. Its `briefs/research.md` section E is cited by `scripts/nhtsa-problems.mjs`.
+- [seo/handoff-ford-maverick-2026-12-06/](seo/handoff-ford-maverick-2026-12-06/): `hybrid-facts.json`, every Maverick powertrain figure with its source, kept for the unbuilt hybrid-vs-EcoBoost and problems pages.
 
 ### Metro and city plans
 
