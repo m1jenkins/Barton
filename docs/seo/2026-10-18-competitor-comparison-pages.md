@@ -235,3 +235,10 @@ Same instruction as above. These target the member car-buying programs (credit u
 ## Update 2026-12-07 (night): questions-to-ask guide
 
 `car-buying-service-questions.html` is a service page (recorded in [2026-11-10-service-intent-and-competitor-pages.md](2026-11-10-service-intent-and-competitor-pages.md)), but it quotes Authority Auto, Delivrd, Car Pal and CarEdge (`CMP-QA-01` to `08`), so include it in the monthly recheck: Authority Auto's and Delivrd's no-commission lines, Delivrd's change fees, refund rule and "New Cars Only" heading, Car Pal's Beat Your Best Deal split and surcharge, and CarEdge's refund rule, timing and dealer plans. On December 31 it needs no change, since it doesn't quote CarEdge's sale.
+
+## Update 2026-12-07 (night): CarSaver review
+
+- **Page:** `/carsaver-vs-car-buying-service.html`, titled "Is CarSaver Legit? Lifetime Warranty Rules and Who Pays CarSaver". In `competitorPages`; every competitor page's Related line links it, plus in-body links from the hub's Costco paragraph and the programs roundup.
+- **Sources (`CMP-CS-01` to `03`), read in a browser December 7:** carsaver.com homepage and footnote, the lifetime warranty page and FAQ at carsaver.com/ltw (answers load only when a question is opened), and the terms at carsaver.ai, which carsaver.com links as its Terms & Conditions. The terms say CarSaver is "solely a research and communications platform", not a seller, dealer, broker or agent, and that participating dealers or other providers pay it.
+- **Left out:** CarSaver's Walmart program. It shows up only in 2018 and 2019 press coverage, not on CarSaver's own pages, so the page doesn't mention Walmart and no "walmart car buying" query is mapped to it. If Walmart's own site shows a live CarSaver program later, add it with its own source row. Listing prices and discounts on carsaver.com aren't repeated.
+- **Monthly recheck:** the warranty's eligibility (70,000 miles, Illinois), waiting period (homepage and warranty page word it differently; the page points readers to the dealer's agreement), maintenance intervals, transfer rule and liability cap, and the terms' fee sentence.
