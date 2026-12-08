@@ -512,12 +512,12 @@ Before writing a competitor page, write the claim into its row first. The audit 
 
 ## Update 2026-12-08: who pays car buying services
 
-`car-buying-service-who-pays.html` groups 23 companies by who pays them: dealers (Costco Auto Program, TrueCar and the programs it runs, CarGurus), buyers plus a dealer program (CarEdge), sellers (Carvana, CarMax), and buyers only (14 flat-fee services, us included). Every quote comes from an existing row, copied into `CMP-WP-01` to `28`. Most are December 7 reads. CarEdge's terms (October 18) and Experian's guide (November 15) are older, and the page says so. It's dated December 7 to match the "checked" date, like the extra-fees guide.
+`car-buying-service-who-pays.html` groups 23 companies by who pays them: dealers (Costco Auto Program, TrueCar and the programs it runs, CarGurus), buyers plus a dealer program (CarEdge), sellers (Carvana, CarMax), and services that say dealers don't pay them (14, us included; four of them say only the buyer pays). Every quote comes from an existing row, copied into `CMP-WP-01` to `28`. Most are December 7 reads. CarEdge's terms (October 18) and Experian's guide (November 15) are older, and the page says so. It's dated December 7 to match the "checked" date, like the extra-fees guide.
 
 - It makes no claims about AAA or Sam's Club being paid. Their rows only say TrueCar manages or operates their programs.
 - The questions page (section 1) and the hub's who-pays table now link it.
 - Cartelligent was read again by mistake on December 8 before the earlier terms note was found. Its terms bar automated use and crawling, so nothing from that read was used.
-- Recheck monthly.
+- Recheck prices monthly and the rest quarterly, matching the copied rows' review dates.
 
 ## For Mason: decisions and notes from December 7, 2026
 
