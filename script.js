@@ -1,6 +1,6 @@
 const openAIAds = { track(...args) { try { window.driveRightOpenAIAds?.track(...args); } catch {} } };
 import("./openai-ads.js?v=cc4832ef4638").catch(() => {});
-import("./web-analytics.js?v=6fd2457dd28a").catch(() => {});
+import("./web-analytics.js?v=5fbe60c9a520").catch(() => {});
 // Shared adapter for the redesigned buying pages; legacy page handlers stay intact.
 window.addEventListener('DOMContentLoaded', () => {
   window.driveRightClient = { requestJson, track, createId, emailMason, attribution: attributionData };
