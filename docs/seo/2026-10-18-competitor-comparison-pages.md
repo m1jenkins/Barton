@@ -190,3 +190,12 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Sources** (`CMP-CR-01`, `02`): CR's Build & Buy page, read in a browser (TrueCar provides and operates it; "Consumer Reports collects a fee from TrueCar for vehicles purchased from a TrueCar dealer"; "no financial relationship with any dealer"; "Each dealer sets its own pricing"; membership needed for member-only savings; its own tip to refuse dealer-prep charges), and TrueCar's September 2025 10-Q for the partner list and dealer fees, its wording confirmed verbatim in a browser the same day.
 - **Not repeated:** the page's average-savings figure, dealer count and customer review.
 - **Wiring** as above. The hub links it from its Consumer Reports section. Resources ItemList is now 127 entries.
+
+## Update 2026-12-07 (night): car buying programs roundup
+
+`/car-buying-program-vs-car-buying-service.html` ("Car Buying Programs vs Car Buying Services (2026): Who Pays") owns the generic program searches (car buying programs, best car buying program, credit union car buying service, penfed car buying service). It is a hub for the member-program pages, not a repeat of them: one table (operator, where the price comes from, who pays), the TrueCar point (AAA, Navy Federal, PenFed and CR are the same dealer network), and the perks that only count when you buy through the program.
+
+- **PenFed** is covered here instead of on its own page, since its program is TrueCar like Navy Federal's. Source `CMP-PG-05`: its Car Buying Service page, read in a browser ("PenFed teams up with TrueCar", "Each dealer sets its own pricing", and the loan rate discount applied only after it verifies the sale came through the service, which the page paraphrases because the original sentence has a typo).
+- **Definition** of a car buying program is USAA's own (`CMP-PG-09`).
+- Other rows (`CMP-PG-01` to `04`, `06` to `08`) reuse the sources and wording already registered for the Costco, AAA, Navy Federal, CR and TrueCar pages; change them together.
+- The hub introduces it just above its Costco section. Resources ItemList is now 128 entries.
