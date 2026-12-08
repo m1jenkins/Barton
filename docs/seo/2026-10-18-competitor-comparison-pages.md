@@ -449,6 +449,13 @@ Same instruction as above. These target the member car-buying programs (credit u
 - **Hub, refund guide and cost page only:** AutoPriceNow's terms (autopricenow.com/terms, version 2026-10-17-v4) list Bronze $99.99 for three months of advice, Silver $499.99 per car with a consultant at the dealership, and Gold $999.99 per car. Full refund before substantive work, then the unearned balance, with deductions only under a schedule agreed before work started. robots.txt on autopricenow.com allows all, and the terms don't bar automated reads; the app itself runs on autopricenow.floot.app. Sources `CMP-HUB-37` and `CMP-RF-21`. Cars covered aren't stated, so the hub says "Not specified".
 - **Monthly recheck:** the three prices, the refund sections and the terms version.
 
+## Update 2026-12-07 (night): Fighting Chance review
+
+- **Page:** `/fighting-chance-vs-car-buying-service.html`, titled "Fighting Chance Review: $69.95 Pricing Package vs a Negotiator". Fighting Chance (fightingchance.com) sells a do-it-yourself package, $69.95 per vehicle and $20 for each extra one: invoice and MSRP pricing, incentive information, a target price, scripts and a bidding playbook, with email support. The page frames it as do-it-yourself versus hiring someone, and says plainly that it's much cheaper. In `competitorPages`; every competitor page's Related line links it. No hub change.
+- **Terms check:** robots.txt disallows only account, cart and checkout paths (it lists AI crawlers but blocks them from the same paths only). No terms of service on the site, and the privacy-policy link returned 404, so the page says no refund policy was found.
+- **Sources (`CMP-FC-01`, `02`):** the order page and the how it works page. Left out: savings averages, customer counts, the "invoice hoax" claims and the founder's name.
+- **Monthly recheck:** the $69.95 and $20 prices and whether terms or a refund policy appear.
+
 ## For Mason: decisions and notes from December 7, 2026
 
 - **Sites whose terms bar automated reads, so no page:** CarWhere (terms forbid automated access and claim damages for competitive use) and Edmunds (visitor agreement bars "any automated use of the system" and data gathering). Cartelligent, Motrix and Car Price Negotiator were also left out after their terms checks; do not use Car Price Negotiator's fee anywhere. AARP's terms bar automated reads and AI use too, and Negotiated sits behind a bot checkpoint. If you want any of them covered, read their pages yourself and say so.
