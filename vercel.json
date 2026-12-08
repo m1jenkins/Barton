@@ -234,6 +234,66 @@
       "statusCode": 301
     },
     {
+      "source": "/automatch-consulting-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/rolo-rides-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/deal-drvn-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-concierge-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/your-car-buying-advocate-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-buyers-advocate-minnesota-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-concierge-pro-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-haggle-helper-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/car-buying-buddy-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/real-deal-coach-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-car-negotiators-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/carbuy-ing-vs-steer-me-right.html",
+      "destination": "/compare-car-buying-services.html",
+      "statusCode": 301
+    },
+    {
       "source": "/schedule",
       "destination": "/",
       "statusCode": 301
