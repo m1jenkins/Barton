@@ -211,11 +211,12 @@ test('homepage Organization schema records owner-confirmed hours and service are
   const cities = entities.serviceAreas.map(area => area.name);
 
   assert.equal(entities.googleBusinessProfile.status, 'owner_confirmed_live');
-  assert.equal(entities.googleBusinessProfile.publicUrl, null);
+  // Mason confirmed the reviewed listing on 2026-12-07; the AM LLC listing (cid 4449030103840805460) is not the business.
+  assert.equal(entities.googleBusinessProfile.publicUrl, 'https://maps.google.com/?cid=14692427625443379224');
   assert.equal(entities.organization.sameAsStatus, 'approved');
-  // The Google Business Profile URL stays out until its listing is resolved; owned profiles may be listed.
-  assert.ok(entities.organization.sameAs.every(url => !/google\.[a-z.]+\/maps|maps\.google|g\.page|goo\.gl/i.test(url)));
-  assert.match(entities.organization.sameAsTodo, /Google Business Profile URL/);
+  assert.ok(entities.organization.sameAs.includes(entities.googleBusinessProfile.publicUrl));
+  assert.ok(entities.organization.sameAs.every(url => !url.includes('4449030103840805460')));
+  assert.ok(entities.organization.sameAs.every(url => !/g\.page|goo\.gl|share\.google/i.test(url)));
   assert.equal(entities.businessBase.city, 'Austin');
   assert.equal(entities.businessBase.publicStorefrontConfirmed, false);
   assert.ok(entities.serviceAreas.every(area => area.localBusinessEntity === false));

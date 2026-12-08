@@ -75,10 +75,11 @@
       }
     ],
     "sameAs": [
-      "https://www.youtube.com/channel/UCjshNKt5SKJyIc5Kb1xT-Cg"
+      "https://www.youtube.com/channel/UCjshNKt5SKJyIc5Kb1xT-Cg",
+      "https://www.reddit.com/user/SteerMeRight/",
+      "https://maps.google.com/?cid=14692427625443379224"
     ],
     "sameAsStatus": "approved",
-    "sameAsTodo": "Add the Google Business Profile URL after the duplicate Maps listings are resolved (see docs/seo/2026-11-07-brand-search-visibility.md). Do not invent a CID or placeholder Maps URL.",
     "areaServedEvidence": "data/services.json#availabilityConfirmation",
     "alternateName": [
       "Steer Me Right Car Buying Service",
@@ -86,17 +87,17 @@
       "Drive Right Car Buying"
     ],
     "alternateNameNote": "Drive Right Car Buying is the former name (renamed 2026-10-30). Keeping it as an alternate name ties old reviews, links and mentions to the new name.",
-    "sameAsEvidence": "YouTube channel UCjshNKt5SKJyIc5Kb1xT-Cg (@MasonsCarRadio) is titled 'Steer Me Right Car Buying' and describes callers calling Mason; checked 2026-11-07."
+    "sameAsEvidence": "YouTube channel UCjshNKt5SKJyIc5Kb1xT-Cg (@MasonsCarRadio) is titled 'Steer Me Right Car Buying' and describes callers calling Mason; checked 2026-11-07. Reddit u/SteerMeRight confirmed as the business's account by Mason on 2026-12-07. Google Business Profile: Mason shared https://share.google/MSNUTEkc9GlUFhyjl on 2026-12-07; it opens kgmid /g/11nbzg62_0, the reviewed service-area listing cid 14692427625443379224."
   },
   "businessLocations": [],
   "googleBusinessProfile": {
     "profileType": "service_area_business",
     "status": "owner_confirmed_live",
     "category": "Auto broker",
-    "publicUrl": null,
-    "publicUrlStatus": "pending_verification",
+    "publicUrl": "https://maps.google.com/?cid=14692427625443379224",
+    "publicUrlStatus": "owner_confirmed_2026-12-07",
     "addressVisibility": "hidden_for_verification_not_for_schema",
-    "note": "Owner confirmed a live SAB on 2026-09-21/22. On 2026-11-25 the managed profile (cid 14692427625443379224) was updated: hours Mon-Fri 9-5 (was Open 24 hours), website https://www.steermeright.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp, menu link https://www.steermeright.com/schedule.html with the same tags, YouTube channel added under social profiles, and a new description; category left as Auto broker by owner decision. The second listing (cid 4449030103840805460) now shows as \"AM LLC\", Auto broker, with a public street address and an unclaimed-business prompt; it is still open. Resolve it before adding a GBP URL to sameAs. Do not render streetAddress, geo or LocalBusiness.",
+    "note": "Owner confirmed a live SAB on 2026-09-21/22. On 2026-11-25 the managed profile (cid 14692427625443379224) was updated: hours Mon-Fri 9-5 (was Open 24 hours), website https://www.steermeright.com/?utm_source=google&utm_medium=organic&utm_campaign=gbp, menu link https://www.steermeright.com/schedule.html with the same tags, YouTube channel added under social profiles, and a new description; category left as Auto broker by owner decision. The second listing (cid 4449030103840805460) now shows as \"AM LLC\", Auto broker, with a public street address and an unclaimed-business prompt; it is still open. Do not render streetAddress, geo or LocalBusiness. On 2026-12-07 Mason confirmed the reviewed listing (cid 14692427625443379224) as the business's profile and said the AM LLC listing (cid 4449030103840805460) is not linked to the business, so the reviewed listing's URL went into sameAs that day. Never add the AM LLC cid.",
     "observedListings2026-11-07": [
       {
         "name": "Steer Me Right",
