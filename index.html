@@ -280,7 +280,7 @@
     <script defer src="accessibility.js"></script>
     <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
     <link rel="stylesheet" href="/buying/inquiry.css?v=871fcd8e9289">
-    <link rel="stylesheet" href="/buying/home-wise.css?v=c5a4c041a06e">
+    <link rel="stylesheet" href="/buying/home-wise.css?v=570970bf47ca">
     <script>
       // Logo intro: the Miata drives in on the first page of a visit (logo-motion.js). Without it, the logo shows after 2.5s.
       try { if (!sessionStorage.getItem('dr-logo-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) { document.documentElement.classList.add('logo-intro'); window.driveRightLogoFallback = setTimeout(() => document.documentElement.classList.remove('logo-intro'), 2500); } } catch {}
@@ -676,38 +676,44 @@
   <section class="wz-section wz-section--tint" aria-labelledby="links-title">
     <div class="wz-wrap">
       <h2 id="links-title" class="wz-display wz-display--md wz-display--left">Here for buyers nationwide</h2>
-      <div class="wz-tabs" role="tablist" aria-label="Resources">
-        <button type="button" role="tab" id="tab-guides" aria-selected="true" aria-controls="panel-guides" data-tab>Buying guides</button>
-        <button type="button" role="tab" id="tab-compare" aria-selected="false" aria-controls="panel-compare" data-tab tabindex="-1">Car buying services</button>
-        <button type="button" role="tab" id="tab-prices" aria-selected="false" aria-controls="panel-prices" data-tab tabindex="-1">Car prices</button>
+      <div class="wz-dir-grid">
+        <div class="wz-dir-col">
+          <h3>Buying guides</h3>
+          <ul class="wz-dir-list" role="list">
+            <li><a href="/blog-buy-new-car-below-msrp.html"><span>Buying below MSRP</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/blog-dealership-addons-complete-guide.html"><span>Dealership add-ons: costs and questions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/blog-used-car-inspection-checklist.html"><span>Used-car inspection checklist</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/compare-car-quotes.html"><span>Free car quote worksheet</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/texas-local-market-intelligence.html"><span>Texas car-market guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/austin.html"><span>Car buying in Austin</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/how-it-works.html"><span>How the service works</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+          </ul>
+          <a class="wz-dir-all" href="/blog.html">All guides<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="wz-dir-col">
+          <h3>Car buying services</h3>
+          <ul class="wz-dir-list" role="list">
+            <li><a href="/used-car-buying-service.html"><span>Used car buying service</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/car-buying-service.html"><span>What a car buying service does</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/car-negotiation-service.html"><span>Car negotiation service</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/car-buying-service-cost.html"><span>What a car buying service costs</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/car-broker-vs-car-buying-service.html"><span>Car broker vs. car buying service</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="wz-dir-col">
+          <h3>Car prices</h3>
+          <ul class="wz-dir-list" role="list">
+            <li><a href="/mazda-cx-5-price.html"><span>Mazda CX-5 price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/gmc-sierra-1500-price.html"><span>GMC Sierra 1500 price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/toyota-corolla-price.html"><span>Toyota Corolla price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/honda-cr-v-price.html"><span>Honda CR-V price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/toyota-rav4-price.html"><span>Toyota RAV4 price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/ford-f-150-price.html"><span>Ford F-150 price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/kia-sportage-price.html"><span>Kia Sportage price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+            <li><a href="/toyota-tacoma-price.html"><span>Toyota Tacoma price: what to pay</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
       </div>
-      <ul class="wz-link-grid" role="tabpanel" id="panel-guides" aria-labelledby="tab-guides">
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17 10 11l4 4 6-7"/></svg></span><a href="/blog-buy-new-car-below-msrp.html">Buying below MSRP</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><a href="/blog-dealership-addons-complete-guide.html">Dealership add-ons: costs and questions</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><a href="/blog-used-car-inspection-checklist.html">Used-car inspection checklist</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><a href="/compare-car-quotes.html">Free car quote worksheet</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Zm0-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span><a href="/texas-local-market-intelligence.html">Texas car-market guide</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Zm0-9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg></span><a href="/austin.html">Car buying in Austin</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a href="/how-it-works.html">How the service works</a></li>
-      </ul>
-      <ul class="wz-link-grid" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/used-car-buying-service.html">Used car buying service</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0"/></svg></span><a href="/car-buying-service.html">What a car buying service does</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span><a href="/car-negotiation-service.html">Car negotiation service</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><a href="/car-buying-service-cost.html">What a car buying service costs</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><a href="/car-broker-vs-car-buying-service.html">Car broker vs. car buying service</a></li>
-      </ul>
-      <ul class="wz-link-grid" role="tabpanel" id="panel-prices" aria-labelledby="tab-prices" hidden>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/mazda-cx-5-price.html">Mazda CX-5 price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/gmc-sierra-1500-price.html">GMC Sierra 1500 price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/toyota-corolla-price.html">Toyota Corolla price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/honda-cr-v-price.html">Honda CR-V price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/toyota-rav4-price.html">Toyota RAV4 price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/ford-f-150-price.html">Ford F-150 price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/kia-sportage-price.html">Kia Sportage price: what to pay</a></li>
-        <li><span class="wz-link-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14l2-5a2 2 0 0 1 2-1.4h10A2 2 0 0 1 19 9l2 5v4H3z"/></svg></span><a href="/toyota-tacoma-price.html">Toyota Tacoma price: what to pay</a></li>
-      </ul>
-      <a class="wz-more" href="/blog.html"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>All guides</a>
     </div>
   </section>
 
