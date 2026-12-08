@@ -23,7 +23,7 @@ The Oct 5 decision to take the Mazda press photo out of the hero (docs/sales-cop
 - **Hero mosaic:** `mason-headshot`, `founder-black-mustang-gt-desert`, `founder-black-supra-fall-road`.
 - **"Talk to Mason first" button:** the new `mason-avatar-96` (see docs/media-inventory.md).
 - **Founder grid:** the Mustang and Supra moved to the hero, so the gray Cayman and the Ford Maverick (About page photos) take their tiles. No photo appears twice except Mason's headshot.
-- **Closing band:** `about-two-mazda-miatas`.
+- **Closing band:** `home-dealership-showroom` (since 2026-12-08; was `about-two-mazda-miatas`). Photo by Dextar Studio, free under the Unsplash License: https://unsplash.com/photos/a-bunch-of-cars-are-parked-in-a-garage-ccgjEBvHTIU. Original: `assets/external/source/home-dealership-showroom-original.jpg`.
 
 ## Exact strings
 
