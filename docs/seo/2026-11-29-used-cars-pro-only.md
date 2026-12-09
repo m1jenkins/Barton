@@ -1,6 +1,6 @@
 # Used and CPO cars are Pro only (2026-11-29)
 
-Mason's decision of November 29, 2026: "Steer Me Right Pro [is] now the only plan that offers new, used, and certified pre-owned vehicles. I no longer want to provide used vehicle support on the $395 Steer Me Right plan." Prices, reach and the other plan lines in `2026-11-26-plan-reach.md` do not change. Private Client ($1,995) still covers new or used cars; the decision is about the $395 plan versus Pro.
+Mason's decision of November 29, 2026: "Steer Me Right Pro [is] now the only plan that offers new, used, and certified pre-owned vehicles. I no longer want to provide used vehicle support on the $395 Steer Me Right plan." Prices, reach and the other plan lines in `2026-11-26-plan-reach.md` do not change. Private Client ($995 since December 9, 2026) still covers new or used cars; the decision is about the $395 plan versus Pro.
 
 Claim row: `USED-PRO-ONLY-2026-11-29`. It replaces "New, used and CPO dealer inventory" in `STEER-ME-RIGHT-SCOPE-2026-11-26`.
 

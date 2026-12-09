@@ -1,7 +1,7 @@
 export const plans = Object.freeze({
   full_service: { name: 'Steer Me Right', fee: 395 },
   concierge: { name: 'Steer Me Right Pro', fee: 695 },
-  private_client: { name: 'Steer Me Right Private Client', fee: 1995 },
+  private_client: { name: 'Steer Me Right Private Client', fee: 995 },
 });
 
 export const CHECKOUT_KEY = 'drive_right_buying_checkout_v1';

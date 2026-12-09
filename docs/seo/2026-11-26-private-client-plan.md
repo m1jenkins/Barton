@@ -1,14 +1,13 @@
 # Steer Me Right Private Client (2026-11-26)
 
-Mason's decision of November 26, 2026: a third plan for cars with an MSRP of $100,000 or more. On December 9, 2026 Mason raised that line to $150,000 ("Change private client for cars with an MSRP of $150k or more — not $100k that it is now"); every public string, `data/services.json`, claim row `PRIVATE-CLIENT-2026-11-26` and this doc now say $150,000. Nothing in the code checks a car's MSRP, so the line is copy only. He asked for an "ultra concierge" tier, was shown a proposal (price, benefits, name, optional status, a cap on open searches) and answered "Yes, build it". Steer Me Right ($395) and Steer Me Right Pro ($695) do not change.
+Mason's decision of November 26, 2026: a third plan for cars with an MSRP of $100,000 or more. Since December 9, 2026 it is $995 with no MSRP floor; see "Update 2026-12-09" below. The table shows the current plan. He asked for an "ultra concierge" tier, was shown a proposal (price, benefits, name, optional status, a cap on open searches) and answered "Yes, build it". Steer Me Right ($395) and Steer Me Right Pro ($695) do not change.
 
 ## The plan
 
 | | Steer Me Right Private Client |
 |---|---|
-| Fee | $1,995 USD one time, flat |
-| For | Cars with an MSRP of $150,000 or more, new or used |
-| Optional | Yes. A buyer of a $150,000 car may still pick Steer Me Right or Pro |
+| Fee | $995 USD one time, flat ($1,995 until December 9, 2026) |
+| For | Buyers who want their exact car, new or used, at any price |
 | Models | No cap |
 | Capacity | Four searches at a time. A buyer who pays when all four are taken is told within one business day and may wait or take a full refund |
 | Reply promise | Same-day replies from Mason on business days |
@@ -23,7 +22,7 @@ What it adds over Pro:
 - Enclosed transport quotes; the buyer pays the carrier
 - A delivery-day checklist
 
-Exact strings are in claim row `PRIVATE-CLIENT-2026-11-26`. Mason approved them as written on November 26, 2026, with the cap of four, the wait-or-refund promise, the "new or used" scope and the Terms text.
+Exact strings are in claim row `PRIVATE-CLIENT-2026-12-09` (it replaced the retired `PRIVATE-CLIENT-2026-11-26`). Mason approved them as written on November 26, 2026, with the cap of four, the wait-or-refund promise, the "new or used" scope and the Terms text.
 
 ## Rules
 
@@ -64,3 +63,21 @@ Still to do by hand: one real or sandbox payment through the link, to see the bu
 
 - Promotion codes are off on the link. The approved codes in `APPROVED_DISCOUNTS` would be accepted by the server if the link ever allowed them, so leave them off unless Mason wants them.
 - The competitor fee chart on the homepage and the comparison pages still show two plans.
+
+## Update 2026-12-09: $995, no MSRP floor
+
+Mason, December 9, 2026: "Make private client $995. Drop the MSRP requirement. The tag line can be something else. This plan is going to be tailored towards clients who want their exact car, shopping build quotes, national shipping, etc."
+
+- Fee $995 (`SERVICE_TIERS.private_client.amount` 99500). The MSRP floor and the "Optional" line that went with it are gone everywhere. Earlier the same day the floor had been raised from $100,000 to $150,000 (commit 077eed7c, #113); this change replaces that.
+- New card lines on `index.html` and `how-it-works.html`: "Best if you want your exact car, not whatever’s on the lot" and "We shop your build with dealers nationwide, handle the factory order and price the shipping to your door." The included list, the cap of four, the wait-or-refund promise and same-day replies did not change. Shipping is still quotes only; the buyer pays the carrier.
+- Also changed: the homepage meta and JSON-LD descriptions, Service schema and "Which plan" FAQ; `how-it-works.html` step 1 and fee notes; `car-buying-service.html`; `car-buying-concierge.html`; `policy.html`; `pricing.md`; `llms.txt`; `data/services.json`; the plan names in the intake email, car search and buyer emails; `buying/checkout.js`. The intake no longer suggests a $140,000 budget to Private Client buyers.
+- Claim row `PRIVATE-CLIENT-2026-12-09` replaces `PRIVATE-CLIENT-2026-11-26` (retired).
+- From January 15, 2027, when Pro goes to $895, Private Client sits $100 above it.
+
+Launch steps, in this order, so the site never shows $995 while the link charges $1,995:
+
+1. Stripe (live): a new $995 one-time price on product `prod_VhXyyvtYZ6gKb8` and a new payment link with the same settings as the old one (promotion codes off, automatic tax on, redirect to `payment-success-private-client.html?session_id={CHECKOUT_SESSION_ID}`).
+2. Vercel Production: point `STRIPE_PAYMENT_LINK_PRIVATE_CLIENT_URL` at the new link.
+3. Push to main, which deploys the code with the new amount.
+4. Deactivate the old $1,995 link `plink_1Ug8sv2RwNuweXRLQp9LMSV9`.
+5. `npm run indexnow` for the changed public pages.

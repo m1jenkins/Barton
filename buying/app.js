@@ -1,4 +1,4 @@
-import { plans, createCheckout, createStore } from './checkout.js?v=9778fc4120df';
+import { plans, createCheckout, createStore } from './checkout.js?v=ea6620df2216';
 
 const $ = selector => document.querySelector(selector);
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);

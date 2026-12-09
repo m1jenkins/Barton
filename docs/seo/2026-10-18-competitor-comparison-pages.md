@@ -497,7 +497,7 @@ Before writing a competitor page, write the claim into its row first. The audit 
 
 `car-buying-service-extra-fees.html` lists what eleven services charge beyond the headline fee: change fees, trade-in add-ons, surcharges for scarce or pricey cars, inspections and shipping, and extra vehicles. Every figure comes from an existing December 7 read, copied into `CMP-XF-01` to `13` (CarEdge's pricing page was first read November 30). The page is dated December 7, the day of those reads, because the comparison test ties the page date to the "checked" date.
 
-- It leaves out any "one price whatever the car costs" line, since Private Client prices cars of $150,000 or more differently and competitor pages never mention it.
+- It leaves out any "one price whatever the car costs" line, since Private Client priced cars of $100,000 or more differently and competitor pages never mention it. That reason ended on December 9, 2026, when Private Client dropped its MSRP floor.
 - **On December 31, 2026:** remove CarEdge's $699 sale price from the CarEdge paragraph and table row, and from the page's `llms.txt` line.
 - Recheck monthly with the other December 7 rows. The query-map rows target "car buying service hidden fees", "extra fees" and trade-in fee searches.
 
@@ -506,7 +506,7 @@ Before writing a competitor page, write the claim into its row first. The audit 
 `automatch-consulting-vs-steer-me-right.html` reviews Automatch Consulting, which had a hub row but no page of its own. The home, payments and contact pages were read in a browser on December 8 (`CMP-AM-01` to `03`), 30 seconds apart to respect its robots.txt crawl delay. None of them links a terms or refund page, so the refund cell says "Ask the company".
 
 - The page doesn't name the founder (the home page does). It mentions the founder's Jalopnik columns because the home page states them.
-- The comparison table leaves out a specialty-car row. Our Private Client plan prices cars of $150,000 or more differently, and competitor pages never mention it.
+- The comparison table leaves out a specialty-car row. Our Private Client plan priced cars of $100,000 or more differently until December 9, 2026, and competitor pages never mention it.
 - The hub's Automatch paragraph no longer names the founder, and its who-pays cell now says "Ask the company" with a link to the review, replacing an unrecorded "no statement either way".
 - Recheck monthly.
 

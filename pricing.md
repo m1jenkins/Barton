@@ -21,8 +21,8 @@ Steer Me Right offers three flat-fee car-buying service plans for buyers nationw
 
 ## Steer Me Right Private Client
 
-- Service fee: $1,995 USD one time
-- Best for: Buyers of cars with an MSRP of $150,000 or more, new or used
+- Service fee: $995 USD one time
+- Best for: Buyers who want their exact car, down to the build, new or used
 - Includes: Everything in Steer Me Right Pro, for as many models as the buyer likes; allocation and build-slot search, and factory orders, when the car is not on a lot; negotiation of market adjustments and dealer-installed add-ons; an independent inspection arranged on a used car (the buyer pays the shop); a lease and loan check (money factor, residual and rate markup); a review of the buyer’s order and finance-office products before signing; enclosed transport quotes (the buyer pays the carrier); a delivery-day checklist; and same-day replies from Mason on business days
 - Capacity: Four Private Client searches at a time. A buyer who pays when all four are taken is told within one business day and may wait for the next opening or take a full refund
 - Current plan: https://www.steermeright.com/#private-client

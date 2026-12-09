@@ -16,7 +16,7 @@ export const EMAIL_TIERS = Object.freeze(['full_service', 'concierge', 'private_
 const PLANS = Object.freeze({
   full_service: { name: 'Steer Me Right', price: '$395' },
   concierge: { name: 'Steer Me Right Pro', price: '$695' },
-  private_client: { name: 'Steer Me Right Private Client', price: '$1,995' }
+  private_client: { name: 'Steer Me Right Private Client', price: '$995' }
 });
 
 // The search answers a buyer sees repeated back in the welcome email. Contact

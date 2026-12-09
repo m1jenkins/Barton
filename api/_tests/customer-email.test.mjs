@@ -413,14 +413,14 @@ function snapshot(template, options) {
 test('a Private Client buyer gets their own plan lines, never the 200-mile or three-model ones', () => {
   const buyer = buyerFromRow(SAMPLE_BUYERS.privateClient.row);
   assert.equal(buyer.plan, 'Steer Me Right Private Client');
-  assert.equal(buyer.price, '$1,995');
+  assert.equal(buyer.price, '$995');
   for (const template of ['welcome', 'what_to_expect']) {
     const { text } = renderCustomerEmail(template, buyer, { reviewUrl: SAMPLE_REVIEW_URL });
     assert.match(text, /allocations/i, template);
     assert.match(text, /market adjustments/, template);
     assert.doesNotMatch(text, /200 miles|up to three models|\bbrief\b|broker|concierge/i, template);
   }
-  assert.match(renderCustomerEmail('welcome', buyer, {}).text, /Steer Me Right Private Client · \$1,995|Private Client/);
+  assert.match(renderCustomerEmail('welcome', buyer, {}).text, /Steer Me Right Private Client · \$995|Private Client/);
 });
 
 test('without a live Deal Tracker link every email is byte-for-byte today\'s', () => {

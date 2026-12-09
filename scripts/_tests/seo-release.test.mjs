@@ -15,7 +15,7 @@ const RISE_NOTICE=/<p class="wz-plan-rise">Price goes to \$(?:495|895) on Januar
 test('active server, browser, registry, visible cards and schema agree on the three authorized offers',async()=>{
  const registry=JSON.parse(await read('data/services.json'));
  assert.deepEqual(Object.keys(plans),NEW_CHECKOUT_TIERS);
- assert.deepEqual(registry.services.map(s=>s.price),[395,695,1995]);
+ assert.deepEqual(registry.services.map(s=>s.price),[395,695,995]);
  for(const tier of NEW_CHECKOUT_TIERS)assert.equal(plans[tier].fee*100,SERVICE_TIERS[tier].amount);
  for(const file of ['index.html','how-it-works.html']) {
   const html=await read(file),doc=htmlDocument(html);
@@ -33,10 +33,10 @@ test('active server, browser, registry, visible cards and schema agree on the th
   assert.doesNotMatch(html,/schedule\.html/,file);
   // The January 15, 2027 price-rise notice on the plan cards is the only place $495 may appear (owner, 2026-11-28).
   assert.doesNotMatch(html.replace(RISE_NOTICE,''),/data-(?:plan|service-tier)="consultation"|#service-consultation|\$495|\$195/);
-  assert.match(doc.visibleText,/\$395/);assert.match(doc.visibleText,/\$695/);assert.match(doc.visibleText,/\$1,995/);
+  assert.match(doc.visibleText,/\$395/);assert.match(doc.visibleText,/\$695/);assert.match(doc.visibleText,/\$995/);
  }
  const services=htmlDocument(await read('index.html')).schemas.flatMap(s=>s['@graph']||[]).filter(n=>n['@type']==='Service');
- assert.deepEqual(services.map(s=>Number(s.offers.price)),[395,695,1995]);
+ assert.deepEqual(services.map(s=>Number(s.offers.price)),[395,695,995]);
  assert.deepEqual(services.map(s=>s.url),['full-service','concierge','private-client'].map(id=>`${origin}/#${id}`));
  for(const s of services)assert.equal(s.areaServed.name,'United States');
 });

@@ -21,9 +21,9 @@ export const SERVICE_TIERS = Object.freeze({
     currency: 'usd',
     paymentLinkEnv: 'STRIPE_PAYMENT_LINK_CONCIERGE_URL'
   }),
-  // Steer Me Right Private Client (2026-11-26), for cars with an MSRP of $150,000 or more.
+  // Steer Me Right Private Client (2026-11-26; $995 and no MSRP floor since 2026-12-09), for buyers who want their exact car.
   private_client: Object.freeze({
-    amount: 199500,
+    amount: 99500,
     currency: 'usd',
     paymentLinkEnv: 'STRIPE_PAYMENT_LINK_PRIVATE_CLIENT_URL'
   })

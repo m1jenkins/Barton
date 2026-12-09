@@ -1,6 +1,6 @@
 # Price rise on January 15, 2027
 
-Owner decision, November 28, 2026: Steer Me Right goes from $395 to $495 and Pro from $695 to $895 on January 15, 2027. Private Client stays at $1,995. The new prices are the regular prices from then on. Seasonal sales back to $395 and $695 come later, a few short windows a year (research: the "Higher prices with seasonal sales" doc in the project).
+Owner decision, November 28, 2026: Steer Me Right goes from $395 to $495 and Pro from $695 to $895 on January 15, 2027. Private Client stays at its own price ($995 since December 9, 2026; it was $1,995). The new prices are the regular prices from then on. Seasonal sales back to $395 and $695 come later, a few short windows a year (research: the "Higher prices with seasonal sales" doc in the project).
 
 ## Until January 15: the notice
 

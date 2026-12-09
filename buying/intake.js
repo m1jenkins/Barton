@@ -45,8 +45,7 @@ export const questions = [
   { key: 'model_years', label: 'Model years', question: 'Which model years would work?', placeholder: 'For example, 2020 or newer', choices: ['2023 or newer', '2020 or newer', 'Any year'], when: notNew, maxLength: 40 },
   { key: 'max_mileage', label: 'Mileage', question: 'How many miles is too many?', placeholder: 'For example, under 60,000 miles', choices: ['Under 30,000 mi', 'Under 60,000 mi', 'Flexible'], when: notNew, maxLength: 40 },
   // Budget is typed, never picked: quick-pick amounts read as a ceiling (owner, November 29, 2026).
-  { key: 'budget', label: 'All-in budget', question: 'What’s the most you’d pay, out the door?', placeholder: 'For example, $42,000', hint: 'Include taxes, fees and delivery. A monthly payment works too.', required: true, maxLength: 300,
-    byTier: { private_client: { placeholder: 'For example, $140,000' } } },
+  { key: 'budget', label: 'All-in budget', question: 'What’s the most you’d pay, out the door?', placeholder: 'For example, $42,000', hint: 'Include taxes, fees and delivery. A monthly payment works too.', required: true, maxLength: 300 },
   { key: 'payment_method', label: 'Paying', question: 'How are you planning to pay?', placeholder: 'Cash, financing, or a lease', choices: ['Cash', 'Financing', 'Lease', 'Not sure yet'], hint: 'Just your plan for now. No financial documents needed.', maxLength: 80 },
   { key: 'financing_status', label: 'Loan pre-approval', question: 'Do you already have a loan pre-approval from a bank or credit union?', placeholder: 'Yes, or not yet', choices: ['Yes, I’m pre-approved', 'Not yet'], when: answers => answers.payment_method === 'Financing', maxLength: 80 },
   { key: 'trade_in', label: 'Trade-in', question: 'Do you have a car to trade in?', placeholder: 'Yes, no, or maybe', choices: ['Yes, I have a trade-in', 'No trade-in', 'Maybe'], maxLength: 80 },

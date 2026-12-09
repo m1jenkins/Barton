@@ -198,7 +198,7 @@ test('Private Client asks the Pro questions with its own prompts and no 200-mile
   const steps = stepsFor({}, 'private_client');
   const byKey = key => steps.find(question => question.key === key);
   assert.ok(byKey('delivery_address'), 'delivery is asked');
-  assert.match(byKey('budget').placeholder, /\$140,000/);
+  assert.match(byKey('budget').placeholder, /\$42,000/);
   assert.match(byKey('preferred_makes').placeholder, /Porsche 911/);
   assert.deepEqual(byKey('search_radius').choices, ['Within 50 miles', 'Within 250 miles', 'Anywhere in the US']);
   assert.match(stepsFor({ trade_in: 'Maybe' }, 'private_client').find(question => question.key === 'trade_vehicle').hint, /trade-in support/);
