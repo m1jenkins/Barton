@@ -81,3 +81,10 @@ Launch steps, in this order, so the site never shows $995 while the link charges
 3. Push to main, which deploys the code with the new amount.
 4. Deactivate the old $1,995 link `plink_1Ug8sv2RwNuweXRLQp9LMSV9`.
 5. `npm run indexnow` for the changed public pages.
+
+Launch record (2026-12-09), on Mason's "Yes, launch it":
+
+1. Stripe (live): price `price_1UkpAc2RwNuweXRLjty6z4PM` ($995 USD, one time) on `prod_VhXyyvtYZ6gKb8`; payment link `plink_1UkpAo2RwNuweXRLh1RyUDco` with the old link's settings (promotion codes off, automatic tax on, customer creation always, same redirect).
+2. Vercel Production: `STRIPE_PAYMENT_LINK_PRIVATE_CLIENT_URL` now points at that link.
+3. Pushed to main.
+4. Old link `plink_1Ug8sv2RwNuweXRLQp9LMSV9` deactivated. The old $1,995 price stays on the product, unused.
