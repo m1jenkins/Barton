@@ -20,7 +20,7 @@ Add new files rather than renaming old ones. When a doc stops being current, mov
 ### Plans and website copy
 
 - [seo/2026-11-26-plan-reach.md](seo/2026-11-26-plan-reach.md): Steer Me Right limited to dealers within 200 miles, Pro nationwide with shipping quotes and trade-in support, the public $300 upgrade withdrawn, and the Stripe steps for Pro as a checkout add-on.
-- [seo/2026-11-26-private-client-plan.md](seo/2026-11-26-private-client-plan.md): Steer Me Right Private Client, the $1,995 plan for cars with an MSRP of $100,000 or more: what it adds over Pro, the rules, where it lives and the launch steps.
+- [seo/2026-11-26-private-client-plan.md](seo/2026-11-26-private-client-plan.md): Steer Me Right Private Client, the $1,995 plan for cars with an MSRP of $150,000 or more: what it adds over Pro, the rules, where it lives and the launch steps.
 - [seo/2026-11-27-plans-on-homepage.md](seo/2026-11-27-plans-on-homepage.md): The plans moved onto the homepage and `schedule.html` was retired behind a 301: what moved, how plan links open checkout now, what was left alone and the after-deploy steps.
 - [seo/2026-11-28-price-rise.md](seo/2026-11-28-price-rise.md): Steer Me Right to $495 and Pro to $895 on January 15, 2027: the homepage notice until then, the tests that pin it and the switch-over steps.
 - [seo/2026-11-29-used-cars-pro-only.md](seo/2026-11-29-used-cars-pro-only.md): used and CPO cars moved to Pro only (Private Client still takes them): the decision, its claim row and every string it changed.

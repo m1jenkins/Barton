@@ -1,14 +1,14 @@
 # Steer Me Right Private Client (2026-11-26)
 
-Mason's decision of November 26, 2026: a third plan for cars with an MSRP of $100,000 or more. He asked for an "ultra concierge" tier, was shown a proposal (price, benefits, name, optional status, a cap on open searches) and answered "Yes, build it". Steer Me Right ($395) and Steer Me Right Pro ($695) do not change.
+Mason's decision of November 26, 2026: a third plan for cars with an MSRP of $100,000 or more. On December 9, 2026 Mason raised that line to $150,000 ("Change private client for cars with an MSRP of $150k or more — not $100k that it is now"); every public string, `data/services.json`, claim row `PRIVATE-CLIENT-2026-11-26` and this doc now say $150,000. Nothing in the code checks a car's MSRP, so the line is copy only. He asked for an "ultra concierge" tier, was shown a proposal (price, benefits, name, optional status, a cap on open searches) and answered "Yes, build it". Steer Me Right ($395) and Steer Me Right Pro ($695) do not change.
 
 ## The plan
 
 | | Steer Me Right Private Client |
 |---|---|
 | Fee | $1,995 USD one time, flat |
-| For | Cars with an MSRP of $100,000 or more, new or used |
-| Optional | Yes. A buyer of a $100,000 car may still pick Steer Me Right or Pro |
+| For | Cars with an MSRP of $150,000 or more, new or used |
+| Optional | Yes. A buyer of a $150,000 car may still pick Steer Me Right or Pro |
 | Models | No cap |
 | Capacity | Four searches at a time. A buyer who pays when all four are taken is told within one business day and may wait or take a full refund |
 | Reply promise | Same-day replies from Mason on business days |
