@@ -877,75 +877,118 @@
   box-shadow: 0 18px 40px -24px rgba(14, 27, 46, .28);
 }
 
+/* Looks like Apple Messages on purpose, like the hero card's thread (owner, December 10, 2026). */
 .dr .cmp .cmp-sms-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--cmp-line);
+  gap: 4px;
+  margin: -8px -24px 0;
+  padding: 0 24px 12px;
+  border-bottom: 1px solid #E5E5EA;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 }
 
 .dr .cmp .cmp-sms-head img {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   object-fit: cover;
-  flex: none;
 }
 
 .dr .cmp .cmp-sms-head strong {
-  display: block;
-  font-size: 16px;
-  line-height: 22px;
-  font-weight: 600;
-  color: var(--cmp-navy);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #000;
 }
-
-.dr .cmp .cmp-sms-head small {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 18px;
-  color: var(--cmp-body);
-}
-
 
 .dr .cmp .cmp-sms-thread {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 18px;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 8px;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 }
 
-.dr .cmp .cmp-sms-msg {
-  max-width: 86%;
-  padding: 12px 16px;
-  border-radius: 18px;
-  font-size: 14px;
-  line-height: 21px;
+.dr .cmp .cmp-sms-thread .cmp-sms-stamp,
+.dr .cmp .cmp-sms-thread .cmp-sms-delivered {
+  margin: 0;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 600;
+  color: #8E8E93;
 }
 
-.dr .cmp .cmp-sms-msg--buyer {
+.dr .cmp .cmp-sms-thread .cmp-sms-stamp {
+  align-self: center;
+  margin-bottom: 2px;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-delivered {
   align-self: flex-end;
-  border-bottom-right-radius: 4px;
-  background: var(--cmp-sign);
+  margin: -4px 4px 0 0;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg {
+  position: relative;
+  max-width: 78%;
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 18px;
+  font-size: 16px;
+  line-height: 21px;
+  letter-spacing: -.01em;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg::before,
+.dr .cmp .cmp-sms-thread .cmp-sms-msg::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 20px;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--buyer {
+  align-self: flex-end;
+  background: #0B84FE;
   color: #fff;
 }
 
-.dr .cmp .cmp-sms-msg--mason {
-  align-self: flex-start;
-  border-bottom-left-radius: 4px;
-  background: var(--cmp-tint);
-  color: var(--cmp-navy);
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--buyer::before {
+  right: -7px;
+  width: 20px;
+  background: #0B84FE;
+  border-bottom-left-radius: 16px 14px;
 }
 
-.dr .cmp .cmp-sms-time {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  line-height: 16px;
-  opacity: .75;
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--buyer::after {
+  right: -26px;
+  width: 26px;
+  background: #fff;
+  border-bottom-left-radius: 10px;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--mason {
+  align-self: flex-start;
+  background: #E9E9EB;
+  color: #000;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--mason::before {
+  left: -7px;
+  width: 20px;
+  background: #E9E9EB;
+  border-bottom-right-radius: 16px 14px;
+}
+
+.dr .cmp .cmp-sms-thread .cmp-sms-msg--mason::after {
+  left: -26px;
+  width: 26px;
+  background: #fff;
+  border-bottom-right-radius: 10px;
 }
 
 .dr .cmp .cmp-sms-foot {
