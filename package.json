@@ -31,6 +31,8 @@
     "check:hybrids": "node scripts/render-hybrid-pages.mjs --check",
     "build:problems": "node scripts/render-problems-pages.mjs",
     "check:problems": "node scripts/render-problems-pages.mjs --check",
+    "build:adpages": "node scripts/render-ad-landing-pages.mjs",
+    "check:adpages": "node scripts/render-ad-landing-pages.mjs --check",
     "wire:problems": "node scripts/wire-problems-pages.mjs",
     "nhtsa:problems": "node scripts/nhtsa-problems.mjs",
     "analytics:dispatch": "node scripts/dispatch-analytics.mjs",

@@ -25,6 +25,7 @@ jobs:
       - run: npm run check:hybrids
       - run: npm run check:problems
       - run: npm run check:roundups
+      - run: npm run check:adpages
       - run: npm run check:model-years
       - run: npm test
       - run: git diff --check
