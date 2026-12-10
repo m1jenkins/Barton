@@ -1747,7 +1747,33 @@
     padding: 48px 0;
   }
   .dr .cmp .cmp-hero {
-    padding: 16px 0 48px;
+    padding: 24px 0 48px;
+  }
+  /* Phones: the breadcrumb and byline move from above the headline to just under the
+     jump links, so the hero opens with the Google rating and the headline like the
+     homepage (Mason, December 10, 2026: the top looked crowded). */
+  .dr .cmp .cmp-hero > .cmp-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .dr .cmp .cmp-hero-inner {
+    display: contents;
+  }
+  .dr .cmp .cmp-hero-top {
+    order: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 20px;
+    padding-bottom: 0;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .dr .cmp .cmp-hero-proof {
+    order: 2;
+    align-self: stretch;
   }
   .dr .cmp .cmp-hero-lead {
     font-size: 18px;
