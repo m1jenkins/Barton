@@ -1,6 +1,8 @@
-// Builds the paid-search landing pages from index.html, so they stay identical to the
-// homepage except for the head metadata and the hero title and lead.
-// Run `npm run build:adpages` after any change to index.html; `--check` fails when stale.
+// Builds the paid-search landing pages as noindex copies of a source page, identical
+// except for the head metadata and the hero title and lead. instead-of-caredge.html copies
+// index.html; instead-of-delivrd.html copies delivrd-alternatives.html (Mason, December 10,
+// 2026: match the redesigned Delivrd page's look).
+// Run `npm run build:adpages` after any change to a source page; `--check` fails when stale.
 // Rules: docs/seo/2026-12-10-ad-landing-pages.md
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +14,7 @@ const origin = 'https://www.steermeright.com';
 const pages = [
   {
     file: 'instead-of-delivrd.html',
+    source: 'delivrd-alternatives.html',
     title: 'A Delivrd Alternative for Used Cars, From $395 | Steer Me Right',
     description: 'Delivrd charges $1,000 and takes new cars only. Steer Me Right is a flat $395, or $695 for Pro, which adds used and CPO cars from dealers nationwide.',
     h1: 'Delivrd won&rsquo;t find you a used or CPO car. We will.',
@@ -19,6 +22,7 @@ const pages = [
   },
   {
     file: 'instead-of-caredge.html',
+    source: 'index.html',
     title: 'A CarEdge Concierge Alternative From $395 | Steer Me Right',
     description: 'CarEdge&rsquo;s concierge service costs up to $999. Steer Me Right does the same job for a flat $395, or $695 for Pro with used cars and dealers nationwide.',
     h1: 'CarEdge charges up to $999. We start at $395.',
@@ -26,17 +30,16 @@ const pages = [
   },
 ];
 
-function replaceOnce(html, pattern, replacement, label) {
-  const matches = html.match(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`));
-  if (!matches || matches.length !== 1) {
-    throw new Error(`index.html: expected exactly one ${label}, found ${matches ? matches.length : 0}. Update scripts/render-ad-landing-pages.mjs.`);
-  }
-  return html.replace(pattern, () => replacement);
-}
-
-function render(home, page) {
+function render(sourceHtml, page) {
+  const replaceOnce = (html, pattern, replacement, label) => {
+    const matches = html.match(new RegExp(pattern.source, pattern.flags.includes('g') ? pattern.flags : `${pattern.flags}g`));
+    if (!matches || matches.length !== 1) {
+      throw new Error(`${page.source}: expected exactly one ${label}, found ${matches ? matches.length : 0}. Update scripts/render-ad-landing-pages.mjs.`);
+    }
+    return html.replace(pattern, replacement);
+  };
   const url = `${origin}/${page.file}`;
-  let html = home;
+  let html = sourceHtml;
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${page.title}</title>`, '<title>');
   html = replaceOnce(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${page.description}">`, 'meta description');
   html = replaceOnce(html, /<meta name="robots" content="[^"]*">/, '<meta name="robots" content="noindex, follow">', 'robots meta');
@@ -45,24 +48,25 @@ function render(home, page) {
     const value = property === 'og:url' ? url : property === 'og:title' ? page.title : page.description;
     html = replaceOnce(html, new RegExp(`<meta property="${property}" content="[^"]*">`), `<meta property="${property}" content="${value}">`, property);
   }
-  for (const name of ['twitter:url', 'twitter:title', 'twitter:description']) {
+  // delivrd-alternatives.html has no twitter:url tag; index.html does.
+  for (const name of ['twitter:url', 'twitter:title', 'twitter:description'].filter(name => name !== 'twitter:url' || html.includes('<meta name="twitter:url"'))) {
     const value = name === 'twitter:url' ? url : name === 'twitter:title' ? page.title : page.description;
     html = replaceOnce(html, new RegExp(`<meta name="${name}" content="[^"]*">`), `<meta name="${name}" content="${value}">`, name);
   }
   // The homepage's structured data describes the homepage; a noindex copy must not repeat it.
   const before = html;
   html = html.replace(/[ \t]*(?:<!--[^\n]*JSON-LD[^\n]*-->\s*)?<script type="application\/ld\+json">[\s\S]*?<\/script>\s*\n/g, '');
-  if (html === before) throw new Error('index.html: no JSON-LD blocks found to strip.');
-  html = replaceOnce(html, /(<h1 id="hero-title"[^>]*>)[^<]*(<\/h1>)/, `<h1 id="hero-title" class="wz-display wz-display--xl">${page.h1}</h1>`, 'hero h1');
-  html = replaceOnce(html, /<p class="wz-hero-lead">[^<]*<\/p>/, `<p class="wz-hero-lead">${page.lead}</p>`, 'hero lead');
+  if (html === before) throw new Error(`${page.source}: no JSON-LD blocks found to strip.`);
+  // Each source keeps its own hero classes: wz- on the homepage, cmp- on the alternatives page.
+  html = replaceOnce(html, /<h1 id="hero-title" class="([^"]*)">[^<]*<\/h1>/, (_, cls) => `<h1 id="hero-title" class="${cls}">${page.h1}</h1>`, 'hero h1');
+  html = replaceOnce(html, /<p class="(wz|cmp)-hero-lead">[^<]*<\/p>/, (_, prefix) => `<p class="${prefix}-hero-lead">${page.lead}</p>`, 'hero lead');
   return html;
 }
 
 const check = process.argv.includes('--check');
-const home = await readFile(path.join(root, 'index.html'), 'utf8');
 let stale = 0;
 for (const page of pages) {
-  const html = render(home, page);
+  const html = render(await readFile(path.join(root, page.source), 'utf8'), page);
   const target = path.join(root, page.file);
   if (check) {
     const current = await readFile(target, 'utf8').catch(() => null);
