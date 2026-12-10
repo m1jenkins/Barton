@@ -383,37 +383,86 @@
   object-fit: cover;
 }
 
+/* Looks like Apple Messages on purpose (owner, December 10, 2026). */
 .dr .cmp .cmp-proof-texts {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  padding: 16px 18px;
+  padding: 10px 22px;
   box-sizing: border-box;
-  background: var(--cmp-sky);
+  background: #fff;
+  border-bottom: 1px solid #E5E5EA;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 }
 
 .dr .cmp .cmp-proof-texts .cmp-bubble {
+  position: relative;
   max-width: 78%;
   margin: 0;
-  padding: 8px 13px;
+  padding: 7px 12px;
   border-radius: 18px;
-  font-size: 14px;
-  line-height: 19px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: -.01em;
 }
 
-.dr .cmp .cmp-proof-texts .cmp-bubble--in {
-  align-self: flex-start;
-  border-bottom-left-radius: 5px;
-  background: #fff;
-  color: var(--cmp-navy);
+.dr .cmp .cmp-proof-texts .cmp-bubble::before,
+.dr .cmp .cmp-proof-texts .cmp-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 20px;
 }
 
 .dr .cmp .cmp-proof-texts .cmp-bubble--out {
   align-self: flex-end;
-  border-bottom-right-radius: 5px;
-  background: var(--cmp-sign);
+  background: #0B84FE;
   color: #fff;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble--out::before {
+  right: -7px;
+  width: 20px;
+  background: #0B84FE;
+  border-bottom-left-radius: 16px 14px;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble--out::after {
+  right: -26px;
+  width: 26px;
+  background: #fff;
+  border-bottom-left-radius: 10px;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble--in {
+  align-self: flex-start;
+  background: #E9E9EB;
+  color: #000;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble--in::before {
+  left: -7px;
+  width: 20px;
+  background: #E9E9EB;
+  border-bottom-right-radius: 16px 14px;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble--in::after {
+  left: -26px;
+  width: 26px;
+  background: #fff;
+  border-bottom-right-radius: 10px;
+}
+
+.dr .cmp .cmp-proof-texts .cmp-bubble-time {
+  align-self: center;
+  margin: 0 0 2px;
+  font-size: 11px;
+  line-height: 13px;
+  font-weight: 600;
+  color: #8E8E93;
 }
 
 .dr .cmp .cmp-proof-kicker {
