@@ -86,36 +86,16 @@
 }
 
 .dr .cmp .cmp-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 5px 11px;
-  border: 1px solid var(--cmp-line);
-  border-radius: 6px;
-  background: #fff;
-  font-size: 13px;
-  line-height: 18px;
+  display: block;
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 22px;
   font-weight: 600;
-  color: var(--cmp-navy);
-}
-
-.dr .cmp .cmp-tag-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--cmp-sign);
-  flex: none;
+  color: var(--cmp-sign);
 }
 
 .dr .cmp .cmp-tag--on-blue {
-  border-color: rgba(255, 255, 255, .28);
-  background: rgba(255, 255, 255, .12);
-  color: #fff;
-}
-
-.dr .cmp .cmp-tag--on-blue .cmp-tag-dot {
-  background: #fff;
+  color: var(--cmp-sky);
 }
 
 .dr .cmp .cmp-link {
@@ -387,26 +367,27 @@
   box-shadow: inset 0 1px 0 #fff, 0 18px 40px -16px rgba(4, 12, 30, .52), 0 2px 6px rgba(4, 12, 30, .12);
 }
 
-.dr .cmp .cmp-proof-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  align-self: flex-start;
-  padding: 3px 9px;
-  border: 1px solid var(--cmp-line);
-  border-radius: 6px;
+.dr .cmp .cmp-proof-photo {
+  display: block;
+  margin: -22px -24px 6px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 19px 19px 0 0;
   background: var(--cmp-tint);
-  font-size: 12px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--cmp-navy);
 }
 
-.dr .cmp .cmp-proof-kicker i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cmp-sign);
+.dr .cmp .cmp-proof-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dr .cmp .cmp-proof-kicker {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--cmp-sign);
 }
 
 .dr .cmp .cmp-proof-card strong {
@@ -679,23 +660,13 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 10px 24px 10px 10px;
+  padding: 12px 24px;
   border-radius: 9999px;
   background: #fff;
   color: var(--cmp-navy);
   box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .4);
 }
 
-.dr .cmp .cmp-float-pill-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--cmp-navy);
-  color: #fff;
-  flex: none;
-}
 
 .dr .cmp .cmp-float-pill strong {
   display: block;
@@ -753,25 +724,13 @@
   display: grid;
   gap: 8px;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: 0 0 0 18px;
+  list-style: disc;
   font-size: 15px;
   line-height: 22px;
   color: var(--cmp-body);
 }
 
-.dr .cmp .cmp-contrast-card li {
-  position: relative;
-  padding-left: 20px;
-}
-
-.dr .cmp .cmp-contrast-card li::before {
-  content: "–";
-  position: absolute;
-  left: 0;
-  color: var(--cmp-body);
-  font-weight: 600;
-}
 
 .dr .cmp .cmp-contrast-card--us {
   background: var(--cmp-sign);
@@ -786,10 +745,6 @@
   color: var(--cmp-sky);
 }
 
-.dr .cmp .cmp-contrast-card--us li::before {
-  content: "✓";
-  color: #fff;
-}
 
 /* 4. Small Business & Direct Text Section */
 .dr .cmp .cmp-text-split {
@@ -818,22 +773,6 @@
   border-bottom: 0;
 }
 
-.dr .cmp .cmp-feature-icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex: none;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid var(--cmp-line);
-  color: var(--cmp-sign);
-}
-
-.dr .cmp .cmp-feature-icon svg {
-  width: 20px;
-  height: 20px;
-}
 
 .dr .cmp .cmp-feature-list h3 {
   margin: 0 0 4px;
@@ -889,13 +828,6 @@
   color: var(--cmp-body);
 }
 
-.dr .cmp .cmp-sms-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10B981;
-  flex: none;
-}
 
 .dr .cmp .cmp-sms-thread {
   display: flex;
@@ -1400,6 +1332,24 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
   gap: 56px;
   align-items: start;
+}
+
+.dr .cmp .cmp-faq-photo {
+  margin: 28px 0 0;
+}
+
+.dr .cmp .cmp-faq-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+
+.dr .cmp .cmp-faq-photo figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--cmp-body);
 }
 
 .dr .cmp .cmp-faq-list {
