@@ -1,7 +1,7 @@
 // Builds the paid-search landing pages as noindex copies of a source page, identical
 // except for the head metadata and the hero title and lead. instead-of-caredge.html copies
-// index.html; instead-of-delivrd.html copies delivrd-alternatives.html (Mason, December 10,
-// 2026: match the redesigned Delivrd page's look).
+// index.html. instead-of-delivrd.html (a copy of delivrd-alternatives.html) was retired on
+// December 10, 2026: the Delivrd ads use delivrd-alternatives.html itself.
 // Run `npm run build:adpages` after any change to a source page; `--check` fails when stale.
 // Rules: docs/seo/2026-12-10-ad-landing-pages.md
 import { readFile, writeFile } from 'node:fs/promises';
@@ -12,14 +12,6 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
 
 const pages = [
-  {
-    file: 'instead-of-delivrd.html',
-    source: 'delivrd-alternatives.html',
-    title: 'A Delivrd Alternative for Used Cars, From $395 | Steer Me Right',
-    description: 'Delivrd charges $1,000 and takes new cars only. Steer Me Right is a flat $395, or $695 for Pro, which adds used and CPO cars from dealers nationwide.',
-    h1: 'Delivrd won&rsquo;t find you a used or CPO car. We will.',
-    lead: 'Delivrd charges $1,000 and takes new cars only. Steer Me Right is a flat $395 for a new car, or $695 for Pro, which adds used and CPO cars from dealers nationwide. We work the dealers by phone and email and negotiate the price, add-ons and fees.',
-  },
   {
     file: 'instead-of-caredge.html',
     source: 'index.html',
