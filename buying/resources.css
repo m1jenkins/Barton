@@ -35,4 +35,25 @@
 .dr .guide-body .faq-list p { margin:0; }
 .dr .guide-plans { max-width:840px; margin:8px 0 18px; }
 .dr .guide-plans .plan-description { min-height:0; }
+/* Landing guides (the service pages the ads link to): on phones a shorter headline with the two main buttons under it. */
+.dr .guide-lead-cta { display:none; }
 @media(max-width:760px) { .dr .guide-page { padding-block:0 40px; } .dr .guide-heading { padding-bottom:40px; margin-bottom:36px; } .dr .guide-body { font-size:16px; } .dr .guide-body .highlight-box { padding:16px 18px; } .dr .guide-body .compare-table :is(thead th:first-child,tbody th) { width:132px; } }
+@media(max-width:760px) {
+ .dr .guide-heading--lead h1 { font-size:30px; line-height:1.05; }
+ .dr .guide-lead-cta { display:grid; gap:12px; margin:24px 0 0; }
+ .dr .guide-lead-cta :is(a,button) { display:flex; align-items:center; justify-content:center; min-height:50px; padding:12px 22px; border:1.5px solid #fff; border-radius:9999px; font:600 16px/1.3 var(--sans); text-align:center; text-decoration:none; cursor:pointer; }
+ .dr .guide-heading.guide-heading--lead .guide-lead-cta a { background:#fff; color:var(--sign); text-decoration:none; }
+ .dr .guide-lead-cta button { background:transparent; color:#fff; }
+ .dr .guide-lead-cta :is(a,button):focus-visible { outline:3px solid #fff; outline-offset:3px; }
+ .dr .guide-plans[id] { scroll-margin-top:16px; }
+ /* Opt-in: stack a comparison table's rows on phones, so nothing needs a sideways swipe. Each cell names its column from data-label. */
+ .dr .guide-body .compare-scroll--stack { overflow:hidden; }
+ .dr .guide-body .compare-table.compare-table--stack { display:block; min-width:0; }
+ .dr .guide-body .compare-table.compare-table--stack thead { display:none; }
+ .dr .guide-body .compare-table.compare-table--stack :is(tbody,tr,th,td) { display:block; }
+ .dr .guide-body .compare-table.compare-table--stack tbody tr { border-bottom:1px solid var(--line); }
+ .dr .guide-body .compare-table.compare-table--stack tbody tr:last-child { border-bottom:0; }
+ .dr .guide-body .compare-table.compare-table--stack :is(thead th:first-child,tbody th) { position:static; width:auto; padding:14px 16px; border-bottom:0; box-shadow:none; background:var(--sage); font-size:15px; }
+ .dr .guide-body .compare-table.compare-table--stack tbody td { padding:10px 16px 12px; border-bottom:0; border-top:1px solid var(--line); }
+ .dr .guide-body .compare-table.compare-table--stack tbody td::before { content:attr(data-label); display:block; margin-bottom:2px; font-size:13px; font-weight:600; color:var(--muted); }
+}

@@ -1729,7 +1729,10 @@
   .dr .cmp .cmp-contrast-grid {
     grid-template-columns: 1fr;
   }
+  /* width: with auto side margins the figure would shrink to its lazy photo,
+     which is 0 wide until it loads, and the page would grow under the reader. */
   .dr .cmp .cmp-portrait {
+    width: 100%;
     max-width: 440px;
     margin-inline: auto;
     aspect-ratio: 4/5;
@@ -1814,8 +1817,51 @@
   .dr .cmp .cmp-bar--us strong {
     font-size: 22px;
   }
+  /* Phones: stack each comparison row, so nothing needs a sideways swipe.
+     Each cell names its column from data-label. */
+  .dr .cmp .cmp-matrix-scroll {
+    overflow: hidden;
+  }
+  .dr .cmp .cmp-matrix {
+    display: block;
+    min-width: 0;
+  }
+  .dr .cmp .cmp-matrix thead {
+    display: none;
+  }
+  .dr .cmp .cmp-matrix :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .dr .cmp .cmp-matrix tbody tr {
+    border-bottom: 1px solid var(--cmp-line);
+  }
+  .dr .cmp .cmp-matrix tbody tr:last-child {
+    border-bottom: 0;
+  }
   .dr .cmp .cmp-matrix :is(thead th:first-child, tbody th) {
-    width: 132px;
+    position: static;
+    width: auto;
+    padding: 14px 18px;
+    border-bottom: 0;
+    box-shadow: none;
+    background: #F7F9FC;
+    font-size: 16px;
+  }
+  .dr .cmp .cmp-matrix tbody td {
+    padding: 12px 18px 14px;
+    border-bottom: 0;
+    border-top: 1px solid var(--cmp-line);
+  }
+  .dr .cmp .cmp-matrix tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cmp-body);
+  }
+  .dr .cmp .cmp-matrix tbody td.is-us::before {
+    color: var(--cmp-sign);
   }
   .dr .cmp .wz-plan {
     padding: 28px 22px 24px;
