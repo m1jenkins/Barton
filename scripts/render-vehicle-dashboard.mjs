@@ -388,7 +388,7 @@ export function renderDashboardVehiclePage({
     const topCreditMatch = choice.text.match(/(\d+\.\d+%)\s+top[- ]credit|top[- ]credit[^.]*?(\d+\.\d+%)/i);
     const bankRate = topCreditMatch?.[1] || topCreditMatch?.[2] || null;
     const tipText = bankRate
-      ? `Top-credit buyers averaged ${bankRate} — check your bank’s rate too.`
+      ? `Top-credit buyers averaged ${bankRate}. Check your bank’s rate too.`
       : choice.text.replace(/\bsaved\b/gi, 'less');
     rateComparisonHtml = `<div class="vd-rate-box">
 <div class="vd-rate-box__head">
@@ -963,7 +963,7 @@ ${card.items.map(item => `<li>${tick}${item}</li>`).join('\n')}
               <span class="vd-kicker${/^skip/i.test(alt.label) ? ' vd-kicker--warn' : ''}">${alt.label}</span>
               ${alt.price ? `<span class="vd-alt__price">${alt.price}</span>` : ''}
             </div>
-            <p style="margin-top:6px;"><strong class="vd-alt__name">${alt.name}</strong> — ${alt.text}</p>
+            <p style="margin-top:6px;"><strong class="vd-alt__name">${alt.name}</strong>: ${alt.text}</p>
           </div>`).join('\n          ')}
         </div>
 
