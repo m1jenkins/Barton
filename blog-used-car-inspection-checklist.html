@@ -44,7 +44,7 @@
     </script>
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=6b8e8485d4e1">
     <link rel="stylesheet" href="/buying/daisy.css?v=1c17940497d8">
-    <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
+    <link rel="stylesheet" href="/buying/drive-right.css?v=e819c6c797fc">
     <link rel="stylesheet" href="/buying/inquiry.css?v=871fcd8e9289">
     <link rel="stylesheet" href="accessibility.css">
     <script defer src="accessibility.js"></script>
@@ -61,6 +61,7 @@
     <link rel="stylesheet" href="/logo-motion.css?v=b450a27ab992">
     <script type="module" src="/logo-motion.js?v=e5b4ed3d47fb"></script>
     <link rel="stylesheet" href="/buying/resources.css?v=651fb5407745">
+    <noscript><style>.dr .site-header:has(> .site-menu-button) nav { display:flex !important; order:3; flex-basis:100%; overflow-x:auto; } .dr .site-menu-button { display:none !important; }</style></noscript>
 </head>
 <body class="dr" data-buying-page="guide">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -72,6 +73,14 @@
     <a class="nav-link" href="/about.html">About</a>
   </nav>
   <a class="header-cta" href="/#plans" data-cta-location="header">Get started</a>
+  <button type="button" class="site-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-site-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="site-menu" id="site-menu" hidden>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/#plans">Pricing</a>
+    <a href="/about.html">About Mason</a>
+    <a href="/blog.html">Guides</a>
+    <button type="button" class="site-menu-talk" data-open-inquiry data-cta-location="menu">Talk to Mason first</button>
+  </div>
 </header>
 <main id="main-content" tabindex="-1">
 <article class="guide-page page-width">

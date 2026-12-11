@@ -61,7 +61,7 @@
     <link rel="preload" href="/assets/buying/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/buying/fonts/inter-semibold-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/buying/daisy.css?v=1c17940497d8">
-    <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
+    <link rel="stylesheet" href="/buying/drive-right.css?v=e819c6c797fc">
     <link rel="stylesheet" href="accessibility.css">
     <script defer src="accessibility.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-FWG3KC9Q"></script>
@@ -78,6 +78,7 @@
     <script type="module" src="/logo-motion.js?v=e5b4ed3d47fb"></script>
     <link rel="stylesheet" href="/buying/inquiry.css?v=871fcd8e9289">
     <link rel="stylesheet" href="/buying/caredge-alternatives.css?v=a9a3e2f9bf65">
+    <noscript><style>.dr .site-header:has(> .site-menu-button) nav { display:flex !important; order:3; flex-basis:100%; overflow-x:auto; } .dr .site-menu-button { display:none !important; }</style></noscript>
 </head>
 <body class="dr" data-buying-page="guide">
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -89,6 +90,14 @@
     <a class="nav-link" href="/about.html">About</a>
   </nav>
   <a class="header-cta" href="/#plans" data-cta-location="header">Get started</a>
+  <button type="button" class="site-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-site-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="site-menu" id="site-menu" hidden>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/#plans">Pricing</a>
+    <a href="/about.html">About Mason</a>
+    <a href="/blog.html">Guides</a>
+    <button type="button" class="site-menu-talk" data-open-inquiry data-cta-location="menu">Talk to Mason first</button>
+  </div>
 </header>
 <main id="main-content" tabindex="-1" class="cmp">
 

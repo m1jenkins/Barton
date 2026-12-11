@@ -68,13 +68,14 @@
     <link rel="stylesheet" href="/buying/daisy.css?v=1c17940497d8">
     <link rel="stylesheet" href="accessibility.css">
     <script defer src="accessibility.js"></script>
-    <link rel="stylesheet" href="/buying/drive-right.css?v=c26db97558e4">
+    <link rel="stylesheet" href="/buying/drive-right.css?v=e819c6c797fc">
     <script>
       // Logo intro: the Miata drives in on the first page of a visit (logo-motion.js). Without it, the logo shows after 2.5s.
       try { if (!sessionStorage.getItem('dr-logo-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) { document.documentElement.classList.add('logo-intro'); window.driveRightLogoFallback = setTimeout(() => document.documentElement.classList.remove('logo-intro'), 2500); } } catch {}
     </script>
     <link rel="stylesheet" href="/logo-motion.css?v=b450a27ab992">
     <script type="module" src="/logo-motion.js?v=e5b4ed3d47fb"></script>
+    <noscript><style>.dr .site-header:has(> .site-menu-button) nav { display:flex !important; order:3; flex-basis:100%; overflow-x:auto; } .dr .site-menu-button { display:none !important; }</style></noscript>
 </head>
 <body class="dr" data-buying-page="payment" data-purchase-tier="full_service"><a class="skip-link" href="#payment-verification">Skip to main content</a>
 <header class="site-header page-width">
@@ -83,6 +84,13 @@
     <a class="nav-link" href="/how-it-works.html">How it works</a>
     <a class="nav-link" href="/#plans">Pricing</a>
   </nav>
+  <button type="button" class="site-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-site-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="site-menu" id="site-menu" hidden>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/#plans">Pricing</a>
+    <a href="/about.html">About Mason</a>
+    <a href="/blog.html">Guides</a>
+  </div>
 </header><section class="payment-verification page-width" id="payment-verification" tabindex="-1" data-state="pending" aria-live="polite"><h1 data-verification-heading>Verifying payment</h1><p data-verification-message>Checking your secure checkout session before opening your intake.</p><noscript><p>Enable JavaScript to verify payment and complete your intake.</p></noscript><a href="/#plans" class="text-link">Back to pricing</a></section><main id="verified-purchase-content" hidden tabindex="-1"><div id="main-content" class="page-width paid-intro"><p class="paid-plan">Steer Me Right · see your receipt for the amount paid</p><h1>You’re in the<br><em>right place.</em></h1><p>Your payment is verified. Tell us about the car below, and we’ll confirm scope and timing after your intake.</p></div><section class="ps-onboarding" id="onboarding">
             <div class="ps-onboarding__inner">
                 <h2 class="section-heading">Tell Us About Your Ideal Car</h2>

@@ -32,3 +32,28 @@ if (menuButton && menuCloseButton) {
     });
     focusOpenMenu.observe(menuButton, { attributes: true, attributeFilter: ['aria-expanded'] });
 }
+
+// Phone menu in the shared page header (the homepage's own menu is in buying/home-wise.js).
+{
+    const siteMenuButton = document.querySelector('[data-site-menu-toggle]');
+    const siteMenu = document.getElementById('site-menu');
+    if (siteMenuButton && siteMenu) {
+        const setOpen = (open) => {
+            siteMenu.hidden = !open;
+            siteMenuButton.setAttribute('aria-expanded', String(open));
+        };
+        siteMenuButton.addEventListener('click', () => setOpen(siteMenu.hidden));
+        siteMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a, button')) setOpen(false);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !siteMenu.hidden) {
+                setOpen(false);
+                siteMenuButton.focus();
+            }
+        });
+        window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
+            if (event.matches) setOpen(false);
+        });
+    }
+}

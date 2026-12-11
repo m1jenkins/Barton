@@ -587,3 +587,34 @@ html:has(> body.dr) { scroll-padding-top:96px; }
  .dr :is(.ps-onboarding,.paid-chat) { border-radius:24px; }
 }
 @media(max-width:374px) { .dr .site-header .nav-link { padding-inline:3px; font-size:12px; } }
+/* Phone header like the homepage's (Mason, December 11, 2026): one row with the logo, Get started
+   and a menu button, and the links in a panel under it (opened by accessibility.js). The page's
+   <noscript> style shows the nav links instead. Headers without the button, and browsers without
+   :has(), keep the two-row layout; the grid keeps the button on the first row on narrow phones. */
+.dr .site-menu-button,.dr .site-menu { display:none; }
+@media(max-width:760px) {
+ .dr .site-header:has(> .site-menu-button) { top:0; display:grid; grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"mark cta menu" "nav nav nav" "panel panel panel"; align-items:center; gap:0 8px; height:auto; padding-inline:20px; }
+ .dr .site-header:has(> .site-menu-button) .wordmark { grid-area:mark; justify-self:start; height:64px; min-height:0; font-size:22px; }
+ .dr .site-header:has(> .site-menu-button) nav { grid-area:nav; display:none; }
+ .dr .site-header:has(> .site-menu-button) .header-cta { grid-area:cta; min-height:40px; padding:8px 16px; font-size:15px; }
+ .dr .site-header:has(> .site-menu-button) .site-menu-button { grid-area:menu; display:grid; }
+ .dr .site-menu-button { place-items:center; width:40px; height:40px; padding:8px; border:0; border-radius:9999px; background:none; color:#fff; cursor:pointer; }
+ .dr .site-menu-button:hover,.dr .site-menu-button[aria-expanded="true"] { background:rgba(255,255,255,.14); }
+ .dr .site-menu-button svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+ .dr .site-menu:not([hidden]) { grid-area:panel; display:grid; gap:4px; padding:8px 0 24px; }
+ .dr .site-menu a { padding:14px 0; border-bottom:1px solid rgba(255,255,255,.22); color:#fff; font:600 22px/1.2 var(--sans); letter-spacing:-.02em; text-decoration:none; }
+ .dr .site-menu-talk { min-height:48px; margin-top:16px; padding:12px 24px; border:0; border-radius:9999px; background:#fff; color:var(--sign); font:600 16px/24px var(--sans); cursor:pointer; }
+ .dr .site-menu-talk:hover { background:var(--sky); }
+ .dr .site-menu :is(a,button):focus-visible { outline:2px solid #fff; outline-offset:3px; }
+}
+@media(max-width:420px) {
+ .dr .site-header:has(> .site-menu-button) { gap:0 4px; }
+ .dr .site-header:has(> .site-menu-button) .wordmark { font-size:20px; }
+ .dr .site-header:has(> .site-menu-button) .header-cta { padding:8px 14px; font-size:14px; }
+}
+@media(max-width:360px) {
+ .dr .site-header:has(> .site-menu-button) { padding-inline:16px; }
+ .dr .site-header:has(> .site-menu-button) .wordmark { font-size:18px; }
+ .dr .site-header:has(> .site-menu-button) .header-cta { padding-inline:10px; font-size:13px; }
+}
+@media print { .dr .site-menu-button,.dr .site-menu { display:none !important; } }

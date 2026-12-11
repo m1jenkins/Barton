@@ -401,7 +401,7 @@
   .dr .vp-cash__bar { width:calc(var(--w) * .5); }
   .dr .vp-ic-addons { grid-template-columns:1fr; }
   .dr .vp-ic-addons article + article { padding-left:0; border-left:0; border-top:1px solid var(--line); }
-  .dr .vp { --head:40px; --tabs:45px; }
+  .dr .vp { --head:64px; --tabs:45px; }
   .dr .vp-width { width:calc(100% - 40px); }
   .dr .vp-head { padding:20px 0 22px; }
   .dr .vp-crumb { margin-bottom:14px; }

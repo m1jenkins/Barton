@@ -106,6 +106,7 @@
     </script>
     <link rel="stylesheet" href="/logo-motion.css?v=b450a27ab992">
     <script type="module" src="/logo-motion.js?v=e5b4ed3d47fb"></script>
+    <noscript><style>.dr .site-header:has(> .site-menu-button) nav { display:flex !important; order:3; flex-basis:100%; overflow-x:auto; } .dr .site-menu-button { display:none !important; }</style></noscript>
 </head>
 <body class="dr houston-pilot">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -115,6 +116,13 @@
     <a class="nav-link" href="/how-it-works.html">How it works</a>
     <a class="nav-link" href="/#plans">Pricing</a>
   </nav>
+  <button type="button" class="site-menu-button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-site-menu-toggle><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="site-menu" id="site-menu" hidden>
+    <a href="/how-it-works.html">How it works</a>
+    <a href="/#plans">Pricing</a>
+    <a href="/about.html">About Mason</a>
+    <a href="/blog.html">Guides</a>
+  </div>
 </header>
   <main id="main-content" tabindex="-1">
     <section aria-labelledby="houston-title" id="hero">
