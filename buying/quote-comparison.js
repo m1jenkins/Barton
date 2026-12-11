@@ -35,8 +35,8 @@ function addIncentive(prefix, values = { amount: '', eligibility: 'unknown', inc
   error.hidden = true;
   row.append(amountLabel, error);
   for (const [field, label, options] of [
-    ['eligibility', 'Eligibility confirmed by the seller?', [['unknown', 'Unconfirmed'], ['eligible', 'Yes — eligible'], ['ineligible', 'No — ineligible']]],
-    ['included', 'Already included in the selling price?', [['unknown', 'Unconfirmed'], ['yes', 'Yes — already included'], ['no', 'No — not included']]],
+    ['eligibility', 'Eligibility confirmed by the seller?', [['unknown', 'Unconfirmed'], ['eligible', 'Yes, eligible'], ['ineligible', 'No, ineligible']]],
+    ['included', 'Already included in the selling price?', [['unknown', 'Unconfirmed'], ['yes', 'Yes, already included'], ['no', 'No, not included']]],
   ]) {
     const wrapper = el('label', label);
     const select = el('select');
