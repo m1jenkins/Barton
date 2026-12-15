@@ -4,10 +4,10 @@ Read this before editing `best-compact-suvs.html`, `best-hybrid-suvs-under-35000
 
 ## How they are built
 
-`data/roundup-pages.json` holds the sentences, the ranking order, the trim names and each page's `sources`. `scripts/render-roundup-pages.mjs` writes the root files. It takes the page chrome from `car-negotiation-service.html` through `scripts/render-market-pages.mjs`, and styles them with `buying/price-guide.css` plus the small `buying/roundup.css` (ranked item, ruled facts list, quick picks; no cards, square corners, as on the price guides).
+`data/roundup-pages.json` holds the sentences, the ranking order, the trim names and each page's `sources`. `scripts/render-roundup-pages.mjs` writes the root files. It takes the page chrome from `dealer-doc-fees.html` through `scripts/render-market-pages.mjs`, and styles them with `buying/price-guide.css` plus the small `buying/roundup.css` (ranked item, ruled facts list, quick picks; no cards, square corners, as on the price guides).
 
 ```sh
-npm run build:roundups   # after changing the data, the script, either stylesheet or car-negotiation-service.html's head/header/footer
+npm run build:roundups   # after changing the data, the script, either stylesheet or dealer-doc-fees.html's head/header/footer
 npm run check:roundups   # fails when the files drift
 ```
 

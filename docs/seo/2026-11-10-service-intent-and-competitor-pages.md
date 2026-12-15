@@ -89,3 +89,12 @@ Under Mason's December 7 instruction to write articles that capture searches for
 - **Other states:** no claims. The noindex Texas laws page isn't linked.
 - **Plans:** $395 appears only with new cars, and Pro at $695 with used and CPO.
 - Related lines added on `carvana-vs-carmax.html`, `carmax-vs-car-buying-service.html`, `carvana-vs-car-buying-service.html`, `used-car-buying-service.html` and `carvana-alternatives.html`.
+
+## Update 2026-12-14: the negotiation page becomes a landing page
+
+Mason asked for `car-negotiation-service.html` (it ranks well for "car negotiation service") to be redesigned like the homepage and the December 10 CarEdge and Delivrd landing pages. It now uses their `.cmp` components and `buying/caredge-alternatives.css` (which gained `cmp-steps`, `cmp-contrast-grid--split` and `cmp-plan-policy`, used only here), plus `buying/home-wise.js` for the review arrows and the phone sticky bar.
+
+- **Kept for search:** the URL, title, meta description, Article and BreadcrumbList schema, the definition as the hero lead, the "what it does", agent/advocate/consultant, five-step, fee table, "what stays with you" and FAQ copy, every internal link and the three registered outside links. The h1 is shorter but still opens with "Car negotiation service". The visible breadcrumb now matches the schema (Car buying services compared). Dates stay December 7, 2026: no competitor fact was rechecked.
+- **New:** the hero's three proof cards, the fee bars, the review carousel, the two homepage plan cards (buttons use `data-plan`, as on the alternatives pages), the Private Client line and the closing band. The two text threads (hero card and "how it works") are sample conversations, labelled as such.
+- **Chrome moved:** every generated family used to copy its head, header and footer from this page. They now copy `dealer-doc-fees.html` (`chromePage`, exported from `scripts/render-market-pages.mjs`), whose chrome was byte-identical, so no generated page changed.
+- After deploying: `npm run indexnow`.

@@ -2,19 +2,18 @@
 // One file per car. A file whose `status` is not "ready" (a stub holding only the NHTSA settings and counts written by
 // scripts/nhtsa-problems.mjs) is skipped. Chrome and plan cards follow the price guides: the page shell comes from
 // render-market-pages.mjs and the layout classes from buying/price-guide.css, plus buying/problems.css for the verdict marks.
-// Run `npm run build:problems` after changing a car file, this script, problems.css or car-negotiation-service.html's
+// Run `npm run build:problems` after changing a car file, this script, problems.css or dealer-doc-fees.html's
 // head/header/footer; `npm run check:problems` fails when a page drifts. How to add a car: docs/seo/2026-11-21-problems-pages.md.
 import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import { summarizeCar, topics as sentimentTopics } from './reddit-sentiment.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const sheets = ['buying/price-guide.css', 'buying/problems.css'];
 const folder = 'data/problems-pages';
 const read = file => readFile(path.join(root, file), 'utf8');

@@ -1,7 +1,7 @@
 // Builds the roundup pages (best-compact-suvs.html, best-hybrid-suvs-under-35000.html, cheapest-new-pickup-trucks.html)
 // from data/roundup-pages.json. Prices, trims, photos, review scores, EPA-style notes and discount ranges for the cars that
 // have a price guide are read from data/vehicle-pages.json at build time, so a price change there reaches these pages on the
-// next build. The page chrome comes from render-market-pages.mjs (car-negotiation-service.html's head, header and footer).
+// next build. The page chrome comes from render-market-pages.mjs (dealer-doc-fees.html's head, header and footer).
 // Run `npm run build:roundups` after changing the data, this script, buying/roundup.css, buying/price-guide.css or the chrome
 // page; `npm run check:roundups` fails when the files drift.
 import { createHash } from 'node:crypto';
@@ -9,13 +9,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import { summarizeCar } from './reddit-sentiment.mjs';
 import { yearColumn } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const sheets = ['buying/price-guide.css', 'buying/roundup.css'];
 const read = file => readFile(path.join(root, file), 'utf8');
 const longDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

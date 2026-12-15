@@ -19,7 +19,7 @@ Page order: one-paragraph answer; year-by-year table (our verdict, complaints pe
 | Test | `scripts/_tests/problems-pages.test.mjs` (part of `npm test`) |
 | Verdict colors and the problem lists | `buying/problems.css` (loaded after `buying/price-guide.css`) |
 
-The page shell comes from `render-market-pages.mjs` (so from `car-negotiation-service.html`'s head, header and footer); layout classes come from `buying/price-guide.css`. Do not edit the generated `*-problems.html` files. A car file whose `status` is `"stub"` is skipped by the renderer, the wiring script and the page tests; it holds only the NHTSA settings and counts. Setting `status` to `"ready"` publishes it.
+The page shell comes from `render-market-pages.mjs` (so from `dealer-doc-fees.html`'s head, header and footer); layout classes come from `buying/price-guide.css`. Do not edit the generated `*-problems.html` files. A car file whose `status` is `"stub"` is skipped by the renderer, the wiring script and the page tests; it holds only the NHTSA settings and counts. Setting `status` to `"ready"` publishes it.
 
 `web-analytics.js` measures `-problems.html` pages through a pattern (added November 21, 2026; that changes the hashed `script.js` URL on every page and re-pins `austin.html` in `data/metro-release.json`, as the November 20 analytics commit did). Nothing more is needed for the other 18.
 

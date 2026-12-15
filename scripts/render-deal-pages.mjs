@@ -2,12 +2,12 @@
 //   cars-selling-below-msrp.html     the 22 guides ranked by how far under sticker a fair deal runs
 //   new-car-deals-this-month.html    every current manufacturer offer in the 22 guides, sorted
 // A monthly refresh of the price guides flows through on the next build. Run `npm run build:deals` after changing either data file,
-// the script, buying/deal-pages.css or car-negotiation-service.html's head, header or footer; `npm run check:deals` fails on drift.
+// the script, buying/deal-pages.css or dealer-doc-fees.html's head, header or footer; `npm run check:deals` fails on drift.
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import {
   breakEven, cardEnd, carKey, checkNeeds, discountRange, dollars, dollarsOff, endState, fill, longDate, midpoint,
   monthNumber, offerLedger, percentText, rankCars, roundTo50, shortDate, strip, totalPaid,
@@ -17,7 +17,6 @@ const monthName = iso => Object.keys(monthNumber).find(name => monthNumber[name]
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const guideSheet = 'buying/price-guide.css';
 const dealSheet = 'buying/deal-pages.css';
 const read = file => readFile(path.join(root, file), 'utf8');

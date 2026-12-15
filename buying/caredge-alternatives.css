@@ -1,4 +1,4 @@
-/* Landing page styles for /caredge-alternatives.html and /delivrd-alternatives.html, aligned with the homepage Wise-style design system.
+/* Landing page styles for /caredge-alternatives.html, /delivrd-alternatives.html and /car-negotiation-service.html, aligned with the homepage Wise-style design system.
    Scoped under .dr .cmp (and .dr .wz-sticky) so shared stylesheets keep their exact content hashes. */
 
 .dr .cmp {
@@ -867,6 +867,72 @@
   font-size: 15px;
   line-height: 23px;
   color: var(--cmp-body);
+}
+
+/* Numbered steps with the homepage's blue step numbers (car-negotiation-service.html "How a negotiation runs"). */
+.dr .cmp .cmp-steps {
+  display: grid;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: cmp-step;
+}
+
+.dr .cmp .cmp-steps li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--cmp-line);
+  counter-increment: cmp-step;
+}
+
+.dr .cmp .cmp-steps li:last-child {
+  border-bottom: 0;
+}
+
+.dr .cmp .cmp-steps li::before {
+  content: counter(cmp-step);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cmp-sign);
+  color: #fff;
+  font: 900 20px/1 var(--cmp-display);
+}
+
+.dr .cmp .cmp-steps h3 {
+  margin: 0 0 4px;
+  font: 600 18px/26px var(--cmp-sans);
+  color: var(--cmp-navy);
+}
+
+.dr .cmp .cmp-steps p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--cmp-body);
+}
+
+.dr .cmp .cmp-steps + .cmp-note {
+  margin: 8px 0 0;
+  text-align: left;
+}
+
+/* Two contrast cards across the full width on a tinted section (car-negotiation-service.html "What stays with you"). */
+.dr .cmp .cmp-contrast-grid--split {
+  max-width: 920px;
+  margin: 0 auto 24px;
+}
+
+.dr .cmp .cmp-contrast-grid--split .cmp-contrast-card:not(.cmp-contrast-card--us) {
+  background: #fff;
+}
+
+.dr .cmp .cmp-note.cmp-plan-policy {
+  margin-top: 20px;
 }
 
 /* Client photo and quote beside a feature list (delivrd-alternatives.html used-car section). */

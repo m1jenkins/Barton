@@ -10,10 +10,10 @@ Built November 21, 2026 for nine cars. The first five: Honda CR-V, Ford F-150 (P
 
 ## How they are built
 
-One data file per car in `data/hybrid-pages/<car key>.json` (the key is the price guide's slug stem, such as `honda-cr-v`). `scripts/render-hybrid-pages.mjs` renders every file in the folder (files starting with an underscore are not cars), taking the page chrome from `car-negotiation-service.html` through `shell()` and the layout from `buying/price-guide.css` plus a small sheet of its own, `buying/hybrid-pages.css` (`hp-*` classes: a one-photo hero, a four-item strip, the numbers tables, the "buy if" ticks). Do not edit the generated pages by hand.
+One data file per car in `data/hybrid-pages/<car key>.json` (the key is the price guide's slug stem, such as `honda-cr-v`). `scripts/render-hybrid-pages.mjs` renders every file in the folder (files starting with an underscore are not cars), taking the page chrome from `dealer-doc-fees.html` through `shell()` and the layout from `buying/price-guide.css` plus a small sheet of its own, `buying/hybrid-pages.css` (`hp-*` classes: a one-photo hero, a four-item strip, the numbers tables, the "buy if" ticks). Do not edit the generated pages by hand.
 
 ```sh
-npm run build:hybrids   # after changing a data file, the script, hybrid-pages.css or car-negotiation-service.html's head/header/footer
+npm run build:hybrids   # after changing a data file, the script, hybrid-pages.css or dealer-doc-fees.html's head/header/footer
 npm run check:hybrids   # CI runs this; fails when the files drift
 node scripts/render-hybrid-pages.mjs --wire   # adds any missing sitemap, blog.html, llms.txt, content-inventory, query-map and source-registry rows (safe to rerun)
 ```

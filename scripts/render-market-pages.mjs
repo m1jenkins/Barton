@@ -1,5 +1,5 @@
 // Builds the public city pages and their hub from data/market-pages.json.
-// The page chrome (head assets, header, footer) is copied from car-negotiation-service.html,
+// The page chrome (head assets, header, footer) is copied from the chrome page (`chromePage`, dealer-doc-fees.html),
 // so asset hashes follow that page. Run `npm run build:markets` after changing the data, buying/market.css,
 // this script, or the chrome page; `npm run check:markets` fails when the files drift.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -9,7 +9,9 @@ import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
+// The page every generated family copies its chrome from: a plain guide page, so landing-page redesigns elsewhere don't ripple
+// into the generated pages. car-negotiation-service.html was the source until December 14, 2026, when it became a landing page.
+export const chromePage = 'dealer-doc-fees.html';
 const read = file => readFile(path.join(root, file), 'utf8');
 const escapeHtml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const longDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

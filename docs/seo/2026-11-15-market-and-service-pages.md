@@ -30,14 +30,14 @@ What keeps them from being the same page six times:
 
 ## How they are built
 
-`data/market-pages.json` holds the figures and each city's own paragraphs. `scripts/render-market-pages.mjs` writes the seven root files, taking the head assets, header and footer from `car-negotiation-service.html`. Do not edit the seven files by hand.
+`data/market-pages.json` holds the figures and each city's own paragraphs. `scripts/render-market-pages.mjs` writes the seven root files, taking the head assets, header and footer from `dealer-doc-fees.html` (`chromePage` in the script; it was `car-negotiation-service.html` until December 14, 2026). Do not edit the seven files by hand.
 
 ```sh
-npm run build:markets   # after changing the data, the script, or car-negotiation-service.html's head/header/footer
+npm run build:markets   # after changing the data, the script, or dealer-doc-fees.html's head/header/footer
 npm run check:markets   # CI runs this; fails when the files drift
 ```
 
-A change to `logo-motion.css/js`, `script.js` or `buying/app.js` hashes means updating `car-negotiation-service.html` first, then `npm run build:markets`.
+A change to `logo-motion.css/js`, `script.js` or `buying/app.js` hashes means updating `dealer-doc-fees.html` (the chrome page) first, then `npm run build:markets`.
 
 The four service pages are ordinary hand-edited files in the same guide layout (`buying/resources.css`).
 

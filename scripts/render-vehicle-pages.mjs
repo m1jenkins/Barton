@@ -1,20 +1,19 @@
 // Builds the vehicle price pages (<make>-<model>-price.html) from data/vehicle-pages.json.
 // The page chrome and the plan cards come from render-market-pages.mjs, so asset hashes follow
-// car-negotiation-service.html. Run `npm run build:vehicles` after changing the data, this script,
+// dealer-doc-fees.html. Run `npm run build:vehicles` after changing the data, this script,
 // buying/price-guide.css or the chrome page; `npm run check:vehicles` fails when the files drift.
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import { summarize, summarizeCar, topics as sentimentTopics } from './reddit-sentiment.mjs';
 import { renderDashboardVehiclePage } from './render-vehicle-dashboard.mjs';
 import { yearColumn, derivedYear } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const stylesheet = 'buying/price-guide.css';
 const read = file => readFile(path.join(root, file), 'utf8');
 const longDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

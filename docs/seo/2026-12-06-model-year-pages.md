@@ -6,7 +6,7 @@ There was no Sienna page in the repository, on any branch or in the live sitemap
 
 ## How it is built
 
-`data/model-year-pages.json` holds the copy, the lineup, the TSS rows, the port and add-on figures, the steps, the FAQ and the page's `sources`. `scripts/render-model-year-pages.mjs` writes the root file. It takes the page chrome from `car-negotiation-service.html` through `scripts/render-market-pages.mjs`, and styles it with `buying/price-guide.css`, `buying/roundup.css` and the page's own `buying/model-year.css` (`my-*` classes: hairline rules, square corners, no tinted cards, as on the price guides).
+`data/model-year-pages.json` holds the copy, the lineup, the TSS rows, the port and add-on figures, the steps, the FAQ and the page's `sources`. `scripts/render-model-year-pages.mjs` writes the root file. It takes the page chrome from `dealer-doc-fees.html` through `scripts/render-market-pages.mjs`, and styles it with `buying/price-guide.css`, `buying/roundup.css` and the page's own `buying/model-year.css` (`my-*` classes: hairline rules, square corners, no tinted cards, as on the price guides).
 
 ```sh
 npm run build:model-years   # after changing the data, the script, any of the three stylesheets, a Toyota price guide or the chrome page

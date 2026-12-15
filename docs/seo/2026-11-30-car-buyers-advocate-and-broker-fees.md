@@ -10,7 +10,7 @@ Mason's instruction of November 30, 2026: a page for the "car buyer's advocate" 
 
 ## The new page: `car-buyers-advocate.html`
 
-- Same head, header, footer, plan cards and closing box as `car-negotiation-service.html`. Article and BreadcrumbList schema, dated 2026-11-30.
+- Same head, header, footer, plan cards and closing box as `car-negotiation-service.html` had before its December 14, 2026 redesign. Article and BreadcrumbList schema, dated 2026-11-30.
 - Sections: what an advocate does (with the FTC's out-the-door, add-on and dealer-financing guidance), advocate vs. agent vs. broker, when hiring one pays off (one if/then napkin example using the $395 fee, not a savings claim), questions to ask about who pays them, and Steer Me Right as a buyer-paid advocate. The closing box links `/#plans`.
 - Steer Me Right is never called a broker. The page says "Steer Me Right is not a broker. No dealer pays us, and the only money we take is the fee you pay."
 - Outside links map to `CMP-BA-01` to `CMP-BA-03` in `data/source-registry.csv` (FTC used-car and financing pages, Chase's car broker guide). Next review 2027-02-28.

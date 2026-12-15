@@ -10,7 +10,7 @@ Two generated pages that roll the 22 vehicle price guides up into the searches a
 ## How they are built
 
 ```sh
-npm run build:deals   # after changing either data file, the script, buying/deal-pages.css, or car-negotiation-service.html's head/header/footer
+npm run build:deals   # after changing either data file, the script, buying/deal-pages.css, or dealer-doc-fees.html's head/header/footer
 npm run check:deals   # CI runs this; fails when the pages drift
 ```
 

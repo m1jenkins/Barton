@@ -10,10 +10,10 @@ Nothing is published until it is pushed to `main`. The F-150 page was built and 
 
 ## How they are built
 
-`data/vehicle-pages.json` holds every figure and sentence. `scripts/render-vehicle-pages.mjs` writes the root files, taking the page chrome and plan cards from `scripts/render-market-pages.mjs` (so from `car-negotiation-service.html`) and adding `buying/price-guide.css` for the page's own layout. Do not edit the generated files by hand.
+`data/vehicle-pages.json` holds every figure and sentence. `scripts/render-vehicle-pages.mjs` writes the root files, taking the page chrome and plan cards from `scripts/render-market-pages.mjs` (so from `dealer-doc-fees.html`) and adding `buying/price-guide.css` for the page's own layout. Do not edit the generated files by hand.
 
 ```sh
-npm run build:vehicles   # after changing the data, the script, price-guide.css, or car-negotiation-service.html's head/header/footer
+npm run build:vehicles   # after changing the data, the script, price-guide.css, or dealer-doc-fees.html's head/header/footer
 npm run check:vehicles   # CI runs this; fails when the files drift
 ```
 

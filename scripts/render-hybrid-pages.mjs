@@ -2,7 +2,7 @@
 // A car file holds every sentence and EPA/price input for its page; data/hybrid-pages/_shared.json holds the gas prices and the
 // sources every page uses. Prices come from the car's price guide (data/vehicle-pages.json) by trim name, so a price change there
 // reaches these pages on the next build. Run `npm run build:hybrids` after changing a data file, this script, buying/hybrid-pages.css
-// or car-negotiation-service.html's head/header/footer; `npm run check:hybrids` fails when the files drift.
+// or dealer-doc-fees.html's head/header/footer; `npm run check:hybrids` fails when the files drift.
 // `node scripts/render-hybrid-pages.mjs --wire` adds any missing sitemap, blog, llms.txt, content-inventory, query-map and
 // source-registry rows for the cars in the folder (idempotent).
 import { createHash } from 'node:crypto';
@@ -10,13 +10,12 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import { summarizeCar, topics as sentimentTopics } from './reddit-sentiment.mjs';
 import { yearColumn } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const stylesheets = ['buying/price-guide.css', 'buying/hybrid-pages.css'];
 const dataDir = 'data/hybrid-pages';
 const read = file => readFile(path.join(root, file), 'utf8');

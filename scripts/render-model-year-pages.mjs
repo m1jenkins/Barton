@@ -3,7 +3,7 @@
 // Sentiment Index for the make's cars that have a price guide, dealer markups, port-installed and distributor add-ons,
 // and how to negotiate. Trims, prices, discount ranges and photos for cars with a price guide are read from
 // data/vehicle-pages.json, and every Reddit figure from data/reddit-sentiment/cars/, at build time, so the page cannot
-// drift from the guides. The page chrome comes from render-market-pages.mjs (car-negotiation-service.html).
+// drift from the guides. The page chrome comes from render-market-pages.mjs (dealer-doc-fees.html).
 // Run `npm run build:model-years` after changing the data, this script, buying/model-year.css, buying/price-guide.css,
 // buying/roundup.css, a Toyota price guide's data or the chrome page; `npm run check:model-years` fails when files drift.
 // See docs/seo/2026-12-06-model-year-pages.md.
@@ -11,13 +11,12 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { shell, askMason } from './render-market-pages.mjs';
+import { shell, askMason, chromePage } from './render-market-pages.mjs';
 import { summarizeCar } from './reddit-sentiment.mjs';
 import { yearColumn } from './vehicle-columns.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.steermeright.com';
-const chromePage = 'car-negotiation-service.html';
 const sheets = ['buying/price-guide.css', 'buying/roundup.css', 'buying/model-year.css'];
 const read = file => readFile(path.join(root, file), 'utf8');
 const longDate = iso => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
