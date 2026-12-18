@@ -64,11 +64,19 @@
     },
     {
       "name": "Leko M.",
-      "text": "Great experience all around. Super helpful and friendly throughout the process. Highly recommend Mason for your next car buying needs! Don’t settle for anything but the best and he can get it for you, no doubt."
+      "text": "Great experience all around. Super helpful and friendly throughout the process. Highly recommend Mason for your next car buying needs! Don’t settle for anything but the best and he can get it for you, no doubt.",
+      "photo": {
+        "base": "/assets/buying/client-leko-m-tesla-model-3-640",
+        "alt": "Leko M.’s blue Tesla Model 3 parked in a driveway"
+      }
     },
     {
       "name": "Irish Mud",
-      "text": "Phenomenal!! Had the best experience with Mason, I felt very supported and educated throughout the entire process!"
+      "text": "Phenomenal!! Had the best experience with Mason, I felt very supported and educated throughout the entire process!",
+      "photo": {
+        "base": "/assets/buying/client-irish-mud-honda-suv-640",
+        "alt": "Irish Mud’s new red Honda SUV on the dealer lot"
+      }
     },
     {
       "name": "Lucas",
