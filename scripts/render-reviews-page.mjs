@@ -134,7 +134,7 @@ ${chrome.header}
     <div class="wz-wrap wz-hero-inner">
       <p class="wz-hero-rating"><a href="${profile}" target="_blank" rel="noopener" data-cta-location="reviews-google-profile"><span class="wz-google-badge"><img class="wz-google-g" src="/assets/buying/google-g.svg" alt="Google" width="15" height="15" decoding="async"></span><strong>${escapeHtml(data.rating)}</strong><span class="wz-sr"> out of 5 stars,</span><span class="wz-stars" aria-hidden="true">★★★★★</span><span>${data.reviewCount} Google reviews</span></a></p>
       <h1 id="reviews-title" class="wz-display wz-display--xl">Steer Me Right Reviews</h1>
-      <p class="wz-hero-lead">Every review below comes from Google, in the buyer’s own words. If we helped you buy a car, leave yours there too.</p>
+      <p class="wz-hero-lead">See what our clients have to say about our amazing service.</p>
       <div class="wz-actions wz-actions--center"><a class="wz-btn wz-btn--forest" href="${escapeHtml(data.reviewLink)}" target="_blank" rel="noopener" data-cta-location="reviews-leave-review">Leave a review</a></div>
     </div>
   </section>
