@@ -7,7 +7,9 @@
 // reaches the buyer's page.
 
 import { KEEP_DAYS, listTextThreads } from './buyer-texts.js';
+import { wantsNow } from './deal-board.js';
 import { contactKey } from './dealer-texts.js';
+import { display } from './intake-email.js';
 
 const DAY = 86400000;
 const SOURCES = Object.freeze(['patch', 'contact_tag']);
@@ -137,17 +139,20 @@ export async function decideSuggestion(sql, id, decision) {
 }
 
 // What the /patch-dealers skill matches a call against: each open deal with its
-// buyer's name, what they want, the cars and the dealers in its log. No phone
-// numbers or emails: the skill sends a number and is told if it's already filed.
+// buyer's name, what they want now (changes since the intake included, db/017),
+// the cars and the dealers in its log. No phone numbers or emails: the skill
+// sends a number and is told if it's already filed.
 export async function listOpenDeals(sql) {
   const ids = new Set((await listTextThreads(sql)).map(thread => thread.intake_id));
   if (!ids.size) return [];
-  const deals = await sql`SELECT d.id, d.onboarding_id, o.name, o.city, o.created_at, o.fields->>'preferred_makes' AS wants
+  const deals = await sql`SELECT d.id, d.onboarding_id, o.name, o.city, o.created_at, o.fields
     FROM deals d JOIN onboarding_submissions o ON o.id = d.onboarding_id ORDER BY o.created_at, o.id`;
+  const changes = await sql`SELECT id, onboarding_id, kind, itemized, occurred_at FROM deal_events WHERE kind = 'wants_changed'`;
   const cars = await sql`SELECT deal_id, title, dealer_name FROM deal_listings ORDER BY deal_id, rank`;
   const logged = await sql`SELECT DISTINCT onboarding_id, dealer_name FROM deal_events WHERE dealer_name IS NOT NULL ORDER BY dealer_name`;
+  const wants = deal => display(wantsNow(deal, changes.filter(row => row.onboarding_id === deal.onboarding_id)).fields.preferred_makes) || null;
   return deals.filter(deal => ids.has(deal.onboarding_id)).map(deal => ({
-    intake_id: deal.onboarding_id, buyer: deal.name, city: deal.city ?? null, wants: deal.wants ?? null, intake_sent: deal.created_at,
+    intake_id: deal.onboarding_id, buyer: deal.name, city: deal.city ?? null, wants: wants(deal), intake_sent: deal.created_at,
     cars: cars.filter(car => car.deal_id === deal.id).map(car => ({ title: car.title, dealer: car.dealer_name ?? null })),
     dealers_in_log: logged.filter(row => row.onboarding_id === deal.onboarding_id).map(row => row.dealer_name)
   }));

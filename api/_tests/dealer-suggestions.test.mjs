@@ -20,7 +20,7 @@ const DAY = 86400000;
 const migrations = await Promise.all(['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql',
   '003_checkout_offer_snapshot.sql', '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql',
   '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql',
-  '019_group_texts.sql', '020_dealer_suggestions.sql']
+  '017_claude_requests.sql', '019_group_texts.sql', '020_dealer_suggestions.sql']
   .map(name => readFile(new URL(`../../db/${name}`, import.meta.url), 'utf8')));
 
 function tagged(client) {
@@ -179,6 +179,22 @@ test('the open deals list has what a call is matched on and no contact details',
   const res = await call(sql, { url: '/api/car-search?deals=open' });
   assert.deepEqual(res.body.deals.map(deal => [deal.intake_id, deal.buyer, deal.city, deal.cars, deal.dealers_in_log]), [[id, 'Riley Buyer', 'Austin', [], ['North Toyota']]]);
   for (const hidden of ['205-555-0100', 'riley.buyer@example.test']) assert.ok(!JSON.stringify(res.body).includes(hidden));
+});
+
+test('the open deals list says what the buyer wants now, not what the intake said', async t => {
+  const pg = await database(t);
+  const sql = tagged(pg);
+  const [changed, same] = [await intake(pg), await intake(pg, { name: 'Jordan Other', phone: '205-555-0155', createdDaysAgo: 5 })];
+  for (const id of [changed, same]) await pg.query('UPDATE onboarding_submissions SET fields = $2 WHERE id = $1', [id, { preferred_makes: 'Toyota RAV4' }]);
+  const wants = async () => (await call(sql, { url: '/api/car-search?deals=open' })).body.deals.map(deal => [deal.intake_id, deal.wants]);
+  const change = (itemized, daysAgo) => pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, itemized, occurred_at)
+    VALUES ($1, 'wants_changed', 'claude', $2, $3)`, [changed, itemized, new Date(NOW - daysAgo * DAY).toISOString()]);
+  // Logged newest first: the latest change wins, whatever order the rows went in.
+  await change({ preferred_makes: 'Honda CR-V' }, 1);
+  await change({ preferred_makes: 'Mazda CX-5', colors: 'Gray' }, 3);
+  assert.deepEqual(await wants(), [[changed, 'Honda CR-V'], [same, 'Toyota RAV4']]);
+  await change({ preferred_makes: null }, 0);
+  assert.deepEqual(await wants(), [[changed, 'Toyota RAV4'], [same, 'Toyota RAV4']], 'null goes back to the intake');
 });
 
 test('suggestions go 30 days after the deal closes', async t => {

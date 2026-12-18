@@ -19,7 +19,7 @@ Patch holds all of Mason's calls, personal ones included. What callers say is in
 node scripts/car-search.mjs deals open
 ```
 
-Each deal has the buyer's name, what they want, the cars on the shortlist and the dealers already in its log. If it says `CAR_SEARCH_TOKEN` is not set, stop and point Mason to "Car search" in `docs/implementation-operations.md`. If the Patch tools (`mcp__patch-mcp__*`) aren't in this session, stop and ask Mason to connect Patch.
+Each deal has the buyer's name, what they want now, the cars on the shortlist (which can predate a change of car) and the dealers already in its log. If it says `CAR_SEARCH_TOKEN` is not set, stop and point Mason to "Car search" in `docs/implementation-operations.md`. If the Patch tools (`mcp__patch-mcp__*`) aren't in this session, stop and ask Mason to connect Patch.
 
 ## 2. Read the calls and texts
 
