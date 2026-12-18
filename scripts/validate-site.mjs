@@ -125,13 +125,18 @@ function anchorLinks(html) {
   return links;
 }
 
+// Root pages served without .html through a vercel.json rewrite (the .html URL 301s to it).
+const cleanUrlPages = new Map([['reviews.html', '/reviews']]);
+
 function expectedPageUrl(file) {
+  if (cleanUrlPages.has(file)) return `${primaryOrigin}${cleanUrlPages.get(file)}`;
   return file === 'index.html' ? `${primaryOrigin}/` : `${primaryOrigin}/${file}`;
 }
 
 function fileForSiteUrl(url) {
   if (url.origin !== primaryOrigin) return undefined;
   if (url.pathname === '/') return 'index.html';
+  for (const [file, cleanPath] of cleanUrlPages) if (url.pathname === cleanPath) return file;
   let pathname;
   try {
     pathname = decodeURIComponent(url.pathname);
@@ -688,8 +693,19 @@ for (const observed of observedNodesById.get(stableSchemaIds.organization) ?? []
     fail(file, 'Organization.sameAs exposes URLs that are not approved in data/entities.json.', index, html, 'Approve the exact official URLs in the registry before rendering them.');
   }
 
-  if (node.streetAddress || node.address || node.geo || node.hasMap) {
-    fail(file, 'Organization schema includes a storefront address, geo, or map URL that is not approved for this service-area business.', index, html, 'Keep the hidden GBP verification address out of JSON-LD.');
+  // A city-only PostalAddress matching the registry is approved (Mason, 2026-12-17); a street, postal code, geo or map URL is not.
+  const address = node.address;
+  const governedAddress = governedOrganization?.address;
+  const addressMatches = address && typeof address === 'object' && governedAddress
+    && ['addressLocality', 'addressRegion', 'addressCountry'].every((key) => address[key] === governedAddress[key])
+    && Object.keys(address).every((key) => ['@type', 'addressLocality', 'addressRegion', 'addressCountry'].includes(key));
+  if (node.streetAddress || node.geo || node.hasMap || (address !== undefined && !addressMatches)) {
+    fail(file, 'Organization schema includes a storefront address, geo, or map URL that is not approved for this service-area business.', index, html, 'Keep the hidden GBP verification address out of JSON-LD; only the city-only address in data/entities.json is approved.');
+  }
+
+  const logoUrl = typeof node.logo === 'string' ? node.logo : node.logo?.url;
+  if (logoUrl !== undefined && governedOrganization?.logo && logoUrl !== governedOrganization.logo) {
+    fail(file, 'Organization.logo disagrees with data/entities.json.', index, html, `Use ${governedOrganization.logo}.`);
   }
 
   const governedHours = hoursKey(governedOrganization?.openingHoursSpecification);
@@ -707,10 +723,10 @@ for (const observed of observedNodesById.get(stableSchemaIds.organization) ?? []
     if (!servedNames.includes('United States')) {
       fail(file, 'Homepage Organization.areaServed must include the United States.', index, html);
     }
-    for (const area of entityRegistry?.serviceAreas ?? []) {
-      if (!servedNames.includes(area.name)) {
-        fail(file, `Homepage Organization.areaServed is missing ${area.name}.`, index, html, 'List the nine owner-confirmed service cities plus the United States.');
-      }
+    // Since 2026-12-17 the homepage lists exactly the registry's areaServed (the United States only).
+    const governedNames = (governedOrganization?.areaServed ?? []).map((entry) => entry.name).sort();
+    if (JSON.stringify([...servedNames].sort()) !== JSON.stringify(governedNames)) {
+      fail(file, 'Homepage Organization.areaServed disagrees with data/entities.json.', index, html, `List exactly: ${governedNames.join(', ')}.`);
     }
   }
 }

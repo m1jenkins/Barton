@@ -8,57 +8,26 @@
     "name": "Steer Me Right",
     "url": "https://www.steermeright.com/",
     "email": "hello@steermeright.com",
+    "telephone": "+1-512-876-8736",
+    "address": {
+      "schemaType": "PostalAddress",
+      "addressLocality": "Austin",
+      "addressRegion": "TX",
+      "addressCountry": "US"
+    },
+    "logo": "https://www.steermeright.com/assets/logos/steer-me-right-logo-1200.png",
+    "founder": {
+      "id": "https://www.steermeright.com/#mason",
+      "name": "Mason Jenkins",
+      "jobTitle": "Founder"
+    },
     "areaServed": [
       {
         "schemaType": "Country",
         "name": "United States"
-      },
-      {
-        "schemaType": "City",
-        "name": "Austin",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "Arlington",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "Dallas",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "El Paso",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "Fort Worth",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "Houston",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "New Braunfels",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "San Antonio",
-        "region": "TX"
-      },
-      {
-        "schemaType": "City",
-        "name": "San Marcos",
-        "region": "TX"
       }
     ],
+    "areaServedNote": "Since 2026-12-17 (Mason) the homepage Organization lists only the United States; the nine Texas cities stay in serviceAreas below and on their own pages.",
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
@@ -87,7 +56,8 @@
       "Drive Right Car Buying"
     ],
     "alternateNameNote": "Drive Right Car Buying is the former name (renamed 2026-10-30). Keeping it as an alternate name ties old reviews, links and mentions to the new name.",
-    "sameAsEvidence": "YouTube channel UCjshNKt5SKJyIc5Kb1xT-Cg (@MasonsCarRadio) is titled 'Steer Me Right Car Buying' and describes callers calling Mason; checked 2026-11-07. Reddit u/SteerMeRight confirmed as the business's account by Mason on 2026-12-07. Google Business Profile: Mason shared https://share.google/MSNUTEkc9GlUFhyjl on 2026-12-07; it opens kgmid /g/11nbzg62_0, the reviewed service-area listing cid 14692427625443379224."
+    "sameAsEvidence": "YouTube channel UCjshNKt5SKJyIc5Kb1xT-Cg (@MasonsCarRadio) is titled 'Steer Me Right Car Buying' and describes callers calling Mason; checked 2026-11-07. Reddit u/SteerMeRight confirmed as the business's account by Mason on 2026-12-07. Google Business Profile: Mason shared https://share.google/MSNUTEkc9GlUFhyjl on 2026-12-07; it opens kgmid /g/11nbzg62_0, the reviewed service-area listing cid 14692427625443379224.",
+    "identityNote": "2026-12-17, Mason: telephone (the Google Business Profile number), a city-only Austin address (no street, postal code or geo), the square wordmark logo and Mason Jenkins as founder (Person @id https://www.steermeright.com/#mason) are approved for the Organization node."
   },
   "businessLocations": [],
   "googleBusinessProfile": {
@@ -212,7 +182,7 @@
     "businessOwner": "owner_confirmed_2026-09-21",
     "approvedAt": "2026-09-21",
     "nextReviewAt": "2026-12-21",
-    "scope": "SAB profile existence, Austin city base, weekday hours, phone, public email, and nine named service cities plus United States. Does not approve a public street address, Maps sameAs URL, LocalBusiness markup, or metro indexability."
+    "scope": "SAB profile existence, Austin city base, weekday hours, phone, public email, and nine named service cities plus United States. Does not approve a public street address, Maps sameAs URL, LocalBusiness markup, or metro indexability. Extended 2026-12-17 by Mason: telephone +1-512-876-8736, city-only PostalAddress (Austin, TX, US), founder Mason Jenkins, and a United States-only homepage areaServed."
   },
   "businessBase": {
     "city": "Austin",

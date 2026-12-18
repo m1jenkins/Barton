@@ -297,9 +297,18 @@
       "source": "/schedule",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/reviews.html",
+      "destination": "/reviews",
+      "statusCode": 301
     }
   ],
   "rewrites": [
+    {
+      "source": "/reviews",
+      "destination": "/reviews.html"
+    },
     {
       "source": "/deal/:token/photo/:rank/:n",
       "destination": "/api/deal-tracker?t=:token&photo=:rank.:n"

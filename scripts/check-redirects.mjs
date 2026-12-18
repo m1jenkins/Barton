@@ -74,6 +74,8 @@ const requiredRedirects = [
   { name: 'legacy kickbacks route', source: '/blog-zero-kickbacks-promise.html', destination: '/how-it-works.html' },
   { name: 'legacy dealership-marathon route', source: '/blog-skip-dealership-marathon.html', destination: '/how-it-works.html' },
   { name: 'junk GTM-adjacent slashless path', source: '/uuyh', destination: '/' },
+  // reviews.html is served at /reviews through a vercel.json rewrite (2026-12-17).
+  { name: 'reviews page .html URL', source: '/reviews.html', destination: '/reviews', status: 301 },
 ];
 
 function usageError(message) {

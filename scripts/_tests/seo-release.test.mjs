@@ -8,7 +8,9 @@ import { plans } from '../../buying/checkout.js';
 const root=new URL('../../',import.meta.url);
 const read=file=>readFile(new URL(file,root),'utf8');
 const origin='https://www.steermeright.com';
-const fileFor=href=>new URL(href,origin).pathname==='/'?'index.html':new URL(href,origin).pathname.slice(1);
+// reviews.html is served at /reviews through a vercel.json rewrite (2026-12-17).
+const cleanUrls={'/reviews':'reviews.html'};
+const fileFor=href=>{const path=new URL(href,origin).pathname;return path==='/'?'index.html':cleanUrls[path]??path.slice(1);};
 
 const RISE_NOTICE=/<p class="wz-plan-rise">Price goes to \$(?:495|895) on January&nbsp;15<\/p>/g;
 

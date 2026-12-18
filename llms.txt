@@ -14,6 +14,7 @@ Steer Me Right was called Drive Right Car Buying (driverightcarbuying.com) until
 - [Plans and pricing](https://www.steermeright.com/#plans): $395 Steer Me Right (one model, dealers within 200 miles) and $695 Steer Me Right Pro (dealers nationwide, shipping quotes, trade-in support, up to three models), each a one-time service fee. Steer Me Right Private Client is $995 one time for buyers who want their exact car (build quotes from dealers nationwide, allocation and factory-order work, market-adjustment negotiation, lease and paperwork checks).
 - [Machine-readable pricing](https://www.steermeright.com/pricing.md): Current fees, inclusions, and purchase-cost exclusions in Markdown.
 - [About](https://www.steermeright.com/about.html): Founder Mason and the service approach.
+- [Reviews](https://www.steermeright.com/reviews): Buyer reviews quoted from the Google Business Profile, with a link to the full profile.
 - [Resource hubs](https://www.steermeright.com/blog.html): Index of decision guides. Several older articles remain unpublished to search pending source review.
 - [Texas local markets](https://www.steermeright.com/texas-local-market-intelligence.html): Statewide service-area overview for nine Texas metros.
 - [Policies](https://www.steermeright.com/policy.html): Privacy, terms, and refund policy.

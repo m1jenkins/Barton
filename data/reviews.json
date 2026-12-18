@@ -1,0 +1,94 @@
+{
+  "note": "One place to update the Google rating, review count and review quotes. After editing, run npm run build:reviews. The homepage hero cards (index.html, ul.wz-greviews-list) must show these same names and quotes in the same order; scripts/_tests/reviews-page.test.mjs checks it. Dates: add \"date\": \"YYYY-MM-DD\" to a review only when Mason supplies the exact date; Google shows only relative ages.",
+  "profileUrl": "https://maps.google.com/?cid=14692427625443379224",
+  "reviewLink": "https://g.page/r/CRhIsN4U_eXLEBM/review",
+  "rating": "5.0",
+  "reviewCount": 17,
+  "checkedAt": "2026-12-17",
+  "reviews": [
+    {
+      "name": "Page K.",
+      "text": "Mason went above and beyond helping me find the perfect BMW X5! Well versed on all the brands and specs; he took my list of must-haves and brought me options from dealerships across Texas. He always came with rationale around why it was a great option for my needs and with impressive dealer negotiations. Would highly recommend!",
+      "photo": {
+        "base": "/assets/buying/client-page-k-bmw-x5-640",
+        "alt": "Page K.’s black BMW X5 xDrive40i parked at night"
+      }
+    },
+    {
+      "name": "Mythri K.",
+      "text": "I hired Mason to help me buy a 2026 Hyundai Tucson Plug-in Hybrid. I’d done a lot of research but didn’t want to spend my time going back and forth with dealers. He sent me a clear price estimate and explained the manufacturer incentives that were ending that month. The price he found came in right where he said it would. When I had a last-minute question about early payoff, he got me an answer within minutes. He was honest and easy to work with throughout. I’m very happy with how it turned out.",
+      "photo": {
+        "base": "/assets/buying/client-mythri-k-hyundai-tucson-640",
+        "alt": "Mythri K.’s silver 2026 Hyundai Tucson Plug-in Hybrid"
+      }
+    },
+    {
+      "name": "Rajiv A.",
+      "text": "Huge help recently on my recent Rav4 purchase. Dealers wanted a few grand over sticker and kept adding on things like window etching. Mason found me one a few hours away from me for slightly under sticker with zero add ons. Saved me a ton of time and money.",
+      "photo": {
+        "base": "/assets/buying/client-rajiv-a-toyota-rav4-640",
+        "alt": "Rajiv A.’s new black Toyota RAV4 outside the dealership"
+      }
+    },
+    {
+      "name": "Ace A.",
+      "text": "First time using this type of service. I’ve always hated the amount of time I’d spend in a dealership just to acquire a car. Came across this company during my research of car negotiating. Mason did a phenomenal job. Found the hybrid corolla at an incredible price (in SoCal) within a few days of hiring him. He is worth every penny. Wish I’d found him sooner.",
+      "photo": {
+        "base": "/assets/buying/client-ace-a-toyota-corolla-640",
+        "alt": "Ace A.’s new gray Toyota Corolla parked on a rainy street"
+      }
+    },
+    {
+      "name": "Austin A.",
+      "text": "Mason was extremely responsive. Saved me time. Saved me money. … Got me 1000’s of dollars off my Camry. … Overall an absolutely ludicrous value.",
+      "photo": {
+        "base": "/assets/buying/client-austin-a-toyota-camry-640",
+        "alt": "Austin A.’s new blue Toyota Camry on the dealer lot"
+      }
+    },
+    {
+      "name": "Annan M.",
+      "text": "Mason found me a really good Miata deal. Would use this service again, saved me a lot more than what I paid.",
+      "photo": {
+        "base": "/assets/buying/client-annan-m-mazda-miata-640",
+        "alt": "Annan M.’s red Mazda Miata with the top down"
+      }
+    },
+    {
+      "name": "Matt J.",
+      "text": "Needed to find an F250 and had very little time… I wanted a specific trim and color and he found it. … Wayyyy easier than trying to do this myself with a busy work schedule. The money and time saved was worth every penny.",
+      "photo": {
+        "base": "/assets/buying/client-matt-j-ford-f-250-640",
+        "alt": "Matt J.’s new Ford F-250 Lariat outside the dealership"
+      }
+    },
+    {
+      "name": "Lucas",
+      "text": "Worth every penny. Would recommend to anyone. 10/10!"
+    },
+    {
+      "name": "Parker D.",
+      "text": "Mason did all the hard work finding me my first sports car. Can’t recommend enough!"
+    },
+    {
+      "name": "Samuel J.",
+      "text": "Effective and efficient, I don’t think I’ll ever go to a dealership again."
+    },
+    {
+      "name": "N. R.",
+      "text": "Mason did great, made the whole process so much easier than walking in a dealership. Found what I wanted and got new car in less than 2 weeks. Will definitely use them again. Very much worth it."
+    },
+    {
+      "name": "Pablo P.",
+      "text": "Gives great advice and is very knowledgeable on what your options are. Can’t recommend Mason enough."
+    },
+    {
+      "name": "Elizabeth W.",
+      "text": "Helpful and easy to talk to. Gave solid advice and a great car recommendation that I ended up going with. So happy with my new car! Highly recommend!"
+    },
+    {
+      "name": "Erin M.",
+      "text": "Very helpful and informative on picking the right car for me"
+    }
+  ]
+}

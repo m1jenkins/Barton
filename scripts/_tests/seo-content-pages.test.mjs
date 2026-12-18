@@ -230,13 +230,15 @@ test('homepage Organization schema records owner-confirmed hours and service are
   assert.equal(hours[0].closes, '17:00');
   assert.equal(hours[0].timeZone, 'America/Chicago');
   assert.deepEqual(organization.sameAs, entities.organization.sameAs);
+  // Mason, 2026-12-17: a city-only address (no street, postal code or geo) and the United States as the only areaServed.
   assert.equal(organization.streetAddress, undefined);
-  assert.equal(organization.address, undefined);
+  assert.deepEqual(organization.address, { '@type': 'PostalAddress', addressLocality: 'Austin', addressRegion: 'TX', addressCountry: 'US' });
   assert.equal(organization.geo, undefined);
 
-  const served = organization.areaServed.map(entry => entry.name);
-  assert.ok(served.includes('United States'));
-  for (const city of cities) assert.ok(served.includes(city), city);
+  const served = [organization.areaServed].flat().map(entry => entry.name);
+  assert.deepEqual(served, ['United States']);
+  // The nine Texas cities stay in the registry and on their own pages.
+  assert.equal(cities.length, 9);
 
   assert.match(homepage.visibleText, /Mon–Fri, 9 a\.m\.–5 p\.m\. Central/);
   assert.match(await read('policy.html'), /mailto:hello@steermeright\.com/);

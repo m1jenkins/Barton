@@ -36,6 +36,8 @@ The seventeen city pages (`car-buying-service-<city>.html`) and their hub `car-b
 
 The vehicle price pages (`<make>-<model>-price.html`, starting with `ford-f-150-price.html`) are generated from `data/vehicle-pages.json` by `npm run build:vehicles`; do not edit them by hand. They load `buying/price-guide.css` on top of the guide layout. See `docs/seo/2026-11-15-vehicle-price-pages.md`.
 
+`reviews.html` (served at `/reviews`) is generated from `data/reviews.json` by `npm run build:reviews`; do not edit it by hand, except to paste a reviews widget between its two marker comments. See `docs/seo/2026-12-17-reviews-page.md`.
+
 ## Two page styles
 
 The site is partway through a redesign, so pages come in two families. Match the family of the page you are editing.
