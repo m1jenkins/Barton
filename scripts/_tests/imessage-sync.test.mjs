@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import { mkdirSync } from 'node:fs';
-import { batches, fakePhone, launchAgentPlist, planDealerThreads, planThreads, smrTags, syncTexts, tagNamesBuyer, toDealerPayload, toPayload } from '../imessage-sync.mjs';
+import { batches, fakePhone, launchAgentPlist, matchTag, planDealerThreads, planThreads, smrTags, syncTexts, tagMisspellsBuyer, tagNamesBuyer, tagShortensBuyer, toDealerPayload, toPayload } from '../imessage-sync.mjs';
 
 // The Mac side of Buyer Texts (adr/0004). The rule that matters: only threads
 // the server lists, from their start date, ever leave the Mac. Invented data only.
@@ -23,7 +23,7 @@ function chatFixture(dir) {
     CREATE TABLE chat_message_join (chat_id INTEGER, message_id INTEGER);
     CREATE TABLE message (ROWID INTEGER PRIMARY KEY, guid TEXT, date INTEGER, is_from_me INTEGER, text TEXT, attributedBody BLOB,
       service TEXT, associated_message_type INTEGER DEFAULT 0, date_retracted INTEGER DEFAULT 0, date_edited INTEGER DEFAULT 0,
-      item_type INTEGER DEFAULT 0);
+      item_type INTEGER DEFAULT 0, handle_id INTEGER);
     CREATE TABLE attachment (ROWID INTEGER PRIMARY KEY, filename TEXT, mime_type TEXT, transfer_name TEXT);
     CREATE TABLE message_attachment_join (message_id INTEGER, attachment_id INTEGER);
     INSERT INTO handle VALUES (1, '+12055550100'), (2, '+15125550199');
@@ -49,23 +49,30 @@ function chatFixture(dir) {
 
 // dealers: what GET ?texts=dealers answers; null answers 400, as a site
 // without Dealer Texts does. Dealer threads land in dealerPosts.
-function fakeServer(threads, { listStatus = 200, dealers = [] } = {}) {
+// groups: whether the site says it can label a group text's sender (adr/0007).
+// Dealer suggestions land in suggestionPosts.
+function fakeServer(threads, { listStatus = 200, dealers = [], groups = false, closedBuyers = null } = {}) {
   const posts = [];
+  const suggestionPosts = [];
   const dealerPosts = [];
   const fetchImpl = async (url, options = {}) => {
     assert.equal(options.headers.Authorization, `Bearer ${token}`);
     if (!options.method) {
       if (/\?texts=dealers$/.test(url)) {
-        return new Response(JSON.stringify(dealers ? { ok: true, deals: dealers } : { ok: false, error: 'invalid_intake' }), { status: dealers ? 200 : 400 });
+        return new Response(JSON.stringify(dealers ? { ok: true, deals: dealers, ...(closedBuyers ? { closed_buyers: closedBuyers } : {}) } : { ok: false, error: 'invalid_intake' }), { status: dealers ? 200 : 400 });
       }
       assert.match(url, /\/api\/car-search\?texts=threads$/);
-      return new Response(JSON.stringify(listStatus === 200 ? { ok: true, threads } : { ok: false }), { status: listStatus });
+      return new Response(JSON.stringify(listStatus === 200 ? { ok: true, threads, ...(groups ? { groups: true } : {}) } : { ok: false }), { status: listStatus });
     }
     const body = JSON.parse(options.body);
+    if (body.action === 'suggest_dealers') {
+      suggestionPosts.push(body);
+      return new Response(JSON.stringify({ ok: true, results: [] }), { status: 200 });
+    }
     (body.action === 'dealer_texts' ? dealerPosts : posts).push(body);
     return new Response(JSON.stringify({ ok: true, saved: body.messages.length }), { status: 200 });
   };
-  return { fetchImpl, posts, dealerPosts };
+  return { fetchImpl, posts, dealerPosts, suggestionPosts };
 }
 
 const environment = { CAR_SEARCH_TOKEN: token, CAR_SEARCH_URL: 'https://example.test' };
@@ -277,4 +284,185 @@ test('a dealer payload says from_dealer, never from_buyer', () => {
   assert.equal(payload.from_dealer, true);
   assert.ok(!('from_buyer' in payload));
   assert.equal(toDealerPayload({ guid: null }), null);
+});
+
+// Shortened names (adr/0005, December 18, 2026). The rule that matters: a short
+// form is used only when it can mean one open deal and no past client, and a
+// misspelling is never filed, only suggested.
+
+const DANA = '4a2b3c4d-1111-4222-8333-444455556666';
+
+test('a short form is four letters or more of the start of a name; a typo is one letter', () => {
+  assert.ok(tagShortensBuyer('Alex', 'Alexandra Example'));
+  assert.ok(tagShortensBuyer('alex exam', 'Alexandra Example'));
+  for (const [tag, name] of [['Al', 'Alexandra Example'], ['Ale', 'Alexandra Example'], ['Sandra', 'Alexandra Example'], ['Alexandra Z', 'Alexandra Example'], ['', 'Alexandra Example']]) {
+    assert.ok(!tagShortensBuyer(tag, name), tag);
+  }
+  for (const tag of ['Chrales', 'Charle', 'Charlez', 'Charlles']) assert.ok(tagMisspellsBuyer(tag, 'Charles Sample'), tag);
+  for (const [tag, name] of [['Jason', 'Mason Sample'], ['Dana', 'Dane Sample'], ['Chalres', 'Charlotte Sample'], ['Charles', 'Christopher Sample']]) {
+    assert.ok(!tagMisspellsBuyer(tag, name), `${tag} / ${name}`);
+  }
+});
+
+test('a short form matches one open deal only, never over a whole name or a past client', () => {
+  const alexandra = deal(ACE, 'Alexandra Example', '205-555-0100');
+  const alexander = deal(ACE_TWO, 'Alexander Other', '205-555-0122');
+  const alex = deal(CHARLES, 'Alex Sample', '205-555-0111');
+  assert.equal(matchTag('Alex', [alexandra], []).deal, alexandra);
+  assert.equal(matchTag('Alex', [alexandra, alexander, alex], []).deal, alex, 'the whole name wins');
+  assert.match(matchTag('Alex', [alexandra, alexander], []).reason, /short for 2 open deals' buyers; use the client's full name/);
+
+  const past = matchTag('Alex', [alexandra], ['Alex Gone']);
+  assert.equal(past.deal, undefined);
+  assert.match(past.reason, /past client or an open deal/);
+  assert.equal(matchTag('Alex', [alexandra], ['Alexandra Example']).deal, alexandra, 'a client back for a second car');
+  const closed = matchTag('Alex', [deal(DANA, 'Dana Sample', '205-555-0133')], ['Alexandra Gone']);
+  assert.deepEqual([closed.open, closed.reason], [false, '"SMR: Alex" names a client whose deal is closed']);
+
+  // A site that doesn't send the closed names yet: whole names only, as before.
+  assert.deepEqual(matchTag('Alex', [alexandra]), { open: false, reason: '"SMR: Alex" matches no open deal' });
+});
+
+test('a misspelled tag is suggested and not filed, until its number is on the deal\'s list', () => {
+  const charles = deal(CHARLES, 'Charles Sample', '205-555-0111');
+  const cards = [card('Lee · Kia', ['5125550199'], 'SMR: Chrales')];
+  const { ready, skipped, suggested } = planDealerThreads([charles], cards, { closedBuyers: [] });
+  assert.deepEqual([ready, skipped.map((skip) => skip.reason)], [[], ['"SMR: Chrales" matches no open deal']]);
+  assert.deepEqual(suggested, [{ intake_id: CHARLES, number: '5125550199', contact_name: 'Lee · Kia',
+    reason: 'Its Contacts card says "SMR: Chrales", one letter off this buyer\'s name' }]);
+
+  const approved = planDealerThreads([{ ...charles, dealer_contacts: [{ key: '5125550199', dealer_name: null, contact_name: 'Lee · Kia' }] }], cards, { closedBuyers: [] });
+  assert.deepEqual(approved.ready.map((plan) => [plan.intake_id, plan.contact.key, plan.contact.how]), [[CHARLES, '5125550199', 'dealer_list']]);
+  assert.deepEqual(approved.suggested, [], 'an approved number is not suggested again');
+});
+
+test('a dealer still tagged for a past client can be listed for a new deal; a tag that may mean an open deal still wins', () => {
+  const listed = { dealer_contacts: [{ key: '5125550177', dealer_name: 'North Toyota', contact_name: 'Sam' }] };
+  const past = planDealerThreads([deal(CHARLES, 'Charles Sample', '205-555-0111', listed)], [card('Sam · North Toyota', ['5125550177'], 'SMR: Alex')], { closedBuyers: ['Alex Gone'] });
+  assert.deepEqual(past.ready.map((plan) => [plan.intake_id, plan.contact.how]), [[CHARLES, 'dealer_list']]);
+  const unsure = planDealerThreads([deal(CHARLES, 'Charles Sample', '205-555-0111', listed), deal(ACE, 'Ace Example', '205-555-0100'), deal(ACE_TWO, 'Ace Other', '205-555-0122')],
+    [card('Sam · North Toyota', ['5125550177'], 'SMR: Ace')], { closedBuyers: [] });
+  assert.deepEqual(unsure.ready, []);
+});
+
+test('a sync files a short form and sends a misspelled tag as a suggestion; a dry run sends neither', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'imessage-sync-'));
+  try {
+    const chatDb = chatFixture(dir);
+    contactsFixture(dir, [['Sam · North Toyota', '(512) 555-0199', 'SMR: Alex'], ['Lee · Kia', '(512) 555-0188', 'SMR: Chrales']]);
+    const dealers = [
+      { intake_id: BUYER, buyer_name: 'Alexandra Example', buyer_phone: '(205) 555-0100', buyer_email: null, since, dealer_contacts: [] },
+      { intake_id: CHARLES, buyer_name: 'Charles Sample', buyer_phone: '(205) 555-0111', buyer_email: null, since, dealer_contacts: [] }
+    ];
+    const live = fakeServer([], { dealers, closedBuyers: [] });
+    const summary = await syncTexts({ environment, fetchImpl: live.fetchImpl, chatDb, home: dir, log: () => {} });
+    assert.deepEqual(live.dealerPosts.map((post) => [post.intake_id, post.contact.name]), [[BUYER, 'Sam · North Toyota']]);
+    assert.deepEqual(live.suggestionPosts, [{ intake_id: CHARLES, action: 'suggest_dealers', source: 'contact_tag',
+      suggestions: [{ number: '5125550188', contact_name: 'Lee · Kia', reason: 'Its Contacts card says "SMR: Chrales", one letter off this buyer\'s name' }] }]);
+    assert.deepEqual(summary.dealer.failed, []);
+
+    const dry = fakeServer([], { dealers, closedBuyers: [] });
+    await syncTexts({ environment, fetchImpl: dry.fetchImpl, chatDb, home: dir, dryRun: true, log: () => {} });
+    assert.deepEqual([dry.dealerPosts, dry.suggestionPosts], [[], []]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Group chats (adr/0007). The rules that matter: only a group with one open
+// deal's buyer that began with the deal leaves the Mac, and nobody else's words
+// are ever marked as the buyer's or Mason's.
+
+function addGroup(chatDb, chat, handles, rows) {
+  const db = new DatabaseSync(chatDb);
+  const id = db.prepare('SELECT COALESCE(MAX(ROWID), 0) + 1 AS id FROM message');
+  for (const handle of handles) db.prepare('INSERT INTO chat_handle_join VALUES (?, ?)').run(chat, handle);
+  for (const [guid, iso, handle, text] of rows) {
+    const row = id.get().id;
+    db.prepare(`INSERT INTO message (ROWID, guid, date, is_from_me, text, service, handle_id) VALUES (?, ?, ?, ?, ?, 'iMessage', ?)`)
+      .run(row, guid, appleNanos(iso), handle ? 0 : 1, text, handle);
+    db.prepare('INSERT INTO chat_message_join VALUES (?, ?)').run(chat, row);
+  }
+  db.close();
+}
+
+function addHandles(chatDb, handles) {
+  const db = new DatabaseSync(chatDb);
+  for (const [id, value] of handles) db.prepare('INSERT INTO handle VALUES (?, ?)').run(id, value);
+  db.close();
+}
+
+test('a group with the buyer is sent with each text\'s sender, after the one-to-one thread', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'imessage-sync-'));
+  try {
+    const chatDb = chatFixture(dir);
+    contactsFixture(dir, [['Sam · North Toyota', '(512) 555-0199', null]]);
+    addHandles(chatDb, [[3, '+15125550166']]);
+    addGroup(chatDb, 30, [1, 2, 3], [
+      ['GRP-1', '2026-12-02T12:00:00Z', 0, 'Adding Sam'],
+      ['GRP-2', '2026-12-02T12:01:00Z', 1, 'Hi Sam'],
+      ['GRP-3', '2026-12-02T12:02:00Z', 2, 'I can do 31'],
+      ['GRP-4', '2026-12-02T12:03:00Z', 3, 'Who is this?'],
+      ['GRP-5', '2026-12-02T12:04:00Z', 99, 'from a number since removed']
+    ]);
+    const threads = [{ intake_id: BUYER, phone: '(205) 555-0100', email: null, since }];
+    const { fetchImpl, posts } = fakeServer(threads, { groups: true });
+    const lines = [];
+    const summary = await syncTexts({ environment, fetchImpl, chatDb, home: dir, log: (line) => lines.push(line) });
+    assert.deepEqual(posts.map((post) => [post.action, post.messages.length]), [['texts', 3], ['texts', 5]]);
+    assert.ok(posts[0].messages.every((m) => !('group' in m)), 'the one-to-one thread is sent as before');
+    const name = 'number ending 0166, Sam · North Toyota';
+    assert.deepEqual(posts[1].messages.map((m) => [m.guid, m.from_buyer, m.sender, m.group]), [
+      ['GRP-1', false, null, name], ['GRP-2', true, null, name], ['GRP-3', false, 'Sam · North Toyota', name],
+      ['GRP-4', false, 'number ending 0166', name], ['GRP-5', false, 'someone not in Contacts', name]
+    ]);
+    assert.ok(!JSON.stringify(posts).includes('5125550166'), 'a stranger\'s full number stays on the Mac');
+    assert.deepEqual([summary.groups, summary.group_texts, summary.failed], [1, 5, []]);
+    assert.ok(!lines.join('\n').includes('I can do 31'), 'the log never shows words');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a group older than the deal, one with two open buyers, and every group on a site that can\'t label senders stay on the Mac', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'imessage-sync-'));
+  try {
+    const chatDb = chatFixture(dir);
+    addHandles(chatDb, [[3, '+15125550166'], [4, '+12055550111']]);
+    addGroup(chatDb, 30, [1, 2], [['FAM-1', '2026-09-01T12:00:00Z', 2, 'old family group'], ['FAM-2', '2026-12-02T12:00:00Z', 2, 'family dinner']]);
+    // The same people again, as Messages stores a group that moved from iMessage to SMS.
+    addGroup(chatDb, 31, [2, 1], [['FAM-3', '2026-12-03T12:00:00Z', 2, 'family dinner again']]);
+    addGroup(chatDb, 32, [1, 4], [['TWO-1', '2026-12-02T12:00:00Z', 1, 'two clients together']]);
+    addGroup(chatDb, 33, [2, 3], [['NOT-1', '2026-12-02T12:00:00Z', 2, 'no buyer in here']]);
+    const threads = [{ intake_id: BUYER, phone: '(205) 555-0100', email: null, since }, { intake_id: CHARLES, phone: '(205) 555-0111', email: null, since }];
+    const { fetchImpl, posts } = fakeServer(threads, { groups: true });
+    const summary = await syncTexts({ environment, fetchImpl, chatDb, home: dir, log: () => {} });
+    const sent = JSON.stringify(posts);
+    for (const words of ['family', 'two clients together', 'no buyer in here']) assert.ok(!sent.includes(words), words);
+    assert.deepEqual(summary.skipped_groups.map((skip) => [skip.intake_id, skip.reason]).sort(), [
+      [BUYER, 'began before this deal'], [BUYER, 'has two open deals\' buyers in it'], [CHARLES, 'has two open deals\' buyers in it']]);
+
+    addGroup(chatDb, 34, [1, 3], [['NEW-1', '2026-12-04T12:00:00Z', 3, 'a new group']]);
+    const old = fakeServer(threads);
+    const before = await syncTexts({ environment, fetchImpl: old.fetchImpl, chatDb, home: dir, log: () => {} });
+    assert.ok(!JSON.stringify(old.posts).includes('a new group'));
+    assert.equal(before.groups, 0);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a chat with the buyer by both phone and email is an ordinary Buyer Text, with no group', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'imessage-sync-'));
+  try {
+    const chatDb = chatFixture(dir);
+    addHandles(chatDb, [[5, 'riley.buyer@example.test']]);
+    addGroup(chatDb, 35, [1, 5], [['BOTH-1', '2026-12-02T12:00:00Z', 5, 'from my email'], ['BOTH-2', '2026-12-02T12:01:00Z', 0, 'got it']]);
+    const { fetchImpl, posts } = fakeServer([{ intake_id: BUYER, phone: '(205) 555-0100', email: 'riley.buyer@example.test', since }], { groups: true });
+    await syncTexts({ environment, fetchImpl, chatDb, home: dir, log: () => {} });
+    const sent = posts.flatMap((post) => post.messages).filter((m) => m.guid.startsWith('BOTH'));
+    assert.deepEqual(sent.map((m) => [m.from_buyer, 'group' in m, 'sender' in m]), [[true, false, false], [false, false, false]]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

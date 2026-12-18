@@ -28,7 +28,7 @@ const BEFORE_TEXTS = ['001_durable_leads_and_payments.sql', '002_standard_purcha
   '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '018_car_dropped.sql'];
 const sqlFile = name => readFile(new URL(`../../db/${name}`, import.meta.url), 'utf8');
 const beforeTexts = await Promise.all(BEFORE_TEXTS.map(sqlFile));
-const textTables = await Promise.all(['014_buyer_texts.sql', '016_dealer_texts.sql'].map(sqlFile));
+const textTables = await Promise.all(['014_buyer_texts.sql', '016_dealer_texts.sql', '019_group_texts.sql', '020_dealer_suggestions.sql'].map(sqlFile));
 
 function tagged(client) {
   const sql = async (strings, ...values) => {
@@ -201,6 +201,28 @@ test('a closed deal asks nothing at the top of its page', async (t) => {
   assert.ok(!html.includes('<h2>Needs you'));
   assert.ok(html.includes('Stage: Bought'));
   assert.ok(!html.includes('id="texts"') && !html.includes('href="#texts"'), 'a closed deal with no texts has no texts section and no link to one');
+});
+
+test('a group text names its sender and the group, never as the buyer or Mason', async (t) => {
+  const { pg, sql } = await database(t);
+  const id = await deal(pg);
+  for (const [guid, hoursAgo, fromBuyer, sender, body] of [['G-1', 3, true, null, 'BUYER-WORDS'], ['G-2', 2, false, 'Terry <b>Example</b>', 'DEALER-WORDS'], ['G-3', 1, false, null, 'MASON-WORDS']]) {
+    await pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body, group_name, sender) VALUES ($1, $2, $3, $4, $5, 'Terry <b>Example</b>', $6)`,
+      [guid, id, at(hoursAgo), fromBuyer, body, sender]);
+  }
+  const section = between(String((await get(sql, `/api/ops?deal=${id}`)).body), '<h2 id="texts">', '<div class="stats">');
+  const line = words => section.slice(section.lastIndexOf('<li', section.indexOf(words)), section.indexOf(words));
+  const group = '<span class="muted">· group with Terry &lt;b&gt;Example&lt;/b&gt;</span>';
+  for (const [words, who, mine] of [['BUYER-WORDS', 'Sample', false], ['DEALER-WORDS', 'Terry &lt;b&gt;Example&lt;/b&gt;', false], ['MASON-WORDS', 'You', true]]) {
+    assert.ok(line(words).includes(`<strong>${who}</strong> ${group}`), words);
+    assert.equal(line(words).includes('class="mine"'), mine, words);
+  }
+
+  // A dealer's price given in the group is logged by its text, and counts on the car.
+  await pg.query(`INSERT INTO deal_events (onboarding_id, kind, actor, dealer_name, vin, otd_cents, source_message_id) VALUES ($1, 'quote', 'duet-deals', 'Sample Honda', $2, 3123400, 'text:G-2')`, [id, VIN_B]);
+  const page = await get(sql, `/api/ops?deal=${id}`);
+  assert.equal(page.statusCode, 200);
+  assert.ok(String(page.body).includes('$31,234'));
 });
 
 test('Mason\'s texts with the buyer show under Needs you, newest first, the rest folded away', async (t) => {

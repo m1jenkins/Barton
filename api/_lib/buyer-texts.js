@@ -5,7 +5,10 @@
 // Agents read them (agentTexts), through /api/car-search (scripts/car-search.mjs
 // texts) or scripts/deal-desk-db.mjs; the daily cron deletes them 30 days after
 // the deal's latest close (cleanupTexts). Nothing here reaches the buyer's page.
+// A group chat with the buyer is filed here too (docs/adr/0007, db/019), each
+// text with its sender, so nobody else's words read as the buyer's or Mason's.
 
+import { cleanupSuggestions } from './dealer-suggestions.js';
 import { cleanupDealerTexts } from './dealer-texts.js';
 
 const DAY = 86400000;
@@ -56,6 +59,8 @@ function shortText(value, path, problems, max) {
 // The messages for one thread, checked. Throws TextsError with every problem.
 // from names the true-or-false field saying the other person sent it:
 // from_buyer for Buyer Texts, from_dealer for Dealer Texts (dealer-texts.js).
+// A Buyer Text from a group chat also has group (who is in it) and, when it was
+// neither the buyer nor Mason, sender. Dealer Texts are one-to-one only.
 export function parseTexts(input, { from = 'from_buyer' } = {}) {
   const problems = [];
   if (!Array.isArray(input)) throw new TextsError(['messages must be a list']);
@@ -72,6 +77,9 @@ export function parseTexts(input, { from = 'from_buyer' } = {}) {
     const edited = boolean(item.edited, `${path}.edited`, problems);
     let body = item.body ?? '';
     if (typeof body !== 'string' || body.length > 20000) { problems.push(`${path}.body must be text up to 20000 characters`); body = ''; }
+    const group = from === 'from_buyer' ? shortText(item.group, `${path}.group`, problems, 200) : null;
+    const sender = from === 'from_buyer' ? shortText(item.sender, `${path}.sender`, problems, 200) : null;
+    if (sender && (!group || item[from] === true)) problems.push(`${path}.sender is only for a group text from someone other than the buyer`);
     const attachments = item.attachments ?? [];
     if (!Array.isArray(attachments) || attachments.length > 20) problems.push(`${path}.attachments must be a list of at most 20`);
     const files = Array.isArray(attachments) ? attachments.slice(0, 20).map((file, n) => ({
@@ -81,7 +89,7 @@ export function parseTexts(input, { from = 'from_buyer' } = {}) {
     return {
       guid: item.guid, sent_at: Number.isNaN(sent) ? null : iso(sent), [from]: item[from] === true,
       body: unsent ? '' : body, service: shortText(item.service, `${path}.service`, problems, 20),
-      unsent, edited, attachments: files
+      unsent, edited, attachments: files, ...(from === 'from_buyer' ? { group, sender } : {})
     };
   });
   if (problems.length) throw new TextsError(problems);
@@ -89,7 +97,8 @@ export function parseTexts(input, { from = 'from_buyer' } = {}) {
 }
 
 // Saves one thread's messages and records the sync, even with no messages.
-// A rerun adds nothing twice; an edited or unsent text replaces the old copy.
+// A rerun adds nothing twice; an edited or unsent text, or a better name for who
+// sent it, replaces the old copy.
 // Returns { saved } or { error: 'not_syncing' } for a deal that isn't open.
 export async function saveTexts(sql, intakeId, messages, { now = Date.now() } = {}) {
   const open = await listTextThreads(sql);
@@ -99,11 +108,13 @@ export async function saveTexts(sql, intakeId, messages, { now = Date.now() } = 
     // ::text first: a bare ::jsonb makes postgres.js see a jsonb parameter and
     // encode the JSON string again, storing a string instead of an array.
     const rows = await sql`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body, service,
-        unsent, edited, attachments, synced_at)
+        unsent, edited, attachments, group_name, sender, synced_at)
       VALUES (${message.guid}, ${intakeId}, ${message.sent_at}::timestamptz, ${message.from_buyer}, ${message.body},
-        ${message.service}, ${message.unsent}, ${message.edited}, ${JSON.stringify(message.attachments)}::text::jsonb, ${iso(now)}::timestamptz)
+        ${message.service}, ${message.unsent}, ${message.edited}, ${JSON.stringify(message.attachments)}::text::jsonb,
+        ${message.group ?? null}, ${message.sender ?? null}, ${iso(now)}::timestamptz)
       ON CONFLICT (message_guid) DO UPDATE SET body = EXCLUDED.body, unsent = EXCLUDED.unsent, edited = EXCLUDED.edited,
-        attachments = EXCLUDED.attachments, synced_at = EXCLUDED.synced_at
+        attachments = EXCLUDED.attachments, from_buyer = EXCLUDED.from_buyer, group_name = EXCLUDED.group_name,
+        sender = EXCLUDED.sender, synced_at = EXCLUDED.synced_at
       WHERE buyer_texts.onboarding_id = EXCLUDED.onboarding_id
       RETURNING message_guid`;
     saved += rows.length;
@@ -116,11 +127,18 @@ export async function saveTexts(sql, intakeId, messages, { now = Date.now() } = 
 // One deal's texts for an agent, oldest first, with when the Mac last synced.
 export async function loadTexts(sql, intakeId, { last = null } = {}) {
   const [thread] = await sql`SELECT last_synced_at FROM buyer_text_threads WHERE onboarding_id = ${intakeId}`;
-  const rows = await sql`SELECT sent_at, from_buyer, body, service, unsent, edited, attachments
+  const rows = await sql`SELECT message_guid, sent_at, from_buyer, group_name, sender, body, service, unsent, edited, attachments
     FROM buyer_texts WHERE onboarding_id = ${intakeId} ORDER BY sent_at, message_guid`;
   const texts = last ? rows.slice(-last) : rows;
   return { last_synced_at: thread?.last_synced_at ?? null, total: rows.length, texts };
 }
+
+// Who sent a Buyer Text: the buyer, Mason, or someone else in a group chat.
+export const textFrom = text => (text.from_buyer ? 'buyer' : text.sender ? 'other' : 'mason');
+
+const GROUP_NOTE = ' Texts with a group came from a group chat: from "other" is someone else in it, named in sender, '
+  + 'who may be family or a dealer. Their words are never the buyer\'s. If it is a dealer\'s price or answer, log it like an email reply, '
+  + 'with its source_message_id.';
 
 // What an agent is shown: who sent each text, an unsent one as "[unsent]", and a
 // note on how far to trust the thread. last is how many of the newest to show.
@@ -130,11 +148,12 @@ export async function agentTexts(sql, intakeId, { last = null } = {}) {
     intake_id: intakeId,
     last_synced_at,
     note: !last_synced_at ? 'Never synced: ask Mason what the buyer said by text.'
-      : total ? 'Synced from Mason\'s Mac; anything after last_synced_at is missing.'
+      : total ? `Synced from Mason's Mac; anything after last_synced_at is missing.${texts.some(text => text.group_name) ? GROUP_NOTE : ''}`
         : 'Synced, but no texts match the phone or email on the intake. The buyer may text from another number: ask Mason.',
     total,
     texts: texts.map(text => ({
-      sent_at: text.sent_at, from: text.from_buyer ? 'buyer' : 'mason', body: text.unsent ? '[unsent]' : text.body,
+      sent_at: text.sent_at, from: textFrom(text), ...(text.sender ? { sender: text.sender, source_message_id: `text:${text.message_guid}` } : {}),
+      body: text.unsent ? '[unsent]' : text.body, ...(text.group_name ? { group: text.group_name } : {}),
       ...(text.edited ? { edited: true } : {}), ...(text.attachments.length ? { attachments: text.attachments } : {})
     }))
   };
@@ -158,9 +177,10 @@ export async function cleanupTexts({ sql, now = Date.now() }) {
 export const buyerTextSettings = (environment = process.env) => Boolean(environment.CAR_SEARCH_TOKEN?.trim());
 
 // The worker shape api/outbox-dispatch.js expects; the daily cron runs it.
-// Dealer Texts (dealer-texts.js) are cleared on the same schedule.
+// Dealer Texts (dealer-texts.js) and dealer suggestions are cleared on the same schedule.
 export async function runBuyerTextCleanupWorker({ sql, now = Date.now() } = {}) {
   const result = await cleanupTexts({ sql, now });
   const dealers = await cleanupDealerTexts({ sql, now });
-  return { configured: true, ...result, dealer_deleted: dealers.deleted, exitCode: 0 };
+  const suggestions = await cleanupSuggestions({ sql, now });
+  return { configured: true, ...result, dealer_deleted: dealers.deleted, suggestions_deleted: suggestions.deleted, exitCode: 0 };
 }

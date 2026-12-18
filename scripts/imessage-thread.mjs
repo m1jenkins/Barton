@@ -167,45 +167,102 @@ export function usefulAttachments(files) {
   return [...kept.values()];
 }
 
+// The chats a set of handle keys is in: chat id -> the people in it, as handle
+// keys. Someone there by both iMessage and SMS counts once. Mason isn't listed.
+function chatsWith(db, keys) {
+  const wanted = new Set(keys);
+  const handleIds = db.prepare('SELECT ROWID AS id, id AS value FROM handle').all()
+    .filter((row) => wanted.has(handleKey(row.value))).map((row) => row.id);
+  const people = new Map();
+  if (!handleIds.length) return { handleIds, people };
+  const rows = db.prepare(`SELECT chj.chat_id AS chat, h.id AS value FROM chat_handle_join chj JOIN handle h ON h.ROWID = chj.handle_id
+    WHERE chj.chat_id IN (SELECT chat_id FROM chat_handle_join WHERE handle_id IN (${handleIds.map(() => '?').join(',')}))`).all(...handleIds);
+  for (const row of rows) {
+    if (!people.has(row.chat)) people.set(row.chat, new Set());
+    people.get(row.chat).add(handleKey(row.value) ?? row.value);
+  }
+  return { handleIds, people };
+}
+
+// The messages in some chats, oldest first, without group events (a rename,
+// someone joining). senders adds who sent each one, as a handle key.
+function readMessages(db, chatIds, { since = null, reactions = false, senders = false, home = homedir() } = {}) {
+  if (!chatIds.length) return [];
+  const rows = db.prepare(`
+    SELECT DISTINCT m.ROWID AS id, m.guid, CAST(m.date AS REAL) AS date, m.is_from_me AS fromMe, m.text, m.attributedBody AS body,
+      m.service, m.associated_message_type AS associatedType, COALESCE(m.date_retracted, 0) > 0 AS retracted,
+      COALESCE(m.date_edited, 0) > 0 AS edited${senders ? ', (SELECT h.id FROM handle h WHERE h.ROWID = m.handle_id) AS sender' : ''}
+    FROM chat_message_join cmj
+    JOIN message m ON m.ROWID = cmj.message_id
+    WHERE cmj.chat_id IN (${chatIds.map(() => '?').join(',')})
+      AND COALESCE(m.item_type, 0) = 0
+    ORDER BY m.date, m.ROWID`).all(...chatIds);
+  const attachmentQuery = db.prepare(`SELECT a.filename, a.mime_type AS mime, a.transfer_name AS name
+    FROM message_attachment_join maj JOIN attachment a ON a.ROWID = maj.attachment_id WHERE maj.message_id = ?`);
+  const messages = [];
+  for (const row of rows) {
+    if (!reactions && isReaction(row.associatedType)) continue;
+    const date = appleDate(row.date);
+    if (since && date && date < since) continue;
+    const files = usefulAttachments(attachmentQuery.all(row.id).map((file) => {
+      const path = expandHome(file.filename, home);
+      return { path, mime: file.mime || null, name: file.name || null, onDisk: Boolean(path && existsSync(path)) };
+    }));
+    const text = (row.text || decodeAttributedBody(row.body) || '').replace(/￼/g, '').trim();
+    messages.push({
+      guid: row.guid, date, fromMe: Boolean(row.fromMe), service: row.service || null, text,
+      unsent: Boolean(row.retracted), edited: Boolean(row.edited), attachments: files,
+      ...(senders ? { sender: row.fromMe ? null : handleKey(row.sender) ?? row.sender ?? null } : {})
+    });
+  }
+  return messages;
+}
+
 // The one-to-one thread for a set of handle keys, oldest first. Messages are
 // found through their chat, not message.handle_id, so sent messages with no
-// handle still show and the person's group-chat messages don't.
-export function readThread(chatDbPath, keys, { since = null, reactions = false, home = homedir() } = {}) {
+// handle still show and the person's group-chat messages don't (findGroups).
+export function readThread(chatDbPath, keys, options = {}) {
   const db = new DatabaseSync(chatDbPath, { readOnly: true });
   try {
-    const wanted = new Set(keys);
-    const handleIds = db.prepare('SELECT ROWID AS id, id AS value FROM handle').all()
-      .filter((row) => wanted.has(handleKey(row.value))).map((row) => row.id);
-    if (!handleIds.length) return { handles: 0, messages: [] };
-    const rows = db.prepare(`
-      SELECT DISTINCT m.ROWID AS id, m.guid, CAST(m.date AS REAL) AS date, m.is_from_me AS fromMe, m.text, m.attributedBody AS body,
-        m.service, m.associated_message_type AS associatedType, COALESCE(m.date_retracted, 0) > 0 AS retracted,
-        COALESCE(m.date_edited, 0) > 0 AS edited
-      FROM chat_handle_join chj
-      JOIN chat_message_join cmj ON cmj.chat_id = chj.chat_id
-      JOIN message m ON m.ROWID = cmj.message_id
-      WHERE chj.handle_id IN (${handleIds.map(() => '?').join(',')})
-        AND (SELECT COUNT(*) FROM chat_handle_join other WHERE other.chat_id = chj.chat_id) = 1
-        AND COALESCE(m.item_type, 0) = 0
-      ORDER BY m.date, m.ROWID`).all(...handleIds);
-    const attachmentQuery = db.prepare(`SELECT a.filename, a.mime_type AS mime, a.transfer_name AS name
-      FROM message_attachment_join maj JOIN attachment a ON a.ROWID = maj.attachment_id WHERE maj.message_id = ?`);
-    const messages = [];
-    for (const row of rows) {
-      if (!reactions && isReaction(row.associatedType)) continue;
-      const date = appleDate(row.date);
-      if (since && date && date < since) continue;
-      const files = usefulAttachments(attachmentQuery.all(row.id).map((file) => {
-        const path = expandHome(file.filename, home);
-        return { path, mime: file.mime || null, name: file.name || null, onDisk: Boolean(path && existsSync(path)) };
-      }));
-      const text = (row.text || decodeAttributedBody(row.body) || '').replace(/￼/g, '').trim();
-      messages.push({
-        guid: row.guid, date, fromMe: Boolean(row.fromMe), service: row.service || null, text,
-        unsent: Boolean(row.retracted), edited: Boolean(row.edited), attachments: files
-      });
+    const { handleIds, people } = chatsWith(db, keys);
+    const chatIds = [...people].filter(([, members]) => members.size === 1).map(([chat]) => chat);
+    return { handles: handleIds.length, messages: readMessages(db, chatIds, options) };
+  } finally {
+    db.close();
+  }
+}
+
+// The group chats a set of handle keys is in, for scripts/imessage-sync.mjs to
+// choose from: { chatIds, people, started }. It reads who is in each one and when
+// it began, never what was said. Messages opens a new chat when a group moves
+// between iMessage and SMS, so chats with the same people are one group, begun
+// when the oldest of them was.
+export function findGroups(chatDbPath, keys) {
+  const db = new DatabaseSync(chatDbPath, { readOnly: true });
+  try {
+    const first = db.prepare(`SELECT CAST(MIN(m.date) AS REAL) AS date FROM chat_message_join cmj
+      JOIN message m ON m.ROWID = cmj.message_id WHERE cmj.chat_id = ?`);
+    const groups = new Map();
+    for (const [chat, members] of chatsWith(db, keys).people) {
+      if (members.size < 2) continue;
+      const people = [...members].sort();
+      const group = groups.get(people.join('|')) ?? { chatIds: [], people, started: null };
+      const started = appleDate(first.get(chat)?.date);
+      group.chatIds.push(chat);
+      if (started && (!group.started || started < group.started)) group.started = started;
+      groups.set(people.join('|'), group);
     }
-    return { handles: handleIds.length, messages };
+    return [...groups.values()];
+  } finally {
+    db.close();
+  }
+}
+
+// One group's messages, each with its sender's handle key (null for Mason).
+export function readGroup(chatDbPath, group, options = {}) {
+  const db = new DatabaseSync(chatDbPath, { readOnly: true });
+  try {
+    return readMessages(db, group.chatIds, { ...options, senders: true });
   } finally {
     db.close();
   }

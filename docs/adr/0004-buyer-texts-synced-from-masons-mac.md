@@ -1,8 +1,8 @@
 # Buyer Texts are copied from Mason's Mac so agents can read them
 
-Mason decided this on November 25, 2026. It changes one consequence of [0003](0003-dealers-shown-from-quotes-in-and-buyers-text-mason.md): buyers still text Mason on his own number, but agents can now read those texts.
+Mason decided this on November 25, 2026. It changes one consequence of [0003](0003-dealers-shown-from-quotes-in-and-buyers-text-mason.md): buyers still text Mason on his own number, but agents can now read those texts. Since December 18, 2026 a buyer's group chats are copied too: [0007](0007-group-chats-with-the-buyer.md).
 
-**What is copied.** A LaunchAgent on Mason's Mac runs `scripts/imessage-sync.mjs` every 10 minutes. It asks `/api/car-search` (with `CAR_SEARCH_TOKEN`) for the open deals and each intake's phone and email, then reads only those one-to-one threads in the Messages app, from a week before the intake. It sends text, sender, time, edited and unsent flags, and each attachment's name and type. The files stay on the Mac, and an unsent text arrives with no words. Every other thread on the Mac, group chats and tapbacks included, is never read or sent. A number two open deals share is skipped. A closed deal stops syncing.
+**What is copied.** A LaunchAgent on Mason's Mac runs `scripts/imessage-sync.mjs` every 10 minutes. It asks `/api/car-search` (with `CAR_SEARCH_TOKEN`) for the open deals and each intake's phone and email, then reads only those one-to-one threads in the Messages app, from a week before the intake. It sends text, sender, time, edited and unsent flags, and each attachment's name and type. The files stay on the Mac, and an unsent text arrives with no words. Every other thread on the Mac is never read or sent, and neither are tapbacks. A number two open deals share is skipped. A closed deal stops syncing.
 
 **Who is covered.** A buyer whose intake has a deal row: one opened at paid intake while the Deal Tracker is on, or by `/car-search`. A deal syncs until a `closed` event, so a finished deal never marked closed keeps syncing. A buyer who texts from a number or email not on the intake is not matched.
 

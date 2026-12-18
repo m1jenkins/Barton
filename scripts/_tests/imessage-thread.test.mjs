@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import test from 'node:test';
 import {
-  appleDate, contactDatabases, decodeAttributedBody, formatThread, handleKey, isReaction, loadContacts,
-  looksLikeHandle, nameMatches, parseArgs, readThread, usefulAttachments
+  appleDate, contactDatabases, decodeAttributedBody, findGroups, formatThread, handleKey, isReaction, loadContacts,
+  looksLikeHandle, nameMatches, parseArgs, readGroup, readThread, usefulAttachments
 } from '../imessage-thread.mjs';
 
 // Made-up people and numbers only: this repository is public.
@@ -132,6 +132,25 @@ test('a thread joins every handle for the number, keeps sent texts, and leaves o
     assert.match(out, /^Texts with Pat Example \(\+15125550142\): last 2 of 4 messages/);
     assert.match(out, /Pat Example: Sent the insurance card\n {4}attachment: .*IMG_1\.jpg \(image\/jpeg\)/);
     assert.match(out, /Mason: \[unsent\]$/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a person in one chat by two handles is one person, and a group says who sent each text', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'imessage-thread-'));
+  try {
+    const chatDb = messagesFixture(dir);
+    const db = new DatabaseSync(chatDb);
+    db.exec(`INSERT INTO chat VALUES (13); INSERT INTO chat_handle_join VALUES (13, 1), (13, 2);
+      INSERT INTO message (ROWID, guid, date, is_from_me, text, service, handle_id) VALUES (201, 'GUID-201', ${appleNanos('2026-11-22T10:00:00Z')}, 0, 'same person, two handles', 'SMS', 2);
+      INSERT INTO chat_message_join VALUES (13, 201);`);
+    db.close();
+    assert.equal(readThread(chatDb, ['5125550142'], { home: dir }).messages.at(-1).text, 'same person, two handles');
+    const groups = findGroups(chatDb, ['5125550142']);
+    assert.deepEqual(groups.map((group) => [group.chatIds, group.people, group.started.toISOString()]), [[[12], ['5125550142', '5125550199'], '2026-11-21T10:00:00.000Z']]);
+    assert.deepEqual(readGroup(chatDb, groups[0], { home: dir }).map((m) => [m.text, m.sender]), [['group chat hello', '5125550142']]);
+    assert.deepEqual(findGroups(chatDb, ['9995550100']), []);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

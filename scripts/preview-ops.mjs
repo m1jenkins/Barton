@@ -19,7 +19,8 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PASSWORD = 'ops-preview-password-not-a-secret';
 const MIGRATIONS = ['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql', '003_checkout_offer_snapshot.sql',
   '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql', '007_deal_events.sql', '008_deal_events_per_car.sql',
-  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql', '017_claude_requests.sql', '018_car_dropped.sql'];
+  '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql', '017_claude_requests.sql', '018_car_dropped.sql',
+  '019_group_texts.sql', '020_dealer_suggestions.sql'];
 // A made-up Tell Claude task. fetchImpl answers it; nothing reaches Anthropic.
 const TASK_URL = 'https://api.anthropic.com/v1/claude_code/routines/trig_PREVIEW000/fire';
 // The made-up photo host, mapped to the site's own car photos.
@@ -123,8 +124,8 @@ async function seed(pg) {
   await text('G-900', '5125550109', 'Jo · Loaner Lot Toyota', 20, true, 'We have a white 24 XLE landing Friday, 35,900 out the door if you want first look.');
   await text('G-700', '5125550177', 'Alex · Somewhere Auto', 9, true, 'Saw you were looking for a RAV4. Still in the market?');
   await pg.query('INSERT INTO buyer_text_threads (onboarding_id, last_synced_at) VALUES ($1, $2)', [sam.id, at(0.1)]);
-  const buyerText = (guid, hoursAgo, fromBuyer, body, attachments = []) => pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body, attachments)
-    VALUES ($1, $2, $3, $4, $5, $6::jsonb)`, [guid, sam.id, at(hoursAgo), fromBuyer, body, JSON.stringify(attachments)]);
+  const buyerText = (guid, hoursAgo, fromBuyer, body, attachments = [], { group = null, sender = null } = {}) => pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, body, attachments, group_name, sender)
+    VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8)`, [guid, sam.id, at(hoursAgo), fromBuyer, body, JSON.stringify(attachments), group, sender]);
   await buyerText('B-1', 40, true, 'Hi! Just paid. Is gray OK if blue is hard to find?');
   await buyerText('B-2', 39, false, 'Gray works. I\'ll start with blue and gray and send you the shortlist tomorrow.');
   await buyerText('B-3', 30, true, 'Sounds good. This one? https://dealer.example/inventory/2025-toyota-rav4-limited-awd-suv-jtmd1rfv0sd000001-blue-crush-metallic/');
@@ -132,6 +133,16 @@ async function seed(pg) {
   await buyerText('B-5', 11, false, 'It adds the bigger screen, leather and the JBL stereo, about $3,500 more. Want me to price both?');
   await buyerText('B-6', 10, true, 'Yes please. Here\'s my insurance card for later.', [{ name: 'IMG_4410.heic', mime: 'image/heic' }]);
   await buyerText('B-7', 7, true, 'Also we can pick up Saturday morning if that helps.');
+  // A group chat with the buyer, his wife and a dealer: each text says who sent it.
+  const group = 'Dana Example, Terry · Example Motors';
+  await buyerText('B-8', 5, false, 'Adding Terry from Example Motors so we can sort out Saturday.', [], { group });
+  await buyerText('B-9', 4.5, false, 'Happy to help. Is 10am OK?', [], { group, sender: 'Terry · Example Motors' });
+  await buyerText('B-10', 4, false, 'We can do 10. I\'ll bring the title for the trade.', [], { group, sender: 'Dana Example' });
+  await buyerText('B-11', 3.5, true, 'See you then.', [], { group });
+  // Numbers waiting for Mason's yes or no: one from Patch, one from a misspelled Contacts tag.
+  await pg.query(`INSERT INTO dealer_suggestions (onboarding_id, phone_key, dealer_name, contact_name, reason, source, created_at) VALUES
+    ($1, '5125550143', 'Demo Toyota of Ogdenville', 'Lee', 'Called December 16 about the RAV4 Limited on this shortlist', 'patch', $2),
+    ($1, '5125550188', NULL, 'Pat · Sample Honda', 'Its Contacts card says "SMR: Smaple", one letter off this buyer''s name', 'contact_tag', $2)`, [sam.id, at(3)]);
   await pg.query(`INSERT INTO buyer_updates (onboarding_id, body, status, actor) VALUES ($1, $2, 'draft', 'car-negotiation')`,
     [sam.id, 'Two written prices are in. The RAV4 is the best so far at $36,400 out the door. Nothing to do on your side yet.']);
   // Tell Claude: one request done (with the wants change it made), one it couldn't do, one still running.

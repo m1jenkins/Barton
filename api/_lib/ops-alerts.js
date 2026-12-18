@@ -139,7 +139,7 @@ export async function digestEmail(sql, settings, now = Date.now(), { tracker = f
   }
   const overdue = data.agents.filter(agent => agent.overdue);
   const quiet = open.filter(deal => deal.stale);
-  const needCount = data.needs.length + data.drafts.length + data.waiting.length + quiet.length + overdue.length;
+  const needCount = data.needs.length + data.drafts.length + data.waiting.length + quiet.length + overdue.length + (data.suggestions?.length ?? 0);
   const section = (title, items) => (items.length ? ['', { h: title }, ...items.map(item => `- ${item}`)] : []);
   const buyers = tracker ? await buyerCounts(sql) : [];
   const lines = [
@@ -147,6 +147,7 @@ export async function digestEmail(sql, settings, now = Date.now(), { tracker = f
       : `Nothing needs you. ${open.length} open deal${open.length === 1 ? '' : 's'}.`,
     ...section('Questions from your agents', data.needs.map(need => `${need.name}: ${need.note.replace(/\s+/g, ' ').slice(0, 200)}`)),
     ...section('First emails', data.drafts.map(draft => `${draft.name} · ${draft.dealer_name}: ${draft.status === 'failed' ? 'failed to send' : 'waiting for your approval'}`)),
+    ...section('Dealer numbers to confirm', (data.suggestions ?? []).map(item => `${item.name}: ${[item.contact_name, item.dealer_name].filter(Boolean).join(' · ') || 'a number not in Contacts'}`)),
     ...section('Paid, no car search yet', data.waiting.map(intake => `${intake.name} (${intake.city})`)),
     ...section('Agents overdue', overdue.map(agent => `${agent.actor}: last ran ${clock(agent.last_run)} CT`)),
     ...section('Quiet for 2+ days', quiet.map(deal => `${deal.name}: ${deal.quiet_days} days, ${deal.car ?? 'no car'}`)),

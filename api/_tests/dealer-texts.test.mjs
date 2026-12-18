@@ -14,7 +14,8 @@ const NOW = Date.parse('2026-12-10T18:00:00Z');
 const DAY = 86400000;
 const migrations = await Promise.all(['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql',
   '003_checkout_offer_snapshot.sql', '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql',
-  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql']
+  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql',
+  '019_group_texts.sql', '020_dealer_suggestions.sql']
   .map(name => readFile(new URL(`../../db/${name}`, import.meta.url), 'utf8')));
 
 function tagged(client) {
@@ -95,6 +96,15 @@ test('the Mac is told each open deal\'s buyer name, buyer number and dealer list
   assert.equal((await call(sql, { url: '/api/car-search?texts=dealers', auth: 'Bearer wrong' })).statusCode, 401);
   const res = await call(sql, { url: '/api/car-search?texts=dealers' });
   assert.deepEqual([res.statusCode, res.body.deals.length], [200, 1]);
+});
+
+test('the Mac is told the closed deals\' buyer names, to tell a past client from an open one', async t => {
+  const pg = await database(t);
+  const sql = tagged(pg);
+  await intake(pg, { name: 'Ace Example' });
+  for (const phone of ['205-555-0111', '205-555-0112']) await event(pg, await intake(pg, { name: 'Charles Closed', phone }), 'closed', 1);
+  const res = await call(sql, { url: '/api/car-search?texts=dealers' });
+  assert.deepEqual([res.body.deals.map(deal => deal.buyer_name), res.body.closed_buyers], [['Ace Example'], ['Charles Closed']]);
 });
 
 test('a dealer thread is filed once under its deal, takes edits and unsends, and agents read it labeled as dealer texts', async t => {

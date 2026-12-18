@@ -6,7 +6,8 @@ import { database } from './_lib/db.js';
 import { dealTrackerEnabled } from './_lib/deal-tracker.js';
 import { DEAL_ID, ShortlistError, carSearchToken, fillDetails, fillPhotos, findDeal, handOffDeal, listMissingPhotos, loadDeal, loadSearch, parseDetailsFill, parsePhotoFill, parseShortlist, saveShortlist } from './_lib/car-search.js';
 import { TextsError, agentTexts, listTextThreads, parseTexts, saveTexts } from './_lib/buyer-texts.js';
-import { agentDealerTexts, listDealerThreads, parseContact, saveDealerTexts } from './_lib/dealer-texts.js';
+import { SuggestionError, listOpenDeals, parseSuggestions, saveSuggestions } from './_lib/dealer-suggestions.js';
+import { agentDealerTexts, listClosedBuyers, listDealerThreads, parseContact, saveDealerTexts } from './_lib/dealer-texts.js';
 import { HttpError, header, readJsonBody, requestUrl, sendJson, withApiErrors } from './_lib/http.js';
 
 // Used by the /car-search skill through scripts/car-search.mjs, never by a browser.
@@ -17,7 +18,11 @@ import { HttpError, header, readJsonBody, requestUrl, sendJson, withApiErrors } 
 // lists the open deals' numbers and POST "action": "texts" saves one thread's
 // Buyer Texts, both for scripts/imessage-sync.mjs on Mason's Mac (adr/0004).
 // GET ?texts=dealers and POST "action": "dealer_texts" do the same for Dealer
-// Texts, a dealer's thread filed under a deal (adr/0005).
+// Texts, a dealer's thread filed under a deal (adr/0005). "groups": true in the
+// first tells the Mac this site can label who sent each group-chat text (adr/0007).
+// GET ?deals=open lists the open deals for the /patch-dealers skill, and POST
+// "action": "suggest_dealers" asks Mason, on the ops page, whether a number goes
+// with a deal (adr/0008); it files nothing itself.
 // POST "action": "draft_update" saves a draft Buyer Update for Mason to approve
 // on the ops dashboard (scripts/car-search.mjs draft); it never posts one. The
 // draft is signed with the skill that wrote it ("skill", one of DRAFT_SKILLS).
@@ -121,7 +126,7 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
     }
 
     if (req.method === 'GET' && requestUrl(req).searchParams.get('texts') === 'threads') {
-      return sendJson(res, 200, { ok: true, threads: await listTextThreads(getDatabase()) });
+      return sendJson(res, 200, { ok: true, groups: true, threads: await listTextThreads(getDatabase()) });
     }
 
     if (req.method === 'GET' && requestUrl(req).searchParams.get('photos') === 'missing') {
@@ -133,7 +138,12 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
     }
 
     if (req.method === 'GET' && requestUrl(req).searchParams.get('texts') === 'dealers') {
-      return sendJson(res, 200, { ok: true, deals: await listDealerThreads(getDatabase()) });
+      const sql = getDatabase();
+      return sendJson(res, 200, { ok: true, deals: await listDealerThreads(sql), closed_buyers: await listClosedBuyers(sql) });
+    }
+
+    if (req.method === 'GET' && requestUrl(req).searchParams.get('deals') === 'open') {
+      return sendJson(res, 200, { ok: true, deals: await listOpenDeals(getDatabase()) });
     }
 
     if (req.method === 'GET') {
@@ -181,6 +191,18 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       if (result.error === 'not_syncing') return sendJson(res, 409, { ok: false, error: 'not_syncing', message: 'This intake has no open deal, so its texts are not synced.' });
       if (result.error) return sendJson(res, 409, { ok: false, error: 'buyer_contact', message: 'That number or email is an open deal\'s buyer, so it is never filed as a dealer.' });
       return sendJson(res, 200, { ok: true, saved: result.saved });
+    }
+    if (body.action === 'suggest_dealers') {
+      let input;
+      try {
+        input = parseSuggestions(body);
+      } catch (error) {
+        if (!(error instanceof SuggestionError)) throw error;
+        return sendJson(res, 422, { ok: false, error: 'invalid_suggestions', problems: error.problems });
+      }
+      const result = await saveSuggestions(getDatabase(), intakeId, input);
+      if (result.error) return sendJson(res, 409, { ok: false, error: 'not_syncing', message: 'This intake has no open deal, so there is nothing to file a dealer under.' });
+      return sendJson(res, 200, { ok: true, ...result, next: 'Mason approves or dismisses each one on the ops page. Nothing is filed before that.' });
     }
     if (body.action === 'photos') {
       // Fills in photos on cars that have none; never replaces any (fillPhotos).
@@ -230,7 +252,7 @@ export function carSearchHandler({ environment = process.env, getDatabase = data
       return sendJson(res, 200, { ok: true, update: { id: draft.id, status: 'draft', signed: skill },
         next: 'Mason gets an email and approves or discards the draft on the deal\'s ops page. The buyer sees nothing until he approves.' });
     }
-    if (body.action !== undefined) throw new HttpError(400, 'invalid_action', 'action must be "handoff", "texts", "dealer_texts", "photos", "details", "draft_update" or left out');
+    if (body.action !== undefined) throw new HttpError(400, 'invalid_action', 'action must be "handoff", "texts", "dealer_texts", "suggest_dealers", "photos", "details", "draft_update" or left out');
 
     // With the Deal Tracker on, every car needs its estimated total and color.
     const tracker = dealTrackerEnabled(environment);

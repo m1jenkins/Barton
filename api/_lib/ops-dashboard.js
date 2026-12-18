@@ -2,9 +2,11 @@ import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { ConfigError } from './config.js';
 import { DOC_LABELS } from './buyer-documents.js';
 import { clearPick } from './buyer-picks.js';
+import { textFrom } from './buyer-texts.js';
 import { BuyerUpdateError, MAX_UPDATE_LENGTH, approveDraft, dealerNameWarning, discardDraft, postUpdate, reissueLink, restoreLink, retractUpdate, revokeLink } from './buyer-updates.js';
 import { STUCK_MINUTES, loadRequests, requestState } from './claude-requests.js';
 import { CAR_STATES, buyerWants, carBoard, carColor, carFlags, carOptions } from './deal-board.js';
+import { loadSuggestions } from './dealer-suggestions.js';
 import { bestPrices, carKey, dealerKey, dealerNames as namedDealers, droppedAfter, droppedCars, pickStatus } from './deal-view.js';
 import { DETAIL_FIELDS, MAX_PHOTOS, photoList } from './listing-media.js';
 
@@ -49,9 +51,9 @@ export function isAuthorized(authorization, password) {
   return timingSafeEqual(digest(decoded.slice(colon + 1)), digest(password));
 }
 
-// tracker: whether the Deal Tracker is on. Only then are Buyer Picks read, so with it off the dashboard runs exactly the queries it always has.
+// tracker: whether the Deal Tracker is on. Only then are Buyer Picks and dealer suggestions read, so with it off the dashboard runs exactly the queries it always has.
 export async function loadDashboard(sql, { tracker = false } = {}) {
-  const [needs, drafts, waiting, deals, events, activity, leads, runs, logged, picks] = await Promise.all([
+  const [needs, drafts, waiting, deals, events, activity, leads, runs, logged, picks, suggestions] = await Promise.all([
     // A closed deal needs nothing from Mason: a question it was asked before its
     // latest close is left out (it comes back if the deal is reopened), and so is
     // a first email. A question logged after the close still shows.
@@ -95,11 +97,12 @@ export async function loadDashboard(sql, { tracker = false } = {}) {
         (SELECT l.title FROM deal_listings l JOIN deals d ON d.id = l.deal_id
           WHERE d.onboarding_id = p.onboarding_id AND upper(l.vin) = upper(p.vin) ORDER BY l.rank LIMIT 1) AS title
       FROM buyer_picks p JOIN onboarding_submissions o ON o.id = p.onboarding_id
-      WHERE p.cleared_at IS NULL ORDER BY p.created_at, p.id` : []
+      WHERE p.cleared_at IS NULL ORDER BY p.created_at, p.id` : [],
+    tracker ? loadSuggestions(sql) : []
   ]);
   const listings = deals.length ? await sql`SELECT deal_id, rank, title, vin, price_cents, target_price_cents
     FROM deal_listings WHERE deal_id IN (SELECT id FROM deals WHERE created_at > now() - interval '180 days') ORDER BY deal_id, rank` : [];
-  return { needs, drafts, waiting, deals, events, activity, leads, listings, agents: agentStatus(runs, logged), ...(tracker ? { picks } : {}) };
+  return { needs, drafts, waiting, deals, events, activity, leads, listings, agents: agentStatus(runs, logged), ...(tracker ? { picks, suggestions } : {}) };
 }
 
 export const loadRuns = sql => sql`SELECT DISTINCT ON (actor) actor, ran_at AS last_run, expect_minutes, note
@@ -137,7 +140,7 @@ export async function loadDeal(sql, onboardingId, { tracker = false, claude = fa
       o.fields, o.created_at AS intake_at
     FROM deals d JOIN onboarding_submissions o ON o.id = d.onboarding_id WHERE d.onboarding_id = ${onboardingId}`;
   if (!deal) return null;
-  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerThreads, buyerMessages, requests] = await Promise.all([
+  const [listings, events, drafts, links, updates, picks, documents, threads, messages, contacts, buyerThreads, buyerMessages, suggestions, requests] = await Promise.all([
     sql`SELECT rank, title, vin, price_cents, market_price_cents, target_price_cents, walk_away_cents, est_otd_cents, mileage, days_on_lot,
         color, photo_urls, details, dealer_name, dealer_location, dealer_phone, listing_url FROM deal_listings WHERE deal_id = ${deal.id} ORDER BY rank`,
     sql`SELECT id, kind, actor, dealer_name, vin, otd_cents, itemized, note, options, answer, resolves_event_id, source_message_id, occurred_at
@@ -159,8 +162,9 @@ export async function loadDeal(sql, onboardingId, { tracker = false, claude = fa
     tracker ? sql`SELECT t.last_synced_at, (SELECT max(b.sent_at) FROM buyer_texts b
         WHERE b.onboarding_id = t.onboarding_id AND b.from_buyer) AS last_from_buyer
       FROM buyer_text_threads t WHERE t.onboarding_id = ${onboardingId}` : [],
-    tracker ? sql`SELECT message_guid, sent_at, from_buyer, body, unsent, edited, attachments FROM buyer_texts
+    tracker ? sql`SELECT message_guid, sent_at, from_buyer, group_name, sender, body, unsent, edited, attachments FROM buyer_texts
       WHERE onboarding_id = ${onboardingId} ORDER BY sent_at DESC, message_guid DESC LIMIT ${BUYER_TEXTS_LOADED}` : [],
+    tracker ? loadSuggestions(sql, onboardingId) : [],
     claude ? loadRequests(sql, onboardingId) : []
   ]);
   return {
@@ -169,6 +173,7 @@ export async function loadDeal(sql, onboardingId, { tracker = false, claude = fa
     ...(tracker ? {
       tracker: { link: links[0] ?? null, updates, picks, documents, url: null },
       texts: { threads, messages, contacts },
+      suggestions,
       buyer_texts: buyerThreads[0] || buyerMessages.length ? { ...(buyerThreads[0] ?? { last_synced_at: null, last_from_buyer: null }), messages: buyerMessages } : null
     } : {})
   };
@@ -645,6 +650,8 @@ details.fold h2:first-of-type{margin-top:16px}
 @media (max-width:640px){.hide-sm{display:none}th,td{padding:9px 10px}.facts{grid-template-columns:1fr 1fr}.facts dd{font-size:15px}}
 `;
 
+const firstName = name => String(name ?? '').trim().split(/\s+/)[0] || 'the buyer';
+
 const optionList = options => (Array.isArray(options) ? options : typeof options === 'string' ? (() => { try { return JSON.parse(options); } catch { return []; } })() : [])
   .filter(option => typeof option === 'string' && option.trim()).slice(0, 6);
 
@@ -656,6 +663,22 @@ function needForm(need, back = null) {
     ${join(optionList(need.options), option => safe`<button type="submit" name="answer" value="${option}" class="primary">${option}</button>`)}
     <input type="text" name="reply" maxlength="1000" placeholder="${optionList(need.options).length ? 'Or type a reply' : 'Reply (optional)'}" aria-label="Reply to the agent">
     <button type="submit">Done</button></form>`;
+}
+
+// A number that looks like one of this deal's dealers (dealer-suggestions.js).
+// Approve files its texts with Mason under the deal at the next Mac sync.
+const phoneText = key => (/^\d{10}$/.test(key) ? `(${key.slice(0, 3)}) ${key.slice(3, 6)}-${key.slice(6)}` : key);
+function suggestionItem(item, now, { deal = null, back = null } = {}) {
+  const who = [item.contact_name, item.dealer_name].filter(Boolean).join(' · ');
+  const buyer = firstName(item.name);
+  return safe`<li><div class="main">${deal ? safe`<strong>${deal}</strong>` : ''}
+    <p>Is ${who ? safe`<strong>${who}</strong>, ${phoneText(item.phone_key)},` : phoneText(item.phone_key)} a dealer on ${buyer}'s deal?</p>
+    <p class="note">${item.reason}</p>
+    <p class="muted">${item.source === 'patch' ? 'From your calls and texts in Patch' : 'From your Contacts'} · ${when(item.created_at, now)}</p>
+    <form method="post" action="/api/ops" class="answer">
+      <input type="hidden" name="suggestion" value="${item.id}">${back ? safe`<input type="hidden" name="back" value="${back}">` : ''}
+      <button type="submit" name="decision" value="approve" class="primary">Yes, sync their texts</button>
+      <button type="submit" name="decision" value="dismiss">No</button></form></div></li>`;
 }
 
 function needsSection(data, summaries, now, picks = []) {
@@ -691,7 +714,9 @@ function needsSection(data, summaries, now, picks = []) {
       <p>${pick.kind === 'keep_looking' ? 'Asked us to keep looking'
         : `Picked the ${pick.title ?? 'car'} at ${money(pick.otd_cents)} from ${pick.dealer_name}. Confirm the price with the dealer`}</p>
       <p class="muted">${when(pick.created_at, now)}</p></div>
-      <span class="tag">Buyer Pick</span></li>` }))
+      <span class="tag">Buyer Pick</span></li>` })),
+    ...(data.suggestions ?? []).map(item => ({ group: 1, at: item.created_at,
+      html: suggestionItem(item, now, { deal: dealLink(item.onboarding_id, item.name) }) }))
   ].sort((a, b) => a.group - b.group || time(a.at) - time(b.at));
   return safe`<h2>Needs you (${items.length})</h2><div class="card">${items.length
     ? safe`<ul class="list">${join(items, item => item.html)}</ul>`
@@ -1074,14 +1099,16 @@ ${shown.length ? safe`<div class="card requests"><ul class="list compact">${join
 // Mason's texts with the buyer (Buyer Texts, adr/0004), newest first: the
 // latest few, the rest folded under "Earlier texts". Copied from his Mac, so
 // it says when the Mac last synced. Photos and files stay on the Mac; only
-// their names came across. Shown only with the Deal Tracker on (db/014).
+// their names came across. A text from a group chat with the buyer says who sent
+// it and who else is in the group (adr/0007). Shown only with the Deal Tracker on (db/014).
 function buyerTextsSection(deal, buyerTexts, closed, now) {
-  const first = String(deal.name ?? '').trim().split(/\s+/)[0] || 'the buyer';
+  const first = firstName(deal.name);
   const messages = buyerTexts?.messages ?? [];
   if (!messages.length && closed) return '';
   const line = text => {
     const files = (Array.isArray(text.attachments) ? text.attachments : []).map(file => file?.name || file?.mime || 'a file');
-    return safe`<li${text.from_buyer ? '' : raw(' class="mine"')}><div class="main"><strong>${text.from_buyer ? first : 'You'}</strong>${text.edited && !text.unsent ? raw(' <span class="muted">· edited</span>') : ''}
+    const from = textFrom(text);
+    return safe`<li${from === 'mason' ? raw(' class="mine"') : ''}><div class="main"><strong>${from === 'buyer' ? first : from === 'other' ? text.sender : 'You'}</strong>${text.group_name ? safe` <span class="muted">· group with ${text.group_name}</span>` : ''}${text.edited && !text.unsent ? raw(' <span class="muted">· edited</span>') : ''}
     ${text.unsent ? raw('<p class="said muted">[unsent]</p>') : String(text.body ?? '').trim() ? safe`<p class="said">${clip(String(text.body).trim(), 2000)}</p>` : ''}
     ${files.length ? safe`<p class="note">On your Mac: ${files.join(', ')}</p>` : ''}</div><span class="muted nowrap">${when(text.sent_at, now)}</span></li>`;
   };
@@ -1271,15 +1298,17 @@ ${board.loose.length ? safe`<h2>Dealer Texts not tied to a car (${board.loose.le
 
 // What on this deal is waiting on Mason, under what the buyer wants and above the cars:
 // the agents' open questions (not one asked before the deal's latest close),
-// first emails to approve, Buyer Update drafts and a standing Buyer Pick.
+// first emails to approve, Buyer Update drafts, a standing Buyer Pick and dealer
+// numbers to confirm.
 function dealNeeds(detail, summary, events, answers, now) {
   const { deal, drafts, tracker } = detail;
+  const suggestions = detail.suggestions ?? [];
   const lastClose = summary.closed ? Math.max(0, ...events.filter(event => event.kind === 'closed').map(event => Number(event.id))) : 0;
   const open = events.filter(event => event.kind === 'needs_mason' && !answers.has(String(event.id)) && Number(event.id) > lastClose);
   const toApprove = summary.closed ? [] : drafts.filter(draft => ['pending', 'failed'].includes(draft.status));
   const updateDrafts = tracker?.updates.filter(update => update.status === 'draft') ?? [];
   const standing = summary.closed ? [] : tracker?.picks.filter(pick => !pick.cleared_at) ?? [];
-  const count = open.length + (toApprove.length ? 1 : 0) + (updateDrafts.length ? 1 : 0) + (standing.length ? 1 : 0);
+  const count = open.length + (toApprove.length ? 1 : 0) + (updateDrafts.length ? 1 : 0) + (standing.length ? 1 : 0) + suggestions.length;
   if (!count) return { html: '', trackerOpen: false };
   const html = safe`<h2>Needs you (${count})</h2><div class="card"><ul class="list">
   ${join([...open].reverse(), need => safe`<li><div class="main">${need.dealer_name ? safe`<span class="muted">${need.dealer_name}</span>` : ''}
@@ -1287,6 +1316,7 @@ function dealNeeds(detail, summary, events, answers, now) {
   ${toApprove.length ? safe`<li><div class="main"><p>${countOf(toApprove.length, 'first email')} waiting for your approval: ${toApprove.map(draft => draft.dealer_name).join(', ')}</p></div><span class="tag">To approve</span></li>` : ''}
   ${updateDrafts.length ? safe`<li><div class="main"><p>${countOf(updateDrafts.length, 'Buyer Update draft')} to approve. <a href="#tracker">Open the Deal Tracker panel</a></p></div><span class="tag">To approve</span></li>` : ''}
   ${standing.length ? safe`<li><div class="main"><p>The buyer ${standing[0].kind === 'keep_looking' ? 'asked us to keep looking' : 'made a pick'}. <a href="#tracker">Open the Deal Tracker panel</a></p></div><span class="tag">Buyer Pick</span></li>` : ''}
+  ${join(suggestions, item => suggestionItem(item, now, { back: deal.onboarding_id }))}
   </ul></div>`;
   return { html, trackerOpen: updateDrafts.length > 0 || standing.length > 0 };
 }

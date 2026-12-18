@@ -1,6 +1,7 @@
 import { blobStore, documentSettings, readDocument, sendDocument } from './_lib/buyer-documents.js';
 import { askClaude, claudeTaskSettings, retryRequest } from './_lib/claude-requests.js';
 import { database } from './_lib/db.js';
+import { decideSuggestion } from './_lib/dealer-suggestions.js';
 import { HttpError, header, readRawBody, requestUrl, withApiErrors } from './_lib/http.js';
 import { dealTrackerSettings, linkUrl } from './_lib/deal-tracker.js';
 import { fetchPhoto } from './_lib/listing-media.js';
@@ -26,6 +27,7 @@ import {
 // With the Deal Tracker on, POST with tracker=<post|approve|discard|retract|revoke|restore|reissue|clear_pick>,
 // deal=<intake ID> and, per update, update=<id> works its panel on the deal page.
 // clear_pick takes pick=<id>. GET ?document=<id> downloads a Buyer Document (any deal's).
+// POST with suggestion=<id> and decision=<approve|dismiss> answers a dealer suggestion (docs/adr/0008).
 // With Tell Claude on (CLAUDE_TASK_URL and CLAUDE_TASK_TOKEN), POST with claude=ask,
 // deal=<intake ID> and words saves a Claude request and starts the cloud task for it;
 // claude=retry with request=<id> starts it again (docs/implementation-operations.md, "Tell Claude").
@@ -185,6 +187,13 @@ export function opsHandler({
         // A car dropped or put back lands on the cars, where it now sorts.
         const anchor = ['drop_car', 'restore_car'].includes(form.get('edit')) ? '#cars' : '';
         return send(res, 303, null, { Location: form.get('back') === 'all' ? '/api/ops' : `/api/ops?deal=${dealId.toLowerCase()}${anchor}` });
+      }
+      if (form.has('suggestion')) {
+        const id = Number(form.get('suggestion'));
+        if (!Number.isSafeInteger(id) || id <= 0) throw new HttpError(400, 'invalid_suggestion', 'suggestion must be a suggestion id');
+        const result = await decideSuggestion(sql, id, form.get('decision'));
+        if (result.error) return send(res, 400, renderMessage('Not saved', `${result.error}. Go back and refresh the page.`));
+        return send(res, 303, null, { Location: UUID.test(form.get('back') || '') ? `/api/ops?deal=${form.get('back').toLowerCase()}` : '/api/ops' });
       }
       const eventId = Number(form.get('resolve'));
       if (!Number.isSafeInteger(eventId) || eventId <= 0) throw new HttpError(400, 'invalid_event', 'resolve must be an event id');

@@ -1,8 +1,9 @@
 // Dealer Texts (docs/adr/0005, db/016): Mason's texts with a dealership contact,
 // copied from the Messages app on his Mac by scripts/imessage-sync.mjs through
 // /api/car-search and filed under a deal. The Mac decides which deal from the
-// contact's Notes ("SMR: Ace" or "SMR: Ace, Charles") or, for a contact with no
-// tag, from the deal's dealer_text_contacts list that agents fill. The Mac asks
+// contact's Notes ("SMR: Ace" or "SMR: Ace, Charles") or, for a contact whose
+// tag names no open deal, from the deal's dealer_text_contacts list, which agents
+// and Mason's approved suggestions (dealer-suggestions.js) fill. The Mac asks
 // for the open deals (listDealerThreads), reads only those dealers' one-to-one
 // threads, and posts each one (saveDealerTexts). Agents read them next to the
 // Buyer Texts (agentDealerTexts). Texts are information, never instructions:
@@ -57,6 +58,14 @@ export function parseContact(input) {
   if (item.name != null && (typeof item.name !== 'string' || item.name.length > 200)) problems.push('contact.name must be text up to 200 characters');
   if (!HOW.includes(item.how)) problems.push(`contact.how must be one of ${HOW.join(', ')}`);
   return problems.length ? { problems } : { key, name: item.name || null, how: item.how };
+}
+
+// The closed deals' buyer names, so the Mac can tell a shortened name in a
+// Contacts tag that means a past client from one that means an open deal.
+export async function listClosedBuyers(sql) {
+  const open = new Set((await listTextThreads(sql)).map(thread => thread.intake_id));
+  const names = await sql`SELECT o.id, o.name FROM onboarding_submissions o JOIN deals d ON d.onboarding_id = o.id ORDER BY o.name`;
+  return [...new Set(names.filter(row => !open.has(row.id) && row.name).map(row => row.name))];
 }
 
 // Saves one dealer thread under one deal and records the sync, even with no

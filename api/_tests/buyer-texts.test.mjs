@@ -15,7 +15,8 @@ const NOW = Date.parse('2026-12-10T18:00:00Z');
 const DAY = 86400000;
 const migrations = await Promise.all(['001_durable_leads_and_payments.sql', '002_standard_purchase_analytics.sql',
   '003_checkout_offer_snapshot.sql', '004_intake_email_outbox.sql', '005_deal_search.sql', '006_dealer_handoff.sql',
-  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql']
+  '007_deal_events.sql', '008_deal_events_per_car.sql', '012_deal_events_agents.sql', '013_deal_tracker.sql', '014_buyer_texts.sql', '016_dealer_texts.sql',
+  '019_group_texts.sql', '020_dealer_suggestions.sql']
   .map(name => readFile(new URL(`../../db/${name}`, import.meta.url), 'utf8')));
 
 function tagged(client) {
@@ -189,7 +190,7 @@ test('the daily cron runs text_cleanup only where texts can arrive', async t => 
     return res;
   };
   assert.equal((await run({})).body.workers.text_cleanup.configured, false);
-  assert.deepEqual((await run({ CAR_SEARCH_TOKEN: token })).body.workers.text_cleanup, { configured: true, deleted: 0, dealer_deleted: 0, ok: true });
+  assert.deepEqual((await run({ CAR_SEARCH_TOKEN: token })).body.workers.text_cleanup, { configured: true, deleted: 0, dealer_deleted: 0, suggestions_deleted: 0, ok: true });
 });
 
 test('agents read a deal\'s texts with when they were last synced', async t => {
@@ -209,4 +210,27 @@ test('agents read a deal\'s texts with when they were last synced', async t => {
   assert.deepEqual(read.texts.map(text => [text.from, text.body]), [['mason', '[unsent]'], ['buyer', 'Is the RAV4 still there?']]);
   assert.deepEqual(read.texts[1].attachments, [{ name: 'quote.jpg', mime: 'image/jpeg' }]);
   await assert.rejects(showTexts(sql, id, 'all'), /whole number/);
+});
+
+test('a group text keeps its sender apart from the buyer and Mason, and a rerun corrects a name', async t => {
+  const pg = await database(t);
+  const sql = tagged(pg);
+  const id = await intake(pg);
+  assert.equal((await call(sql, { url: '/api/car-search?texts=threads' })).body.groups, true, 'tells the Mac it can label senders');
+  const group = 'number ending 0177';
+  const send = messages => call(sql, { method: 'POST', body: { intake_id: id, action: 'texts', messages } });
+  const dealer = { from_buyer: false, body: 'I can do 31', sent_at: '2026-12-09T16:01:00Z' };
+  assert.equal((await send([message('G-1'), message('G-2', { group, sent_at: '2026-12-09T16:00:00Z' }), message('G-3', { ...dealer, group, sender: group }),
+    message('G-4', { from_buyer: false, body: 'Thanks Sam', group, sent_at: '2026-12-09T16:02:00Z' })])).body.saved, 4);
+  await send([message('G-3', { ...dealer, group: 'Sam · North Toyota', sender: 'Sam · North Toyota' })]);
+
+  const read = (await call(sql, { url: `/api/car-search?intake=${id}&read=texts` })).body;
+  assert.deepEqual(read.texts.map(text => [text.from, text.sender ?? null, text.group ?? null, text.source_message_id ?? null]), [
+    ['buyer', null, null, null], ['buyer', null, group, null],
+    ['other', 'Sam · North Toyota', 'Sam · North Toyota', 'text:G-3'], ['mason', null, group, null]]);
+  assert.match(read.note, /never the buyer's/);
+
+  assert.throws(() => parseTexts([message('G-9', { sender: 'Sam' })]), /sender is only for a group text/);
+  assert.throws(() => parseTexts([message('G-9', { group, sender: 'Sam' })]), /someone other than the buyer/);
+  await assert.rejects(pg.query(`INSERT INTO buyer_texts (message_guid, onboarding_id, sent_at, from_buyer, sender) VALUES ('G-10', $1, now(), false, 'Sam')`, [id]), /buyer_texts_sender_valid/);
 });
